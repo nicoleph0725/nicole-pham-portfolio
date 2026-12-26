@@ -11,27 +11,29 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Charm:wght@700&family=Cormorant+Garamond:wght@400;500;600&family=Merriweather:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Charm:wght@700&family=Cormorant+Garamond:wght@400;500;600&family=Merriweather:wght@400;600;700&display=swap" media="print" onload="this.media='all'"> <!-- the page does not wait for its fonts -->
+  <link rel="preload" as="image" href="assets/zibai-peek.webp">
 
-  <link rel="stylesheet" href="css/base.css?v=7">
-  <link rel="stylesheet" href="css/celestial.css?v=7">
-  <link rel="stylesheet" href="css/constellation.css?v=7">
-  <link rel="stylesheet" href="css/panel.css?v=7">
-  <link rel="stylesheet" href="css/game.css?v=7">
+  <link rel="stylesheet" href="css/base.css?v=8">
+  <link rel="stylesheet" href="css/celestial.css?v=8">
+  <link rel="stylesheet" href="css/constellation.css?v=8">
+  <link rel="stylesheet" href="css/panel.css?v=8">
+  <link rel="stylesheet" href="css/game.css?v=8">
 
+  <!-- These three draw the opening, and the browser shows nothing until they have, so there is never an empty sky -->
+  <script defer blocking="render" src="js/content.js?v=8"></script>
+  <script defer blocking="render" src="js/sky.js?v=8"></script>
+  <script defer blocking="render" src="js/prelude.js?v=8"></script>
   <!-- Plain deferred scripts (not modules) so index.html also works when opened by double-click. -->
-  <script defer src="js/content.js?v=7"></script>
-  <script defer src="js/audio.js?v=7"></script>
-  <script defer src="js/horse.js?v=7"></script>
-  <script defer src="js/celestial.js?v=7"></script>
-  <script defer src="js/sky.js?v=7"></script>
-  <script defer src="js/prelude.js?v=7"></script>
-  <script defer src="js/art.js?v=7"></script>
-  <script defer src="js/effects.js?v=7"></script>
-  <script defer src="js/bake.js?v=7"></script>
-  <script defer src="js/panel.js?v=7"></script>
-  <script defer src="js/world.js?v=7"></script>
-  <script defer src="js/main.js?v=7"></script>
+  <script defer src="js/audio.js?v=8"></script>
+  <script defer src="js/horse.js?v=8"></script>
+  <script defer src="js/celestial.js?v=8"></script>
+  <script defer src="js/art.js?v=8"></script>
+  <script defer src="js/effects.js?v=8"></script>
+  <script defer src="js/bake.js?v=8"></script>
+  <script defer src="js/panel.js?v=8"></script>
+  <script defer src="js/world.js?v=8"></script>
+  <script defer src="js/main.js?v=8"></script>
 </head>
 <body>
   <div class="sky" aria-hidden="true">
@@ -41,7 +43,7 @@
   </div>
 
   <!-- The opening, drawn by js/prelude.js and removed once the moon is awake -->
-  <div class="prelude" id="prelude" aria-hidden="true"></div>
+  <div class="prelude" id="prelude" aria-hidden="true"><div class="prelude__moon"><div class="prelude__glow"></div><div class="prelude__face"><i class="prelude__shade"></i></div></div></div>
 
   <main class="scene" id="scene">
     <div class="scene__inner">
@@ -70,6 +72,7 @@
       This is a non-commercial personal portfolio inspired by Genshin Impact. All character designs, names, and official assets belong to HoYoverse / COGNOSPHERE PTE. LTD. This site is not affiliated with or endorsed by HoYoverse.
     </footer>
   </main>
+
 
   <!-- Parallax cloud banks that sweep past the camera when ascending into or descending from the clouds -->
   <div class="cloud-veil" id="cloud-veil" aria-hidden="true"></div>

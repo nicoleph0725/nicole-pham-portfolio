@@ -1,5 +1,9 @@
 /* Wires the scene together: nodes, star-lines, panel state, sound toggle. */
 (() => {
+  let started = false;
+  function build() {
+  if (started) return;
+  started = true;
   const $ = (id) => document.getElementById(id);
   const root = document.documentElement;
   const sections = window.PORTFOLIO;
@@ -231,8 +235,11 @@
 
     // Fit the silk to the word, and again once the brush font has arrived
     const fit = () => {
+      const layers = [back.el, front.el];
+      layers.forEach((el) => el.classList.add('is-fitting')); // on phones the silk is otherwise only there while it shows
       draw(130);
       draw(front.svg.querySelector('text').getComputedTextLength());
+      layers.forEach((el) => el.classList.remove('is-fitting'));
     };
     requestAnimationFrame(fit);
     document.fonts.addEventListener('loadingdone', fit);
@@ -276,7 +283,7 @@
       button.classList.remove('is-hovered');
       highlight(i, false);
     });
-    button.addEventListener('click', () => (active === i ? close() : open(i)));
+    button.addEventListener('click', () => { if (active < 0) open(i); });
 
     const li = document.createElement('li');
     li.append(button);
@@ -384,8 +391,8 @@
       window.Chimes.glide(true);
       sweepClouds('up');
       panel.inert = false;
-      $('scene').inert = true;
       root.classList.add('panel-open');
+      setTimeout(() => { if (active >= 0) $('scene').inert = true; }, calm.matches ? 0 : 1300); // after the flight: it re-checks the whole scene
       $('panel-close').focus({ preventScroll: true });
       window.World.discover(sections[i], panel);
     }, calm.matches ? 0 : 110);
@@ -460,8 +467,6 @@
   const measureAbout = () => root.style.setProperty('--about', `${about.offsetHeight + parseFloat(getComputedStyle(about).marginTop)}px`);
   measureAbout();
   new ResizeObserver(measureAbout).observe(about);
-  // The cloud and silk colours are shared by every drawing, so they live in one place that is never replaced
-  document.body.insertAdjacentHTML('afterbegin', `<svg class="paints" width="0" height="0" aria-hidden="true">${window.Sky.defs()}</svg>`);
   window.Celestial.draw($('disc'));
   window.Celestial.drawSkyDust($('sky-dust'));
   window.Celestial.drawFigure($('figure'), sections.map((s) => s.star), STAR_LINES);
@@ -498,18 +503,17 @@
   /* Browsers keep a page silent until the visitor interacts, so the moon sleeps until a click, tap or key */
   function waitForVisitor() {
     const hint = $('hint');
-    const invitation = hint.textContent;
-    hint.textContent = `${touch.matches ? 'Tap' : 'Click'} anywhere to begin`;
     const wake = window.Prelude.start($('prelude'), enter);
     const begin = (e) => {
       if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
       ['click', 'pointerup', 'touchend', 'keydown'].forEach((type) => removeEventListener(type, begin));
       window.Chimes.wake();
-      hint.textContent = invitation;
+      hint.textContent = 'Choose a star to explore';
       wake();
     };
     // iPhones send no click for a tap on the background, so listen for the finger itself as well
     ['click', 'pointerup', 'touchend', 'keydown'].forEach((type) => addEventListener(type, begin));
+    if (window.Prelude.tapped()) begin({ type: 'early' });
   }
 
   map.inert = true; // nothing to choose until the stars have arrived
@@ -518,7 +522,7 @@
   setTimeout(() => {
     window.Chimes.prepare();
     // A first look at a section, too faint to see, so the first real flight has nothing left to prepare
-    window.Bake.start().then(async () => {
+    window.Bake.start().then(() => window.Panel.prepare(sections)).then(async () => {
       if (!document.querySelector('.prelude.is-waiting')) return;
       for (const section of sections) {
         if (active >= 0 || !document.querySelector('.prelude.is-waiting')) break;
@@ -529,4 +533,8 @@
       root.classList.remove('is-warming');
     });
   }, 120);
+  }
+  // Let the opening reach the screen first (the timer covers a page opened in a background tab)
+  requestAnimationFrame(() => setTimeout(build));
+  setTimeout(build, 300);
 })();

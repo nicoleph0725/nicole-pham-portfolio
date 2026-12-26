@@ -65,6 +65,24 @@ window.Panel = (() => {
     choose(first, true);
   }
 
+  /*
+   * A banner is drawn from some 160 little shapes, far too many to rebuild on every visit. While the page is idle
+   * each one is turned into a single picture, and from then on that is what hangs here.
+   */
+  const stills = new Map(); // drawing -> its canvas, once ready
+  function scrollArt(drawing, hasPhoto) {
+    const node = art('scroll__art', stills.get(drawing) ? '' : drawing);
+    if (stills.get(drawing)) node.append(stills.get(drawing));
+    else if (!hasPhoto) stills.set(drawing, null); // a photo is one shape already
+    return node;
+  }
+  async function prepare(sections) {
+    sections.filter((s) => s.kind === 'scrolls').forEach((s) => s.items.forEach(hangingScroll));
+    for (const drawing of stills.keys()) {
+      if (!stills.get(drawing)) stills.set(drawing, await window.Bake.still(drawing, 230, 0.04).catch(() => null));
+    }
+  }
+
   /* The page that describes whatever is chosen (projects and hobbies) */
   function sheet(item) {
     return el('article', 'sheet gilt',
@@ -90,9 +108,7 @@ window.Panel = (() => {
         ${window.Sky.silk([[-30, 250 + i * 14], [40, 215], [110, 262], [170, 232], [230, 262]], 20, { twist: 2.2, phase: i, opacity: 0.75, tone: i ? 'jade' : 'gold' })}
         ${window.Sky.cloud(drift > 0 ? 46 : 154, 318, 0.36, ['gold', 'mist', 'coral'][i % 3], 'plume', drift)}
         ${window.Sky.cloud(drift > 0 ? 160 : 40, 352, 0.4, 'jade', 'swell', drift)}${window.Sky.cloud(drift > 0 ? 34 : 166, 402, 0.42, 'deep', 'swell', drift)}`;
-    const button = el('button', 'scroll',
-      art('scroll__glow', `<svg viewBox="0 0 200 500" fill="none"><path d="${FRAME}" stroke="#FFC23A" stroke-width="34"/><path d="${FRAME}" stroke="#FFF0B0" stroke-width="18"/></svg>`),
-      art('scroll__art', `<svg viewBox="0 0 200 500">
+    const drawing = `<svg viewBox="0 0 200 500">
         <defs><clipPath id="${id}-shape"><path d="${FRAME}"/></clipPath>
           <linearGradient id="${id}-air" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E3B31"/><stop offset=".6" stop-color="#3B8069"/><stop offset="1" stop-color="#C9C777"/></linearGradient>
           <radialGradient id="${id}-glow"><stop offset=".4" stop-color="#FFF3AE" stop-opacity=".55"/><stop offset="1" stop-color="#FFF3AE" stop-opacity="0"/></radialGradient>
@@ -101,7 +117,10 @@ window.Panel = (() => {
         <g clip-path="url(#${id}-shape)">${picture}<rect width="200" height="500" fill="url(#${id}-shade)"/></g>
         <path d="${FRAME}" fill="none" stroke="url(#${id}-gold)" stroke-width="6"/>
         <path d="${FRAME}" transform="translate(100 250) scale(.91 .962) translate(-100 -250)" fill="none" stroke="url(#${id}-gold)" stroke-width="1.400"/>
-        <circle cx="100" cy="21" r="8" fill="#FFF4BC" stroke="#B98228" stroke-width="2"/></svg>`),
+        <circle cx="100" cy="21" r="8" fill="#FFF4BC" stroke="#B98228" stroke-width="2"/></svg>`;
+    const button = el('button', 'scroll',
+      art('scroll__glow', `<svg viewBox="0 0 200 500" fill="none">${[30, 25, 20.5, 16.5, 13, 10].map((w, k) => `<path d="${FRAME}" stroke="${k > 3 ? '#FFEFAE' : '#FFCB52'}" stroke-width="${w}" stroke-opacity="${(0.1 + k * 0.07).toFixed(2)}" stroke-linejoin="round"/>`).join('')}</svg>`),
+      scrollArt(drawing, Boolean(item.image)),
       el('span', 'scroll__words', el('span', 'scroll__name', item.title), el('span', 'scroll__type', item.type), starRow(item.stars)));
     button.style.setProperty('--n', i);
     button.style.setProperty('--drop', `${[0, 44, 14, 52, 6][i % 5]}px`);
@@ -364,5 +383,5 @@ window.Panel = (() => {
     scroll.scrollTop = 0;
   }
 
-  return { render };
+  return { render, prepare };
 })();

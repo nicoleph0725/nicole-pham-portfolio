@@ -1,4 +1,4 @@
-/* The world around the menus: discoveries, lighting the constellation, time of day, the moonlit horse and little Zibai. */
+/* The world around the menus: discoveries, lighting the constellation, the moonlit horse and little Zibai. */
 window.World = (() => {
   const root = document.documentElement;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -29,8 +29,10 @@ window.World = (() => {
       notices.append(node);
       await wait(40);
       node.classList.add('is-in');
+      root.classList.add('has-notice');
       await wait(2800);
       node.classList.remove('is-in');
+      root.classList.remove('has-notice');
       await wait(450);
       node.remove();
     });
@@ -92,12 +94,6 @@ window.World = (() => {
   function roam() {
     setTimeout(gallop, 14000);
     setInterval(gallop, 48000);
-  }
-
-  /* ---- The sky follows the visitor's clock ---- */
-  function skyByClock() {
-    const hour = new Date().getHours();
-    root.dataset.hour = hour >= 5 && hour < 8 ? 'dawn' : hour >= 8 && hour < 17 ? 'day' : hour >= 17 && hour < 20 ? 'dusk' : 'night';
   }
 
   /* ---- Little Zibai on her cloud: a short line about whichever star you point at, never a sound ---- */
@@ -202,9 +198,6 @@ window.World = (() => {
     document.body.append(dialog);
     dialog.showModal();
   }
-
-  skyByClock();
-  setInterval(skyByClock, 60000);
 
   return { discover, awaken, guide, present: (i) => present(i), arrive() { guideAwake(true); roam(); } };
 })();

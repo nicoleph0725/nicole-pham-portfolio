@@ -24,6 +24,7 @@ window.Bake = (() => {
     ['.dust svg'],
     ['.figure__glow', { pad: 0.16, styled: true }],
     ['.node__glow-svg'],
+    ['.node__frame', { scale: 1.5 }],
     ['.sky__nebula, .sky__dust-layer, .sky__clouds .heaven', soft],
     ['.guide__cloud svg'],
     ['.panel__clouds .heaven, .heaven-moon__wheel, .heaven-moon svg', soft],
@@ -93,6 +94,33 @@ window.Bake = (() => {
     baked.push(item);
   }
 
+  /* One picture from a drawing that is not on the page yet: width in CSS pixels, pad is how far it may spill over its edges */
+  async function still(markup, width, pad) {
+    const holder = document.createElement('template');
+    holder.innerHTML = markup;
+    const copy = portable(holder.content.firstElementChild);
+    const [x, y, w, h] = copy.getAttribute('viewBox').split(/[\s,]+/).map(Number);
+    const grown = 1 + 2 * pad;
+    const ratio = Math.min(devicePixelRatio || 1, 2.5);
+    copy.setAttribute('viewBox', `${x - w * pad} ${y - h * pad} ${w * grown} ${h * grown}`);
+    copy.setAttribute('width', width * grown);
+    copy.setAttribute('height', (width * grown * h) / w);
+    copy.setAttribute('xmlns', NS);
+    const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)], { type: 'image/svg+xml' }));
+    try {
+      const picture = new Image();
+      picture.src = url;
+      await picture.decode();
+      while (moving()) await wait(200);
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(width * grown * ratio);
+      canvas.height = Math.round((width * grown * ratio * h) / w);
+      canvas.getContext('2d').drawImage(picture, 0, 0, canvas.width, canvas.height);
+      canvas.style.cssText = `width:${grown * 100}%;margin:${(-pad * h * 100) / w}% ${-pad * 100}%`;
+      return canvas;
+    } finally { URL.revokeObjectURL(url); }
+  }
+
   /* The gold-leaf grain is made by a filter, so it becomes a small picture too */
   async function grain() {
     const source = getComputedStyle(root).getPropertyValue('--grain').trim().match(/^url\((["'])([\s\S]*)\1\)$/);
@@ -128,5 +156,5 @@ window.Bake = (() => {
     });
   }
 
-  return { start, bake };
+  return { start, bake, still };
 })();

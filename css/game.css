@@ -123,18 +123,18 @@
 .scroll::before { content: ""; position: absolute; left: 50%; bottom: calc(100% - 28px); width: 3px; height: 320px; margin-left: -1.5px; background: linear-gradient(90deg, #A9742A, #FFEDAA, #A9742A); }
 .scroll::after { content: ""; position: absolute; z-index: -1; inset: -7% -22%; background: radial-gradient(closest-side, rgb(255 247 200 / .95), rgb(255 224 120 / .5) 60%, transparent); opacity: 0; transition: opacity .4s; }
 .scroll__art { display: block; transition: transform .4s var(--ease); }
-.scroll__art svg { display: block; width: 100%; overflow: visible; filter: drop-shadow(0 9px 12px rgb(20 48 34 / .45)); }
+.scroll__art :is(svg, canvas) { display: block; width: 100%; overflow: visible; filter: drop-shadow(0 9px 12px rgb(20 48 34 / .45)); }
 .scroll__words { position: absolute; inset: auto 12% 11.5%; display: grid; justify-items: center; gap: 4px; transition: transform .4s var(--ease); }
 .scroll__name { font: 600 clamp(1.15rem, 1.7vw, 1.5rem)/1.1 var(--display); color: #FFF3C0; }
 .scroll__type { font-size: .72rem; font-weight: 400; line-height: 1.35; color: #DCEBD2; }
 .scroll__words .star-row { font-size: 15px; margin-top: 3px; }
 .scroll:hover .scroll__art { transform: translateY(4px); }
-.scroll.is-chosen::after { opacity: .6; }
+.scroll.is-chosen::after { opacity: 0; }
 /* The chosen banner swings forward with its edges alight, and the others hang a little further back */
 .scroll { scale: .95; transition: scale .55s var(--ease), translate .55s var(--ease); }
 .scroll.is-chosen { z-index: 2; scale: 1.09; translate: 0 -16px; }
 .scroll__glow { position: absolute; inset: 0; opacity: 0; transition: opacity .5s; pointer-events: none; }
-.scroll__glow svg { display: block; width: 100%; overflow: visible; filter: blur(9px); }
+.scroll__glow svg { display: block; width: 100%; overflow: visible; }
 .scroll.is-chosen .scroll__glow { opacity: 1; }
 .scroll__art { position: relative; }
 .scroll.is-chosen { animation: unfurl 1s cubic-bezier(.2, .7, .3, 1) calc(var(--n) * .12s) both, sway 5s ease-in-out 1.4s infinite alternate; }
@@ -315,7 +315,7 @@ button.tile:hover { transform: translateY(-2px); }
 .prelude__moon, .prelude__cloud, .prelude__lantern { position: absolute; left: calc(var(--cx) + var(--x, 0) * var(--size)); top: calc(var(--cy) + var(--y, 0) * var(--size)); }
 .prelude__moon { width: calc(var(--size) * .9); height: calc(var(--size) * .9); margin: calc(var(--size) * -.45) 0 0 calc(var(--size) * -.45); transition: transform 1.25s cubic-bezier(.5, 0, .2, 1), opacity .8s ease-in .5s; }
 .prelude__wheel, .prelude__face :is(svg, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; }
-.prelude__face { position: absolute; inset: 26.7%; border-radius: 50%; overflow: hidden; }
+.prelude__face { position: absolute; inset: 26.7%; border-radius: 50%; overflow: hidden; background: #F6E59A; }
 .prelude__face::after { content: ""; position: absolute; inset: 0; border: 1.5px solid rgb(217 182 88 / .5); border-radius: 50%; }
 .prelude__glow { position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 240 160 / .62) 44%, rgb(240 214 110 / .24) 66%, transparent); opacity: .34; transition: opacity .9s, transform .9s; }
 .prelude__moon.is-near .prelude__glow { opacity: .62; }
@@ -332,7 +332,7 @@ button.tile:hover { transform: translateY(-2px); }
 .is-entering .credit { opacity: 0; } /* the clouds are in front of it until the moon is up */
 .prelude__peek .bubble { position: absolute; right: 78%; bottom: 66%; max-width: 205px; animation: bubble-in .5s var(--ease) 1.3s both; transition: opacity .25s; }
 .prelude__peek .bubble::after { right: -7px; bottom: 16px; border-width: 1.5px 1.5px 0 0; }
-@keyframes peek { from { transform: translateY(62%); } to { transform: translateY(-6px); } }
+@keyframes peek { from { opacity: 0; transform: translateY(62%); } 25% { opacity: 1; } to { transform: translateY(-6px); } }
 @keyframes bubble-in { from { opacity: 0; transform: translateY(8px) scale(.94); } }
 .is-waking .prelude__glow { opacity: 1; transform: scale(1.12); }
 .is-waking .prelude__wheel { opacity: .85; }
@@ -462,7 +462,7 @@ button.tile:hover { transform: translateY(-2px); }
 @media (max-width: 600px) { .unrolled__bar { padding: 10px 8px 10px 16px; gap: 4px; } .unrolled__name { font-size: 1.2rem; } .unrolled__bar .gold-button { padding: 9px 14px; } .unrolled__page { width: 170%; max-width: none; } }
 @media (prefers-reduced-motion: reduce) { .unrolled[open] { animation: none; } }
 /* Phones: Zibai waits for the star's message to pass before speaking */
-@media (max-width: 860px) and (max-aspect-ratio: 1/1), (max-aspect-ratio: 4/5) { body:has(.notice.is-in) .guide .bubble { opacity: 0; } }
+@media (max-width: 860px) and (max-aspect-ratio: 1/1), (max-aspect-ratio: 4/5) { .has-notice .guide .bubble { opacity: 0; } }
 
 /* Touch screens: the whole opening can be tapped, and taps answer at once */
 @media (hover: none), (pointer: coarse) { .prelude.is-waiting { pointer-events: auto; cursor: pointer; } }
@@ -484,7 +484,10 @@ button, a, .prelude { touch-action: manipulation; }
   .disc__arcs svg:first-child { filter: none; opacity: .3; }
   .disc__arcs svg:first-child path { stroke: var(--gold-bright); stroke-width: 9; stroke-linejoin: round; }
   .panel-open :is(.panel__title), .obtained .gold-title { animation: none; }
-  .panel-open .scene *, .panel-open .sky * { animation-play-state: paused; }
+  /* Named one by one: a rule for "everything inside" makes a phone re-check the whole page on every tap */
+  .panel-open :is(.sky__twinkle, .guide__zibai, .intro__hint, .node__spark, .casket__light) { animation-play-state: paused; }
+  .node:not(.is-named, .is-active, :focus-visible) .silk:not(.is-fitting) svg { display: none; }
+  .scroll__art :is(svg, canvas) { filter: none; }
   /* The name silk still twirls round its star, without the moving mask */
   .silk__wipe { -webkit-mask-image: none; mask-image: none; transform: none; will-change: auto; transition: none; }
   .silk--front .silk__spin { transform: rotate(calc(var(--turn) * 140deg)) scale(.76); }

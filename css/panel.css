@@ -112,7 +112,7 @@
 .panel-open:not(.is-descending) .disc__backlight,
 .panel-open:not(.is-descending) .disc__clouds,
 .panel-open:not(.is-descending) .dust,
-.panel-open:not(.is-descending) .dust > *,
+.panel-open:not(.is-descending) .dust > :is(svg, canvas),
 .panel-open:not(.is-descending) .twinkles,
 .panel-open:not(.is-descending) .figure__glow,
 .panel-open:not(.is-descending) .constellation__lines--glow,

@@ -13,7 +13,7 @@ window.Prelude = (() => {
   ];
   const picture = (ink, flip = 1) => `<svg viewBox="-350 -125 700 250">${cloud(0, 0, 1, ink, 'drift', flip)}</svg>`;
 
-  function start(el, wakeUp) {
+  function draw(el) {
     const bank = [[60, 850, 0.72, 'deep', 'swell'], [1540, 850, 0.8, 'deep', 'swell', -1], [560, 912, 0.6, 'deep', 'swell', -1], [1080, 905, 0.6, 'jade', 'swell']];
     const lanterns = [[-0.42, -0.3, 40, 0], [0.33, -0.34, 30, -2], [-0.36, 0.34, 26, -3.5]];
     el.innerHTML = `
@@ -27,9 +27,13 @@ window.Prelude = (() => {
       ${lanterns.map(([x, y, w, d]) => `<span class="heaven-lantern prelude__lantern" style="--x:${x};--y:${y};width:${w}px;animation-delay:${d}s">${LANTERN}</span>`).join('')}
       ${CLOUDS.map((c) => `<div class="prelude__cloud" style="--x:${c.x};--y:${c.y};--w:${c.w};--side:${c.side}">${picture(c.ink, c.flip)}</div>`).join('')}
       <div class="prelude__peek"><p class="bubble">Oh, a visitor! The moon's still asleep. ${touch.matches ? 'Tap' : 'Click'} to wake it.</p>
-        <img src="assets/zibai-peek.png" alt="" width="340" height="340">${picture('jade', -1)}</div>
+        <img src="assets/zibai-peek.webp" alt="" width="340" height="340">${picture('jade', -1)}</div>
       ${layer('heaven prelude__bank', bank.map((c) => cloud(...c)).join(''))}`;
     el.classList.add('is-waiting');
+  }
+
+  function start(el, wakeUp) {
+    if (!el.classList.contains('is-waiting')) draw(el);
 
     /* Everything leans a little towards the cursor, the nearest clouds most */
     const moon = el.querySelector('.prelude__moon');
@@ -69,5 +73,31 @@ window.Prelude = (() => {
     };
   }
 
-  return { start };
+  /*
+   * The opening is on screen from the very first moment: it is drawn as soon as the page has been read,
+   * and the rest (js/main.js) is built behind it. A tap that comes before then is remembered.
+   */
+  let early = false;
+  /* The sky follows the visitor's clock */
+  function skyByClock() {
+    const hour = new Date().getHours();
+    document.documentElement.dataset.hour = hour >= 5 && hour < 8 ? 'dawn' : hour >= 8 && hour < 17 ? 'day' : hour >= 17 && hour < 20 ? 'dusk' : 'night';
+  }
+  skyByClock();
+  setInterval(skyByClock, 60000);
+  const TAPS = ['click', 'pointerup', 'touchend'];
+  const remember = () => { early = true; };
+  const about = document.getElementById('about');
+  about.textContent = window.ABOUT;
+  document.documentElement.style.setProperty('--about', `${about.offsetHeight + parseFloat(getComputedStyle(about).marginTop)}px`);
+  // The cloud and silk colours are shared by every drawing, so they live in one place that is never replaced
+  document.body.insertAdjacentHTML('afterbegin', `<svg class="paints" width="0" height="0" aria-hidden="true">${window.Sky.defs()}</svg>`);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.getElementById('prelude').replaceChildren();
+  else {
+    document.getElementById('hint').textContent = `${touch.matches ? 'Tap' : 'Click'} anywhere to begin`;
+    draw(document.getElementById('prelude'));
+    TAPS.forEach((type) => addEventListener(type, remember));
+  }
+
+  return { start, tapped() { TAPS.forEach((type) => removeEventListener(type, remember)); return early; } };
 })();
