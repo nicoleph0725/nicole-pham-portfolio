@@ -1,0 +1,403 @@
+/* Zibai's pages (js/panel.js), the painted sky (js/sky.js) and the moments in between (js/world.js) */
+
+:root {
+  --gilding: linear-gradient(115deg, #FFF8D8 0%, #D8A83E 18%, #FFF0B2 34%, #BC8529 52%, #FFEFAE 68%, #D09C35 84%, #FFF8D8 100%);
+  /* fine gold-leaf grain, laid over anything gilded */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .9 0 0 0 0 .55 0 0 0 9 -5.600'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='.3'/%3E%3C/svg%3E");
+}
+.paints { position: absolute; }
+.panel :is(h2, h3, p, button, li), .notice p { font-variant-numeric: lining-nums !important; } /* a clear 1, never one that looks like an i */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.stars { display: block; height: 1em; width: calc(var(--n) * .98em); fill: #FFD65A; overflow: visible; }
+.stars path { stroke: #94651C; stroke-width: 1; paint-order: stroke; }
+.glyph { display: block; width: 100%; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.glyph [fill="#fff"] { fill: currentColor; }
+.glyph text { font: 700 11px var(--ui); fill: currentColor; stroke: none; }
+
+/* Gold lettering with a glint that passes now and then */
+.gold-title {
+  font: 600 clamp(2.1rem, 3.7vw, 3.1rem)/1.12 var(--display);
+  letter-spacing: .035em;
+  color: transparent;
+  background: linear-gradient(100deg, transparent 44%, #fff 50%, transparent 56%) 130% 0 / 300% 100% no-repeat, linear-gradient(180deg, #FFFDEB 0%, #FFEDA6 48%, #E2AD45 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  background-position: 130% 0, 0 0;
+}
+.panel-open .panel__title, .obtained .gold-title { animation: glint 1.8s ease-in-out 1.6s; } /* once, as you arrive */
+@keyframes glint { from { background-position: 130% 0, 0 0; } to { background-position: -30% 0, 0 0; } }
+
+/* ---- The painted sky ---- */
+.heaven { position: absolute; inset: 0; width: 100%; height: 100%; }
+.heaven--silk { inset: -2%; width: 104%; height: 104%; animation: drift-silk 17s ease-in-out infinite alternate; }
+@keyframes drift-silk { from { transform: translate(-10px, 6px); } to { transform: translate(14px, -10px); } }
+.heaven-moon { position: absolute; left: 50%; top: 54%; width: 135vh; height: 135vh; translate: -50% -50%; background: radial-gradient(closest-side, rgb(255 236 140 / .55) 40%, rgb(240 214 110 / .22) 62%, transparent 92%); }
+.heaven-moon :is(svg, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; }
+.heaven-moon__wheel { animation: spin 240s linear infinite; will-change: transform; }
+.heaven-lantern { position: absolute; animation: bob 5s ease-in-out infinite alternate; }
+.heaven-lantern svg { display: block; }
+@keyframes bob { from { transform: translateY(-6px); } to { transform: translateY(8px); } }
+:root:not(.panel-open) :is(.heaven--silk, .heaven-moon__wheel, .heaven-lantern),
+:is(.is-ascending, .is-descending) :is(.heaven--silk, .heaven-moon__wheel, .heaven-lantern) { animation-play-state: paused; }
+/* Up here the sky thins out towards the lower edge, and the parasol shows through the mist far below */
+.panel { background: linear-gradient(180deg, #0E362D 0%, #23614D 48%, rgb(104 146 100 / .94) 70%, rgb(172 196 132 / .42) 86%, rgb(214 222 160 / .3) 100%); }
+.heaven-moon { -webkit-mask-image: linear-gradient(#000 60%, transparent 72%); mask-image: linear-gradient(#000 60%, transparent 72%); }
+.sky__clouds { position: absolute; inset: 0; transition: transform 1.1s var(--ease-sky), opacity 1.1s; }
+.panel-open .sky__clouds { transform: translateY(20vh); }
+.is-entering .sky__clouds { opacity: .001; }
+
+/* ---- Header ---- */
+.panel__header { position: relative; z-index: 3; display: grid; justify-items: center; padding: 15px 120px 4px; text-align: center; }
+/* a pool of night behind the title, so the moon's rings never run through the letters */
+.panel__header::before { content: ""; position: absolute; z-index: -1; inset: -40px 0 -34px; background: radial-gradient(44% 62% at 50% 46%, #0F3A30 45%, rgb(15 58 48 / .75) 66%, transparent), linear-gradient(180deg, rgb(15 58 48 / .75), transparent); -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
+.panel__emblem { display: none; }
+.panel__title { padding: 0 .1em; }
+.panel__divider { width: min(360px, 60vw); height: 14px; background: url("../assets/sparkle.svg") center / 14px no-repeat, linear-gradient(90deg, transparent, #EBCB75 42%, transparent 46% 54%, #EBCB75 58%, transparent) center / 100% 1.5px no-repeat; }
+.panel-open .sound { position: fixed; top: 20px; bottom: auto; right: clamp(16px, 3vw, 42px); opacity: 1; background: #164A3D; }
+.panel__back { position: absolute; top: 20px; left: clamp(16px, 3vw, 42px); display: inline-flex; align-items: center; gap: 14px; min-height: 44px; padding: 5px 10px 5px 5px; color: #FFEDAE; }
+.panel__back-seal { position: relative; flex: none; display: grid; place-items: center; width: 34px; height: 34px; }
+.panel__back-seal::before, .panel__back-seal::after { content: ""; position: absolute; inset: 3px; transform: rotate(45deg); transition: transform .35s var(--ease), box-shadow .3s; }
+.panel__back-seal::before { border: 1.5px solid transparent; background: radial-gradient(circle at 36% 28%, #3E8B72, #124438) padding-box, var(--gilding) border-box; box-shadow: 0 0 14px rgb(255 224 130 / .4); }
+.panel__back-seal::after { inset: -2px; border: 1px solid rgb(255 224 136 / .45); }
+.panel__back svg { position: relative; z-index: 1; width: 16px; fill: none; stroke: #FFF7D6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .35s var(--ease); }
+.panel__back-label { font: 600 1rem/1 var(--display); letter-spacing: .14em; text-transform: uppercase; }
+.panel__back:hover svg { transform: translateY(2.5px); }
+.panel__back:hover .panel__back-seal::before { box-shadow: 0 0 22px rgb(255 230 150 / .85); }
+.panel__back:hover .panel__back-seal::after { transform: rotate(135deg); }
+
+.panel__scroll { position: relative; z-index: 1; flex: 1; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #D3A645 transparent; }
+.panel__body { min-height: 100%; display: grid; outline: none; }
+.panel__header, .panel__body { transition: opacity .6s; }
+.is-discovering :is(.panel__header, .panel__body) { opacity: 0; transition: none; }
+.is-discovering .panel__body { pointer-events: none; }
+.menu { width: 100%; max-width: 1240px; margin: auto; padding: 14px clamp(18px, 3.2vw, 46px) 44px; display: grid; gap: clamp(20px, 3vw, 44px); align-items: center; }
+.menu > * { animation: rise .6s var(--ease) both; }
+.menu > :nth-child(2) { animation-delay: .08s; }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+
+/* ---- Gilded jade: the surface everything is written on ---- */
+.gilt {
+  position: relative;
+  color: #F8F3DC;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background:
+    var(--grain) padding-box,
+    radial-gradient(120% 70% at 50% 0%, rgb(255 230 140 / .2), transparent 62%) padding-box,
+    linear-gradient(160deg, #1D5B4A, #0F3D32 58%, #2B5638) padding-box,
+    var(--gilding) border-box;
+  background-blend-mode: soft-light, normal, normal, normal;
+  box-shadow: 0 16px 40px rgb(8 34 27 / .5), 0 0 24px rgb(255 224 130 / .3), inset 0 0 0 5px rgb(15 61 50 / .5), inset 0 0 0 6px rgb(240 208 120 / .5);
+}
+.panel h3 { font: 600 1.6rem/1.2 var(--display); letter-spacing: .015em; color: #FFEDAE; }
+.panel p { font-weight: 400; font-size: .92rem; line-height: 1.7; }
+.panel .meta { color: #C9E2C8; font-size: .88rem; }
+.seal { flex: none; width: 52px; height: 52px; padding: 12px; border-radius: 50%; color: #FFF3C4; border: 2px solid transparent; background: radial-gradient(circle at 38% 28%, #55A587, #15493C) padding-box, var(--gilding) border-box; box-shadow: 0 0 12px rgb(255 226 140 / .35); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; font: 600 .82rem/1.3 var(--ui); color: #FFF2C6; border: 1px solid rgb(240 208 120 / .75); border-radius: 5px; background: linear-gradient(180deg, rgb(238 196 92 / .3), rgb(170 124 40 / .16)); }
+.chip__logo { width: 19px; color: #FFE28E; }
+.gems { display: grid; gap: 6px; font: 400 .92rem/1.6 var(--ui); }
+.gems li { position: relative; padding-left: 22px; }
+.gems li::before { content: ""; position: absolute; left: 3px; top: .5em; width: 8px; height: 8px; rotate: 45deg; background: linear-gradient(135deg, #FFF6CF, #D9A33A); }
+.gold-button { justify-self: start; padding: 10px 22px; font: 700 .9rem/1.3 var(--ui); color: #3B2A0B; text-decoration: none; border-radius: 6px; background: linear-gradient(180deg, #FFF2B8, #E2B24B); box-shadow: 0 0 14px rgb(255 224 130 / .4); }
+.gold-button:hover { background: linear-gradient(180deg, #FFFAE0, #F0C664); }
+
+.sheet { display: grid; gap: 14px; padding: 24px 24px 26px; animation: sheet-in .35s ease-out; }
+@keyframes sheet-in { from { opacity: 0; transform: translateX(8px); } }
+.sheet__head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding-bottom: 14px; border-bottom: 1px solid rgb(240 208 120 / .4); }
+.sheet__head > div { flex: 1; min-width: 120px; }
+.sheet__head .star-row { flex-basis: 100%; font-size: 19px; }
+.sheet .sheet__type { color: #C9E2C8; }
+.sheet .sheet__flavour { font: 500 1.12rem/1.5 var(--display); color: #F5DE9C; }
+.sheet .sheet__pending { color: #D9CD9F; font-size: .84rem; }
+
+/* ---- Projects ---- */
+.menu--scrolls { grid-template-columns: minmax(0, 1fr) minmax(290px, 350px); align-items: start; padding-top: 0; }
+.menu--scrolls .detail { align-self: center; }
+.scrolls { --card: min(17vw, 27vh, 208px); display: flex; justify-content: center; gap: calc(var(--card) * .16); padding-bottom: 30px; }
+.menu--scrolls > .scrolls { animation: none; }
+.scroll { position: relative; width: var(--card); aspect-ratio: 2 / 5; margin-top: calc(34px + var(--drop)); transform-origin: 50% -90px; animation: unfurl 1s cubic-bezier(.2, .7, .3, 1) calc(var(--n) * .12s) both; }
+.is-discovering .scroll { animation: none; }
+@keyframes unfurl { from { opacity: 0; transform: translateY(-120px) rotate(4deg); } 65% { opacity: 1; transform: rotate(-1.4deg); } }
+/* the silk cord it hangs from, and the light behind it */
+.scroll::before { content: ""; position: absolute; left: 50%; bottom: calc(100% - 28px); width: 3px; height: 320px; margin-left: -1.5px; background: linear-gradient(90deg, #A9742A, #FFEDAA, #A9742A); }
+.scroll::after { content: ""; position: absolute; z-index: -1; inset: -7% -22%; background: radial-gradient(closest-side, rgb(255 247 200 / .95), rgb(255 224 120 / .5) 60%, transparent); opacity: 0; transition: opacity .4s; }
+.scroll__art { display: block; transition: transform .4s var(--ease); }
+.scroll__art svg { display: block; width: 100%; overflow: visible; filter: drop-shadow(0 9px 12px rgb(20 48 34 / .45)); }
+.scroll__words { position: absolute; inset: auto 12% 11.5%; display: grid; justify-items: center; gap: 4px; transition: transform .4s var(--ease); }
+.scroll__name { font: 600 clamp(1.15rem, 1.7vw, 1.5rem)/1.1 var(--display); color: #FFF3C0; }
+.scroll__type { font-size: .72rem; font-weight: 400; line-height: 1.35; color: #DCEBD2; }
+.scroll__words .star-row { font-size: 15px; margin-top: 3px; }
+.scroll:hover .scroll__art { transform: translateY(4px); }
+.scroll.is-chosen::after { opacity: 1; }
+.scroll.is-chosen { animation: unfurl 1s cubic-bezier(.2, .7, .3, 1) calc(var(--n) * .12s) both, sway 5s ease-in-out 1.4s infinite alternate; }
+.is-discovering .scroll.is-chosen { animation: none; }
+@keyframes sway { from { transform: rotate(-.9deg); } to { transform: rotate(.9deg); } }
+
+/* ---- Tech stack ---- */
+.menu--stack { position: relative; max-width: 1040px; grid-template-columns: 1fr 1fr; gap: 26px; }
+.tablet { height: 100%; padding: 18px 26px 26px; transition: transform .3s var(--ease), box-shadow .3s; }
+.tablet:hover { transform: translateY(-3px); }
+.tablet::after { content: ""; position: absolute; left: 50%; top: -7px; width: 11px; height: 11px; margin-left: -6px; rotate: 45deg; border: 1px solid #A8761F; background: linear-gradient(135deg, #FFFBE4, #E2AE41); }
+.panel .tablet__numeral { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; font: 600 1rem/1 var(--display); letter-spacing: .16em; color: #FFE28E; }
+.tablet__numeral::before, .tablet__numeral::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #D9B152); }
+.tablet__numeral::after { scale: -1 1; }
+.tablet__head { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; }
+.stack__star { position: absolute; left: 50%; top: calc(50% - 15px); width: 46px; height: 46px; margin: -23px; border-radius: 50%; border: 2px solid transparent; background: url("../assets/sparkle.svg") center / 28px no-repeat padding-box, radial-gradient(circle, #4E9F83, #124438) padding-box, var(--gilding) border-box; box-shadow: 0 0 20px rgb(255 232 150 / .8); }
+
+/* ---- Hobbies ---- */
+.menu--bag { max-width: 1080px; grid-template-columns: minmax(0, 1fr) minmax(290px, 350px); }
+.bag { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 11px; padding: 22px; }
+.tile { display: flex; flex-direction: column; overflow: hidden; border-radius: 8px; background: #FBF6DF; transition: transform .2s, box-shadow .2s; }
+.tile__face { position: relative; display: grid; justify-items: center; padding: 15% 0 0; border-bottom-right-radius: 22px; background: var(--grain), linear-gradient(160deg, #1F6350, #4FA085 60%, #A9D8AE); background-blend-mode: soft-light, normal; }
+.tile[data-stars="5"] .tile__face { background-image: var(--grain), linear-gradient(160deg, #8B5E22, #CF9A3A 55%, #FFE594); }
+.tile__logo { width: 52%; color: #FFFBE6; }
+.tile .star-row { margin: 9% 0 -7px; font-size: 14px; }
+.tile__label { flex: 1; display: grid; place-items: center; padding: 11px 5px 7px; font: 600 .74rem/1.3 var(--ui); color: #24483C; }
+button.tile:hover { transform: translateY(-2px); }
+.tile.is-chosen { box-shadow: 0 0 0 3px #FFF6CF, 0 0 18px 5px rgb(255 226 130 / .75); }
+.tile--empty { aspect-ratio: .82; background: rgb(255 240 180 / .07); box-shadow: inset 0 0 0 1px rgb(240 208 120 / .3); }
+
+/* ---- Experience ---- */
+.menu--journey { max-width: 1100px; gap: 26px; }
+.road { position: relative; height: clamp(230px, 33vh, 300px); }
+.road__silk, .road__silk svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 6px 8px rgb(20 60 44 / .3)); }
+.lamp { position: absolute; width: 168px; margin-left: -84px; display: grid; justify-items: center; gap: 4px; }
+.lamp::before { content: ""; width: 2px; height: 22px; margin-bottom: -6px; background: #A9742A; }
+.lamp__light { width: 62px; filter: saturate(.8) brightness(.72); transition: filter .4s, transform .4s var(--ease); }
+.lamp__light svg { display: block; overflow: visible; }
+.lamp:hover .lamp__light { filter: none; }
+.lamp.is-chosen .lamp__light { filter: drop-shadow(0 0 16px #FFC85C) brightness(1.08); transform: scale(1.14); }
+.lamp__name { margin-top: 4px; padding: 5px 13px; font: 600 .84rem/1.3 var(--ui); color: #FFF2C6; border: 1px solid #D9B152; border-radius: 5px; background: #164A3D; }
+.lamp.is-chosen .lamp__name { color: #3B2A0B; background: linear-gradient(180deg, #FFF2B8, #E2B24B); }
+.rider { position: absolute; left: 0; top: 0; width: 200px; margin: -96px 0 0 -124px; pointer-events: none; opacity: 0; }
+.rider.is-left svg { transform: scaleX(-1); transform-origin: 62% 50%; }
+.journey-page { padding: 26px 32px 28px; }
+.journey-page article { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 44px; animation: sheet-in .35s ease-out; }
+.journey-page p:last-child { margin-top: 12px; }
+.panel .label { margin: 14px 0 8px; font: 600 1.12rem/1.3 var(--display); color: #FFE28E; }
+
+/* ---- Academics ---- */
+.almanac { position: relative; width: min(100%, 1000px); margin: auto; padding-left: 150px; }
+.almanac__tabs { position: absolute; left: 0; top: 34px; width: 158px; display: grid; gap: 10px; }
+.almanac__tab { min-height: 54px; padding: 8px 20px 8px 14px; text-align: left; font: 600 .84rem/1.35 var(--ui); color: #FFF4CF; border-radius: 8px 0 0 8px; border: 1.5px solid #D9B152; border-right: 0; background: #1D6450; transition: background .2s, translate .2s; }
+.almanac__tab:nth-child(3n+2) { background: #96702A; }
+.almanac__tab:nth-child(3n) { background: #A65F48; }
+.almanac__tab:hover { translate: -4px 0; }
+.almanac__tab.is-chosen { translate: -8px 0; color: #3B2A0B; background: linear-gradient(180deg, #FFF2B8, #E2B24B); }
+.almanac__page { z-index: 1; display: grid; grid-template-columns: 290px minmax(0, 1fr); min-height: min(430px, 56vh); }
+.almanac__page > * { animation: sheet-in .35s ease-out; }
+.almanac__cover { display: grid; align-content: center; justify-items: center; gap: 6px; padding: 26px 22px; text-align: center; border-right: 1px solid rgb(240 208 120 / .5); }
+.almanac__dial { width: 190px; margin-bottom: 10px; }
+.almanac__dial svg { display: block; overflow: visible; }
+.almanac__dial text { font: 600 50px var(--display); fill: #FFEDAE; text-anchor: middle; }
+.almanac__rows { display: grid; align-content: center; gap: 20px; padding: 28px 30px; }
+.almanac__rows ul { display: grid; gap: 11px; }
+.almanac__row { display: flex; align-items: center; gap: 16px; padding: 13px 18px; font: 600 .92rem/1.45 var(--ui); color: #1F4639; border-radius: 6px; background: linear-gradient(90deg, #FFFBE3, #E3EDC4); box-shadow: 0 0 0 1px #D9B152; }
+@media (min-width: 1000px) { .almanac__rows .almanac__modules { grid-template-columns: 1fr 1fr; } }
+.almanac__modules .almanac__row { padding: 11px 15px; gap: 13px; font-size: .86rem; }
+.panel .almanac__heading { margin: 0 0 -8px; font-size: 1.35rem; }
+.panel .almanac__grade { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 6px 18px; border: 1.5px solid #E2BC59; border-radius: 99px; background: #15493C; font: 600 .78rem/1.3 var(--ui); color: #F3E9C4; }
+.almanac__grade strong { font: 600 1.6rem/1.1 var(--display); font-variant-numeric: lining-nums; color: #FFE28E; }
+.almanac__moon { flex: none; width: 28px; height: 28px; overflow: hidden; border-radius: 50%; border: 2px solid #B98228; background: #1D5B4A; }
+.almanac__moon i { display: block; width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle at 40% 36%, #FFFBE0, #F2D668); animation: wax 1.1s var(--ease) calc(.3s + var(--n) * .12s) both; }
+@keyframes wax { from { transform: translateX(-105%); } }
+
+/* ---- Contact ---- */
+.menu--talk { max-width: 1060px; align-content: end; margin-bottom: 0; gap: 20px; padding-bottom: 34px; }
+.options { justify-self: end; width: min(400px, 100%); display: grid; gap: 9px; }
+.option { display: flex; align-items: center; gap: 13px; width: 100%; min-height: 46px; padding: 7px 20px 7px 14px; text-align: left; text-decoration: none; font: 600 .92rem/1.35 var(--ui); color: #FFF4CF; border: 1.5px solid #D9B152; border-radius: 99px; background: linear-gradient(90deg, #14493B, #1F6350); box-shadow: 0 5px 14px rgb(14 48 36 / .35); transition: background .2s, color .2s; }
+.option:is(:hover, :focus-visible) { color: #3B2A0B; background: linear-gradient(180deg, #FFF6CC, #EBC365); }
+.option__logo { flex: none; width: 23px; }
+/* the conversation floats clear of the lower edge; very short screens keep a small gap instead */
+@media (min-height: 621px) { .panel__body:has(> .menu--talk) { grid-template-rows: 1fr auto 11vh; } }
+@media (min-height: 621px) { .panel__body > .menu--talk { grid-row: 2; } }
+.talk__box { display: grid; grid-template-columns: 252px minmax(0, 1fr); gap: 14px; align-items: center; min-height: 176px; padding: 0 36px 0 16px; }
+.talk__zibai { width: 270px; height: auto; margin: -96px 0 -14px -14px; pointer-events: none; filter: drop-shadow(0 0 10px rgb(255 246 196 / .7)); animation: bob 3.4s ease-in-out infinite alternate; }
+.talk__words { padding: 22px 0; }
+.panel .talk__line { min-height: 3.4em; margin-top: 6px; font-size: 1.06rem; }
+
+/* ---- A section's first appearance ---- */
+.area { position: absolute; z-index: 4; left: 50%; top: 20%; width: min(680px, 92vw); padding: 24px 20px 26px; translate: -50% -50%; text-align: center; pointer-events: none; background: radial-gradient(closest-side, rgb(10 48 38 / .9), rgb(10 48 38 / .62) 60%, transparent); animation: area 2.5s ease both; }
+.panel .area__name { font: 600 clamp(2.6rem, 5.4vw, 4.4rem)/1.1 var(--display); color: #FFF3C0; }
+.area__line { display: block; height: 15px; margin: 8px auto; background: url("../assets/sparkle.svg") center / 15px no-repeat, linear-gradient(90deg, transparent, #EBCB75 40%, transparent 46% 54%, #EBCB75 60%, transparent) center / 90% 1.5px no-repeat; }
+.panel .area__place { font-size: 1rem; color: #EFE3B4; }
+@keyframes area { 0%, 16% { opacity: 0; transform: translateY(8px); } 38%, 80% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.meteor { position: absolute; z-index: 3; inset: 0; overflow: hidden; pointer-events: none; }
+.meteor i { position: absolute; left: 0; top: 0; width: 40vw; height: 4px; border-radius: 9px; background: linear-gradient(90deg, transparent, #F2CB64 60%, #FFFBE0); animation: meteor 1.4s cubic-bezier(.45, 0, .8, .6) .8s both; }
+@keyframes meteor { from { transform: translate(-50vw, 0) rotate(22deg); } to { transform: translate(112vw, 66vh) rotate(22deg); } }
+
+/* ---- Small notice when a star is lit ---- */
+.notices { position: fixed; z-index: 12; left: 50%; top: 22px; translate: -50% 0; pointer-events: none; }
+.panel-open .notices { visibility: hidden; } /* never over something being read */
+.notice { display: flex; align-items: center; gap: 12px; width: max-content; max-width: 92vw; padding: 9px 22px 9px 12px; color: #F8F3DC; border: 1px solid #D9B152; border-radius: 99px; background: #15493C; opacity: 0; transform: translateY(-10px); transition: opacity .5s, transform .5s; }
+.notice.is-in { opacity: 1; transform: none; }
+.notice__mark { flex: none; width: 28px; height: 28px; background: url("../assets/sparkle.svg") center / 24px no-repeat; }
+.notice__title { font: 600 1.14rem/1.25 var(--display); color: #FFEDAE; }
+.notice__text { font: 400 .76rem/1.4 var(--ui); }
+
+/* ---- Stars wait in unlit jade until their section has been visited ---- */
+.node:not(.is-awake) .node__emblem {
+  background: radial-gradient(circle at 34% 24%, rgb(224 246 224 / .32), transparent 36%) padding-box, radial-gradient(circle, #15493C 0%, #246B56 58%, #58A588 100%) padding-box, conic-gradient(from 200deg, #E9CF8E, #FFF3CB, #CFA95A, #F5D88B, #FFF3CB, #E9CF8E) border-box;
+  box-shadow: 0 0 10px rgb(255 232 163 / .45), inset 0 0 12px rgb(10 44 35 / .6);
+}
+.node:not(.is-awake) .node__halo { opacity: .34; }
+.node:not(.is-awake):is(:hover, :focus-visible, .is-active) .node__halo { opacity: 1; }
+.node:not(.is-awake) .node__spark { display: none; }
+.node.is-awake .node__burst { opacity: .8; scale: 1.42; transition: opacity 1.6s, scale 1.8s var(--ease); }
+
+/* ---- The horse of moonlight (drawn in js/art.js): one still leap that glides by ---- */
+.run { will-change: transform, opacity; }
+.run svg { display: block; width: 100%; overflow: visible; filter: drop-shadow(0 0 1.5px rgb(64 118 88 / .9)) drop-shadow(0 0 7px rgb(255 246 196 / .75)); } /* the fine edge keeps it clear against the moon */
+.run--sky { position: absolute; z-index: 1; left: 0; top: calc(var(--cy) - var(--size) * .37); width: calc(var(--size) * .27); pointer-events: none; animation: run-sky 7.5s linear both; }
+@keyframes run-sky {
+  0% { opacity: 0; transform: translate(2vw, 40%) rotate(-7deg); }
+  20% { opacity: .92; }
+  50% { transform: translate(40vw, -10%) rotate(-1deg); }
+  76% { opacity: .92; }
+  100% { opacity: 0; transform: translate(80vw, 24%) rotate(7deg); }
+}
+
+/* ---- Little Zibai on her cloud ---- */
+.guide { --chibi: min(17vh, 148px); position: absolute; z-index: 3; left: calc(var(--gutter) - 10px); bottom: calc(82px + 3vh); width: calc(var(--chibi) * 1.9); height: calc(var(--chibi) * 1.2); transition: opacity 1s .5s; }
+.guide__cloud { position: absolute; left: 0; bottom: 0; width: 100%; }
+.guide__cloud :is(svg, canvas) { display: block; width: 100%; }
+.guide__zibai { position: absolute; left: 24%; bottom: 27%; width: var(--chibi); animation: bob 4.6s ease-in-out infinite alternate; filter: drop-shadow(0 0 8px rgb(255 246 196 / .55)); }
+.guide__zibai img { display: block; width: 100%; height: auto; }
+.bubble { width: max-content; padding: 11px 17px; font: 600 .84rem/1.5 var(--ui); text-wrap: balance; color: #3B2A0B; border: 1.5px solid #D9A93F; border-radius: 16px; background: linear-gradient(180deg, #FFFCEB, #F8EBBE); }
+.bubble::after { content: ""; position: absolute; width: 11px; height: 11px; border: solid #D9A93F; background: #FBF2D0; rotate: 45deg; }
+.guide .bubble { position: absolute; left: 80%; bottom: 62%; max-width: 215px; opacity: 0; transform: translate(-6px, 4px) scale(.96); transform-origin: 0 80%; transition: opacity .35s, transform .35s var(--ease); pointer-events: none; }
+.guide .bubble::after { left: -7px; bottom: 16px; border-width: 0 0 1.5px 1.5px; }
+.guide.is-talking .bubble { opacity: 1; transform: none; }
+.panel-open :is(.guide, .intro) { opacity: 0; transition: opacity .3s; }
+.casket { position: absolute; left: 69%; bottom: 22%; width: calc(var(--chibi) * .54); animation: casket-in .7s var(--ease); }
+.casket svg { display: block; width: 100%; overflow: visible; }
+.casket:not(.is-open):hover { filter: brightness(1.1); }
+.casket__lid { transition: transform .6s var(--ease); }
+.casket__light { opacity: .45; transition: opacity .6s; }
+.casket.is-open .casket__lid { transform: translateY(-15px); }
+.casket.is-open .casket__light { opacity: 1; }
+@keyframes casket-in { from { opacity: 0; transform: translateY(10px) scale(.8); } }
+.is-entering .guide { opacity: 0; pointer-events: none; }
+.obtained { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; color: #F8F3DC; background: rgb(8 36 28 / .6); }
+.obtained[open] { display: grid; align-content: center; justify-items: center; }
+.obtained::backdrop { background: transparent; }
+.obtained__band { width: 100%; padding: 30px 20px 34px; text-align: center; background: linear-gradient(90deg, transparent, #11402F 24% 76%, transparent); animation: rise .5s ease-out; }
+.obtained__gifts { display: flex; justify-content: center; gap: 30px; margin: 22px 0; font: 400 .84rem/1.45 var(--ui); }
+.obtained__gifts li { display: grid; justify-items: center; align-content: start; gap: 10px; width: 118px; }
+.obtained__gifts .seal { width: 66px; height: 66px; padding: 15px; }
+.obtained__message { max-width: 46ch; margin: 0 auto; font-weight: 400; }
+.obtained__close { margin-top: 22px; padding: 10px 20px; font: 600 .86rem/1.4 var(--ui); }
+
+/* ---- The opening ---- */
+.is-over-moon { cursor: pointer; }
+.prelude { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+.prelude:empty { display: none; }
+.prelude > * { will-change: transform; }
+.prelude .sky__twinkle { will-change: auto; }
+.prelude__moon, .prelude__cloud, .prelude__lantern { position: absolute; left: calc(var(--cx) + var(--x, 0) * var(--size)); top: calc(var(--cy) + var(--y, 0) * var(--size)); }
+.prelude__moon { width: calc(var(--size) * .9); height: calc(var(--size) * .9); margin: calc(var(--size) * -.45) 0 0 calc(var(--size) * -.45); transition: transform 1.25s cubic-bezier(.5, 0, .2, 1), opacity .8s ease-in .5s; }
+.prelude__wheel, .prelude__face :is(svg, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; }
+.prelude__face { position: absolute; inset: 26.7%; border-radius: 50%; overflow: hidden; }
+.prelude__face::after { content: ""; position: absolute; inset: 0; border: 1.5px solid rgb(217 182 88 / .5); border-radius: 50%; }
+.prelude__glow { position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 240 160 / .62) 44%, rgb(240 214 110 / .24) 66%, transparent); opacity: .34; transition: opacity .9s, transform .9s; }
+.prelude__moon.is-near .prelude__glow { opacity: .62; }
+.prelude__wheel { opacity: .3; animation: spin 240s linear infinite; transition: opacity .9s; }
+.prelude__shade { position: absolute; inset: -3%; border-radius: 50%; background: radial-gradient(circle at 62% 56%, #123F33 32%, #2F7561 90%); transform: translate(-15%, -5.500%); will-change: transform; transition: transform 1s cubic-bezier(.4, 0, .3, 1); }
+.prelude__cloud { width: calc(var(--w) * var(--size)); translate: -50% -50%; transition: transform 1.5s cubic-bezier(.5, 0, .25, 1), opacity 1.2s ease-in .2s; }
+.prelude__cloud :is(svg, canvas), .prelude__peek :is(svg, canvas) { display: block; width: 100%; overflow: visible; }
+.prelude__lantern { transition: opacity .9s; }
+.prelude__silk { inset: -2%; width: 104%; height: 104%; animation: drift-silk 11s ease-in-out infinite alternate; transition: opacity 1.1s; }
+.prelude__bank { transition: transform 1.3s cubic-bezier(.5, 0, .3, 1), opacity 1.2s; }
+.prelude__peek { --chibi: min(27vh, 250px); position: absolute; left: calc(var(--cx) - var(--size) * .36); bottom: 3vh; width: calc(var(--chibi) * 1.7); translate: -50% 0; transition: transform 1.2s cubic-bezier(.6, -.2, .4, 1), opacity .9s ease-in .3s; }
+.prelude__peek img { display: block; width: var(--chibi); height: auto; margin: 0 auto calc(var(--chibi) * -.13); animation: peek 1s var(--ease) .5s both, bob 4s ease-in-out 1.5s infinite alternate; }
+.prelude__peek :is(svg, canvas) { position: relative; }
+.is-entering .credit { opacity: 0; } /* the clouds are in front of it until the moon is up */
+.prelude__peek .bubble { position: absolute; right: 78%; bottom: 66%; max-width: 205px; animation: bubble-in .5s var(--ease) 1.3s both; transition: opacity .25s; }
+.prelude__peek .bubble::after { right: -7px; bottom: 16px; border-width: 1.5px 1.5px 0 0; }
+@keyframes peek { from { transform: translateY(62%); } to { transform: translateY(-6px); } }
+@keyframes bubble-in { from { opacity: 0; transform: translateY(8px) scale(.94); } }
+.is-waking .prelude__glow { opacity: 1; transform: scale(1.12); }
+.is-waking .prelude__wheel { opacity: .85; }
+.is-waking .prelude__shade { transform: translate(-112%, -20%); }
+.is-waking .bubble { opacity: 0; }
+.is-parting .prelude__cloud { transform: translateX(calc(var(--side) * 74vw)); opacity: 0; }
+.is-parting .prelude__bank { transform: translateY(46vh); opacity: 0; }
+.is-parting .prelude__peek { transform: translateY(70vh); opacity: 0; }
+.is-parting :is(.prelude__silk, .prelude__lantern, .sky__twinkle) { opacity: 0; animation-play-state: paused; }
+/* it shrinks into the very spot where the parasol's own moon appears */
+.is-settling .prelude__moon { transform: translate(calc(var(--size) * .2009), calc(var(--size) * -.212)) scale(.44); opacity: 0; }
+
+/* ---- The sky follows the clock, always in Zibai's jade, moon-yellow and gold; night is the sky as drawn ---- */
+[data-hour="dawn"] .sky { background: linear-gradient(118deg, #17483B 0%, #347A62 32%, #7FB58B 56%, #E6DC98 80%, #FFF0B4 100%); }
+[data-hour="day"] .sky { background: linear-gradient(118deg, #1C5C4A 0%, #348068 32%, #69AE8E 58%, #B4DAA6 80%, #F1F0B8 100%); }
+[data-hour="dusk"] .sky { background: linear-gradient(118deg, #143C31 0%, #33614A 32%, #8C8B4A 56%, #DDAA52 80%, #EDB083 100%); }
+
+/* ---- Narrow screens ---- */
+@media (max-width: 860px), (max-aspect-ratio: 4/5) {
+  .panel__header { padding: calc(14px + env(safe-area-inset-top)) 70px 6px 72px; justify-items: start; text-align: left; }
+  .gold-title { font-size: 1.95rem; }
+  .panel__divider { display: none; }
+  .panel__back, .panel-open .sound { top: calc(12px + env(safe-area-inset-top)); }
+  .panel__back-label { display: none; }
+  .panel__back { left: 14px; padding: 5px; }
+  .panel-open .sound { right: 14px; }
+  .heaven-moon { width: 100vh; height: 100vh; top: 46%; }
+  .heaven-lantern { scale: .7; }
+  .menu, .menu--scrolls, .menu--bag { grid-template-columns: minmax(0, 1fr); align-items: start; margin-top: 0; padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+  .scrolls { --card: min(37vw, 190px); justify-content: safe center; gap: 18px; margin: 0 calc(clamp(18px, 3.2vw, 46px) * -1); padding: 0 26px 26px; overflow: auto hidden; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .scroll { flex: none; scroll-snap-align: center; margin-top: calc(26px + var(--drop) * .5); }
+  .menu--stack { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 18px; }
+  .stack__star { display: none; }
+  .bag { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 16px; }
+  .tile--empty:nth-child(n+7) { display: none; }
+  .panel__header::before { background: linear-gradient(180deg, #0F3A30 50%, transparent); }
+  .road { height: 200px; }
+  .lamp { width: 88px; margin-left: -44px; }
+  .lamp__light { width: 48px; }
+  .lamp__name { padding: 4px 7px; font-size: .72rem; }
+  .rider { width: 130px; margin: -62px 0 0 -81px; }
+  .journey-page { padding: 22px; }
+  .journey-page article { grid-template-columns: minmax(0, 1fr); }
+  .almanac { padding: 0; }
+  .almanac__tabs { position: relative; top: 0; width: auto; margin: 10px 8px 0; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
+  .almanac__tab { padding: 8px; font-size: .76rem; text-align: center; border: 1.5px solid #D9B152; border-bottom: 0; border-radius: 8px 8px 0 0; }
+  .almanac__tab:hover, .almanac__tab.is-chosen { translate: none; }
+  .almanac__page { grid-template-columns: minmax(0, 1fr); }
+  .almanac__cover { border-right: 0; border-bottom: 1px solid rgb(240 208 120 / .5); }
+  .almanac__dial { width: 150px; }
+  .almanac__rows { padding: 22px; }
+  .almanac__dial { margin-bottom: 0; }
+  .menu--talk { margin-top: auto; padding: 0 14px 20px; gap: 16px; }
+  .options { justify-self: center; }
+  .talk__box { grid-template-columns: 128px minmax(0, 1fr); gap: 10px; padding: 0 18px 0 4px; }
+  .talk__zibai { width: 146px; margin: -50px 0 0 -8px; }
+  .panel .talk__line { min-height: 6.8em; font-size: .95rem; }
+  .obtained__gifts { gap: 10px; }
+}
+
+/* ---- The main page and the opening on upright screens (sizes come from css/base.css) ---- */
+@media (max-width: 860px) and (max-aspect-ratio: 1/1), (max-aspect-ratio: 4/5) {
+  .guide { --chibi: inherit; left: max(8px, 50% - 165px); bottom: calc(66px + env(safe-area-inset-bottom)); height: calc(var(--chibi) * 1.12); }
+  .guide .bubble { max-width: 158px; padding: 8px 12px; font-size: .78rem; }
+  .prelude__moon { scale: 1.3; }
+  .prelude__peek { --chibi: min(25vh, 230px, 43vw); left: 62%; bottom: 6vh; }
+  .prelude__peek .bubble { max-width: 150px; right: 74%; }
+  .prelude__silk { opacity: .55; }
+  .run--sky { width: max(170px, calc(var(--size) * .4)); }
+  .notices { top: auto; bottom: calc(var(--foot) + 4px); }
+}
+
+/* ---- And on a phone on its side ---- */
+@media (min-aspect-ratio: 1/1) and (max-height: 520px) {
+  .guide { --chibi: 23vh; left: 18px; bottom: 58px; }
+  .guide .bubble { max-width: 150px; padding: 7px 11px; font-size: .7rem; }
+  .prelude__peek { --chibi: 38vh; }
+  .prelude__peek .bubble { bottom: 30%; max-width: 150px; padding: 8px 12px; font-size: .74rem; }
+}
+
+/* ---- The smallest phones ---- */
+@media (max-width: 350px) and (max-aspect-ratio: 1/1) {
+  .credit { font-size: .5rem; }
+  .prelude__peek .bubble { max-width: 122px; padding: 9px 11px; font-size: .76rem; }
+}

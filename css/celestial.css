@@ -1,0 +1,145 @@
+/* The celestial parasol disc. Each moving part is its own layer, so rotation is GPU-composited. */
+
+.disc {
+  position: absolute;
+  left: calc(var(--cx) - var(--size) / 2);
+  top: calc(var(--cy) - var(--size) / 2);
+  width: var(--size);
+  height: var(--size);
+  transition: transform .9s var(--ease);
+}
+
+.disc > *, .disc__rings > * { position: absolute; inset: 0; }
+.disc :is(svg, canvas) { width: 100%; height: 100%; overflow: visible; }
+
+/* Warm buttery champagne-gold rim glow (#F5D88B) hugging the parasol edge behind the clouds */
+.disc__backlight {
+  inset: -42% !important;
+  background: radial-gradient(circle closest-side,
+    rgb(245 216 139 / .78) 0 47.5%,
+    rgb(235 198 108 / .58) 51.5%,
+    rgb(220 182 96 / .28) 57.5%,
+    rgb(208 172 90 / .11) 66%,
+    transparent 82%);
+  animation: breathe 9s ease-in-out infinite alternate;
+}
+
+/* The moon, its corona and the entrance arcs share one spot, set by js/celestial.js */
+.disc__halo, .disc__moon, .disc__arcs { translate: var(--moon-x) var(--moon-y); }
+
+/* Warm golden moonlit corona bathing the hub and ribs in honey-gold light */
+.disc__halo {
+  background: radial-gradient(circle closest-side,
+    rgb(255 249 220 / .24) 0 16%,
+    rgb(255 236 168 / .9) 18.2%,
+    rgb(238 190 88 / .54) 23.5%,
+    rgb(212 158 58 / .26) 35%,
+    rgb(190 140 52 / .09) 50%,
+    transparent 70%);
+}
+
+.disc__filigree { animation: spin 260s linear infinite; will-change: transform; }
+.disc__orbit { animation: spin 340s linear infinite reverse; will-change: transform; }
+/* Golden star dust: three fine sheets orbiting the moon at different speeds, each fading in and out */
+.dust { position: absolute; inset: 0; animation: spin 190s linear infinite; will-change: transform; }
+.dust:nth-child(2) { animation-duration: 280s; animation-direction: reverse; }
+.dust:nth-child(3) { animation-duration: 140s; }
+.dust > * { animation: dust-fade 7s ease-in-out infinite alternate; }
+.dust:nth-child(2) > * { animation-duration: 5s; animation-delay: -3s; }
+.dust:nth-child(3) > * { animation-duration: 9s; animation-delay: -6s; }
+
+.disc__clouds { animation: drift 16s ease-in-out infinite alternate; }
+
+.twinkles { position: absolute; inset: 0; animation: twinkle 4s ease-in-out infinite alternate; }
+.twinkle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  margin: -1.5px;
+  border-radius: 50%;
+  background: #FFF9DC;
+  box-shadow: 0 0 7px 1.5px rgb(255 232 163 / .92);
+}
+
+/*
+ * ---- Entrance: hidden until the arcs reach the core, then the disc resolves outward ----
+ * Hidden means .001 rather than 0, so the browser paints everything ahead of time and the reveal never stutters.
+ */
+.disc__backlight, .disc__halo, .disc__moon, .disc__base, .disc__stars, .disc__rings, .disc__clouds {
+  transition: opacity 1.1s ease-out, scale 1.3s var(--ease);
+}
+.is-entering :is(.disc__backlight, .disc__halo, .disc__moon, .disc__base, .disc__stars, .disc__rings, .disc__clouds) { opacity: .001; }
+.is-entering .disc__base { scale: .35; }
+.is-entering .disc__rings { scale: .7; }
+.is-entering .disc__halo { scale: .2; }
+.disc__rings { transition-delay: .1s; }
+.disc__clouds, .disc__stars { transition-delay: .3s; }
+
+.disc__arcs path { fill: #FFFDF4; }
+.disc__arcs svg { position: absolute; inset: 0; }
+.disc__arcs svg:first-child { opacity: .72; filter: blur(14px); }
+.disc__arcs svg:first-child path { fill: var(--gold-bright); }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes dust-fade { from { opacity: .45; } to { opacity: 1; } }
+@keyframes twinkle { from { opacity: .12; } to { opacity: 1; } }
+@keyframes breathe { from { transform: scale(.988); } to { transform: scale(1.03); } }
+@keyframes drift { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }
+
+/* ---- Zibai's horse: razor-crisp blazing warm-gold starlight behind the nodes ---- */
+.figure,
+.figure :is(svg, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.figure {
+  left: calc(var(--cx) - var(--map) / 2);
+  top: calc(var(--cy) - var(--map) / 2);
+  width: var(--map);
+  height: var(--map);
+  pointer-events: none;
+  transition: transform .9s var(--ease);
+}
+/* Tight, luminous multi-layered SVG feGaussianBlur glow in its own GPU layer */
+.figure__glow { will-change: opacity; animation: glow-breathe 5.5s ease-in-out infinite alternate; }
+.figure__glow-outer path { fill: none; stroke: #DF9E2F; stroke-width: 4.8; stroke-linecap: round; stroke-linejoin: round; opacity: .82; }
+.figure__glow-inner path { fill: none; stroke: #FFE8A3; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+.figure__light { transition: opacity 1.6s ease-out .9s; }
+.is-entering .figure__light { opacity: .001; }
+
+/* Crisp 4-point star glints perched along key highlights of the horse silhouette */
+.figure .figure__glints svg {
+  inset: auto;
+  width: 6%;
+  height: 6%;
+  margin: -3%;
+  fill: #FFFDF4;
+  filter: drop-shadow(0 0 3px #FFE8A3);
+  animation: glint-pulse 3.6s ease-in-out infinite alternate;
+  animation-delay: calc(var(--g, 0) * -.75s);
+}
+.is-entering .figure__glints { opacity: .001; }
+.figure__glints { transition: opacity 1.2s ease-out 1.1s; }
+@keyframes glint-pulse {
+  from { opacity: .45; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.15); }
+}
+@keyframes glow-breathe { from { opacity: .72; } to { opacity: 1; } }
+
+.figure__outline path {
+  fill: none;
+  stroke: #FFF9DC;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1.2;
+  stroke-dashoffset: 0;
+  /* never fade these: fifty fading lines would mean fifty layers for the graphics chip */
+  transition: stroke-dashoffset 1.7s cubic-bezier(.5, 0, .2, 1);
+  transition-delay: calc(.25s + var(--d) * .9s);
+}
+.is-entering .figure__outline path { stroke-dashoffset: 1.08; }
+.figure__stars { display: none; }
+.figure__stars line { stroke: #FFE8A3; stroke-width: 1.3; }
+.figure__stars path { fill: #FFF7D6; }
+
+@media (max-width: 860px) and (max-aspect-ratio: 1/1), (max-aspect-ratio: 4/5) {
+  .disc__clouds { opacity: .82; }
+}

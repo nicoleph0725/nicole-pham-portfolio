@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nicole Pham</title>
+  <meta name="description" content="The personal portfolio of Nicole Pham: projects, academics, experience and more.">
+  <meta name="theme-color" content="#14463A">
+  <script>document.documentElement.classList.add('is-entering')</script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Charm:wght@700&family=Cormorant+Garamond:wght@400;500;600&family=Merriweather:wght@400;600;700&display=swap">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/celestial.css">
+  <link rel="stylesheet" href="css/constellation.css">
+  <link rel="stylesheet" href="css/panel.css">
+  <link rel="stylesheet" href="css/game.css">
+
+  <!-- Plain deferred scripts (not modules) so index.html also works when opened by double-click. -->
+  <script defer src="js/content.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/horse.js"></script>
+  <script defer src="js/celestial.js"></script>
+  <script defer src="js/sky.js"></script>
+  <script defer src="js/prelude.js"></script>
+  <script defer src="js/art.js"></script>
+  <script defer src="js/effects.js"></script>
+  <script defer src="js/bake.js"></script>
+  <script defer src="js/panel.js"></script>
+  <script defer src="js/world.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <div class="sky__smoke"></div>
+    <div class="sky__dust" id="sky-dust"></div>
+    <div class="sky__clouds" id="sky-clouds"></div>
+  </div>
+
+  <!-- The opening, drawn by js/prelude.js and removed once the moon is awake -->
+  <div class="prelude" id="prelude" aria-hidden="true"></div>
+
+  <main class="scene" id="scene">
+    <div class="scene__inner">
+      <!-- Celestial parasol: SVG layers are drawn by js/celestial.js -->
+      <div class="disc" id="disc" aria-hidden="true"></div>
+
+      <!-- Zibai's constellation figure: line art from js/horse.js -->
+      <div class="figure" id="figure" aria-hidden="true"></div>
+
+      <header class="intro">
+        <h1 class="intro__name">Nicole Pham</h1>
+        <p class="intro__line intro__about" id="about"></p> <!-- written in js/content.js -->
+        <p class="intro__hint" id="hint" aria-live="polite">Choose a star to explore</p>
+        <noscript><p class="intro__line">Please enable JavaScript to explore the constellation.</p></noscript>
+      </header>
+
+      <!-- Nodes are created from js/content.js -->
+      <nav class="constellation" id="constellation" aria-label="Portfolio sections">
+        <svg class="constellation__lines constellation__lines--glow" id="line-glow" aria-hidden="true"></svg>
+        <svg class="constellation__lines" id="lines" aria-hidden="true"></svg>
+        <ul class="constellation__nodes" id="nodes"></ul>
+      </nav>
+    </div>
+
+    <footer class="credit">
+      This is a non-commercial personal portfolio inspired by Genshin Impact. All character designs, names, and official assets belong to HoYoverse / COGNOSPHERE PTE. LTD. This site is not affiliated with or endorsed by HoYoverse.
+    </footer>
+  </main>
+
+  <!-- Parallax cloud banks that sweep past the camera when ascending into or descending from the clouds -->
+  <div class="cloud-veil" id="cloud-veil" aria-hidden="true"></div>
+
+  <section class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title" inert>
+    <div class="panel__clouds" id="panel-clouds" aria-hidden="true"></div>
+
+    <header class="panel__header">
+      <span class="panel__emblem" aria-hidden="true"><img id="panel-icon" alt="" width="26" height="26"></span>
+      <h2 class="panel__title gold-title" id="panel-title"></h2>
+      <span class="panel__divider" aria-hidden="true"></span>
+      <button class="panel__back" id="panel-close" type="button" aria-label="Return to constellation">
+        <span class="panel__back-seal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v13M6.5 12.5L12 18l5.5-5.5"/></svg></span>
+        <span class="panel__back-label" aria-hidden="true">Constellation</span>
+      </button>
+    </header>
+
+    <div class="panel__scroll" id="panel-scroll">
+      <div class="panel__body" id="panel-body" tabindex="-1"></div>
+    </div>
+  </section>
+
+  <button class="sound" id="sound" type="button" aria-label="Sound" aria-pressed="true" title="Sound on">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/>
+      <path class="sound__on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/>
+      <path class="sound__off" d="M16 9.5l5 5M21 9.5l-5 5"/>
+    </svg>
+  </button>
+
+  <canvas class="sparkles" id="sparkles" aria-hidden="true"></canvas>
+</body>
+</html>

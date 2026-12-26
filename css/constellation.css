@@ -1,0 +1,257 @@
+/* Constellation nodes and star-lines */
+
+.constellation {
+  --node: clamp(46px, calc(8.4 * var(--u)), 92px);
+  position: absolute;
+  z-index: 2;
+  left: calc(var(--cx) - var(--map) / 2);
+  top: calc(var(--cy) - var(--map) / 2);
+  width: var(--map);
+  height: var(--map);
+  transition: transform .9s var(--ease);
+}
+
+.constellation__lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+
+/* Star-lines: multi-layered warm-gold feGaussianBlur glow and bright #FFF9DC core */
+.constellation__lines--glow { will-change: opacity; animation: glow-breathe 4.4s ease-in-out infinite alternate; }
+.constellation__lines--glow g { transition: opacity 1.4s ease-out .8s; }
+.is-entering .constellation__lines--glow g { opacity: .001; }
+.constellation__lines--glow .line-aura { stroke: #DF9E2F; stroke-width: 9.5; stroke-linecap: round; opacity: .76; }
+.constellation__lines--glow .line-bloom { stroke: #FFE8A3; stroke-width: 4.5; stroke-linecap: round; opacity: .96; }
+
+.star-line { transition: opacity .8s; opacity: .95; }
+.star-line path { fill: #FFF9DC; filter: drop-shadow(0 0 4px #FFE8A3); }
+.star-line__core {
+  stroke: #FFF9DC;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset .8s var(--ease), stroke-width .4s, stroke .4s;
+  transition-delay: calc(.35s + var(--i) * .12s), 0s, 0s;
+}
+.star-line.is-near .star-line__core { stroke: #FFFFFF; stroke-width: 3; }
+.is-entering .star-line__core { stroke-dashoffset: 1; }
+.is-entering .star-line { opacity: 0; }
+
+/* ---- Ornate Faceted Golden Constellation Nodes ---- */
+.node {
+  position: absolute;
+  z-index: 0;
+  left: calc(50% + var(--x) * 1%);
+  top: calc(50% + var(--y) * 1%);
+  width: var(--node);
+  height: var(--node);
+  margin: calc(var(--node) / -2);
+  border-radius: 50%;
+  transition: opacity .7s, scale .7s var(--ease);
+  transition-delay: calc(.3s + var(--i) * .1s);
+}
+.is-entering .node { opacity: .001; scale: .5; }
+
+.node__emblem {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: var(--node);
+  height: var(--node);
+  display: grid;
+  place-items: center;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  /* Rich burnished amber-gold jewel core (#8B5410 -> #C98E32 -> #FFE8A3) with bright white-gold rim */
+  background:
+    radial-gradient(circle at 34% 24%, rgb(255 251 232 / .55), transparent 34%) padding-box,
+    radial-gradient(circle, #8B5410 0%, #B77720 32%, #DA9E3A 64%, #FFE8A3 100%) padding-box,
+    conic-gradient(from 200deg, #FFE8A3, #FFFFFF, #FFF9DC, #F5D88B, #FFFFFF, #FFE8A3, #FFF9DC, #FFE8A3) border-box;
+  box-shadow:
+    0 0 7px #FFF9DC,
+    0 0 18px rgb(255 232 163 / .92),
+    0 0 36px rgb(223 158 47 / .68),
+    inset 0 0 10px rgb(255 249 220 / .68),
+    inset 0 0 22px rgb(156 96 20 / .62);
+  transition: transform .5s var(--ease);
+}
+/* The brighter glow of a chosen star, faded in as its own layer */
+.node__emblem::after {
+  content: "";
+  position: absolute;
+  z-index: -1; /* under the frame and icon */
+  inset: -2px;
+  border-radius: 50%;
+  box-shadow:
+    0 0 12px #FFFFFF,
+    0 0 32px rgb(255 232 163 / 1),
+    0 0 58px rgb(223 158 47 / .85),
+    inset 0 0 18px rgb(255 253 242 / .85);
+  opacity: 0;
+  transition: opacity .4s;
+  will-change: opacity;
+}
+/* Ornate SVG faceted medallion geometry + star-studded rim */
+.node__frame {
+  position: absolute;
+  inset: -14%;
+  width: 128%;
+  height: 128%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* Multi-layered SVG feGaussianBlur golden halo + warm-gold starlight cross flare */
+.node__halo {
+  position: absolute;
+  inset: 0;
+  width: var(--node);
+  height: var(--node);
+  opacity: .92;
+  pointer-events: none;
+  transition: opacity .45s, scale .6s var(--ease);
+}
+.node__glow-svg {
+  position: absolute;
+  inset: -105%;
+  width: 310%;
+  height: 310%;
+  overflow: visible;
+  animation: breathe-halo 4.2s ease-in-out calc(var(--i) * -1.3s) infinite alternate;
+  will-change: transform, opacity;
+}
+.node__halo::after {
+  content: "";
+  position: absolute;
+  inset: -120%;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse 50% .85% at center, rgb(255 249 220 / .95), rgb(255 232 163 / .35) 55%, transparent),
+    radial-gradient(ellipse .85% 50% at center, rgb(255 249 220 / .95), rgb(255 232 163 / .35) 55%, transparent);
+  animation: breathe-halo 5.4s ease-in-out calc(var(--i) * -.9s) infinite alternate;
+}
+@keyframes breathe-halo { from { opacity: .62; transform: scale(.94); } to { opacity: 1; transform: scale(1.07); } }
+
+/* Crisp 4-point star sparkles twinkling around each golden node */
+.node__spark {
+  position: absolute;
+  z-index: 3;
+  left: calc(var(--node) * var(--sx));
+  top: calc(var(--node) * var(--sy));
+  width: var(--s);
+  height: var(--s);
+  margin: calc(var(--s) / -2);
+  background: url("../assets/sparkle.svg") center / contain no-repeat;
+  opacity: 0;
+  pointer-events: none;
+  animation: spark var(--t) ease-in-out var(--delay) infinite;
+}
+@keyframes spark {
+  0%, 100% { opacity: 0; transform: scale(.25) rotate(-18deg); }
+  45% { opacity: 1; transform: scale(1.05) rotate(0deg); }
+  72% { opacity: .55; transform: scale(.72) rotate(8deg); }
+}
+
+.node__icon {
+  position: relative;
+  z-index: 1;
+  width: 52%;
+  height: 52%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 2px rgb(110 62 10 / .85)) drop-shadow(0 0 5px rgb(255 249 220 / .95));
+}
+
+/* Name silk: back pass behind the medallion, front pass across its rim (drawn in js/main.js) */
+.silk {
+  --silk: var(--node); /* 100 SVG units = 1 star diameter */
+  --turn: 1; /* anticlockwise into place; the silk above a star turns the other way */
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--span) * var(--silk) / 100);
+  height: calc(var(--span) * var(--silk) / 100);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .18s ease-in .24s;
+}
+.silk--back { z-index: 1; }
+.silk--front { z-index: 4; }
+.silk[data-side="above"] { --turn: -1; }
+
+.silk :is(.silk__wipe, .silk__spin, svg) { display: block; width: 100%; height: 100%; }
+.silk :is(.silk__wipe, .silk__spin) {
+  transition: transform .42s cubic-bezier(.5, 0, .75, 1);
+  will-change: transform;
+}
+/* Wound up, the back pass is small enough to hide completely behind the star */
+.silk--back .silk__spin { transform: rotate(calc(var(--turn) * 140deg)) scale(.55); }
+/*
+ * The front pass is uncovered by a soft-edged half-plane that swings round the star. The silk inside
+ * turns back against it, so on screen it travels 140deg while the edge travels 320deg.
+ */
+.silk__wipe {
+  -webkit-mask-image: linear-gradient(var(--edge, to bottom), transparent 34%, #000 48%);
+  mask-image: linear-gradient(var(--edge, to bottom), transparent 34%, #000 48%);
+  transform: rotate(calc(var(--turn) * 320deg));
+}
+.silk[data-side="above"] .silk__wipe { --edge: to top; }
+.silk--front .silk__spin { transform: rotate(calc(var(--turn) * -180deg)) scale(.76); }
+.silk__hem { fill: none; stroke-width: .95; stroke-linecap: round; }
+.silk__swirl { fill: none; stroke-width: .9; stroke-linecap: round; }
+.silk__name { font: 700 26px/1 var(--brush); fill: #FFFBEC; }
+
+.node:is(:hover, :focus-visible, .is-active, .is-named) { z-index: 3; }
+.node:is(:hover, :focus-visible, .is-active, .is-named) .silk { opacity: 1; transition: opacity .16s ease-out 0s; }
+.node:is(:hover, :focus-visible, .is-active, .is-named) :is(.silk__wipe, .silk__spin) {
+  transform: rotate(0deg) scale(1);
+  transition: transform .9s cubic-bezier(.3, .35, .2, 1);
+}
+
+.node:is(:hover, :focus-visible, .is-active) .node__emblem { transform: scale(1.08); }
+.node:is(:hover, :focus-visible, .is-active) .node__emblem::after { opacity: 1; }
+.node:is(:hover, :focus-visible, .is-active) .node__halo { opacity: 1; scale: 1.24; }
+.node:focus-visible { outline-offset: 7px; }
+
+/* Visited stars keep a golden flame ring, like an activated constellation in game */
+.node__burst {
+  position: absolute;
+  inset: 0;
+  width: var(--node);
+  height: var(--node);
+  background: url("../assets/burst.svg") center / 100% no-repeat;
+  opacity: 0;
+  scale: .8;
+  transition: opacity .8s, scale 1.1s var(--ease);
+}
+.node.is-awake .node__burst { opacity: 1; scale: 1.52; }
+
+/* Expanding ripple of golden light on click */
+.ripple {
+  position: absolute;
+  inset: 0;
+  width: var(--node);
+  height: var(--node);
+  border-radius: 50%;
+  border: 1.5px solid var(--gold-bright);
+  box-shadow: 0 0 16px rgb(255 232 163 / .75), inset 0 0 14px rgb(255 232 163 / .45);
+  pointer-events: none;
+  animation: ripple 1.1s var(--ease) forwards;
+}
+@keyframes ripple { from { transform: scale(1); opacity: .95; } to { transform: scale(4.2); opacity: 0; } }
+
+/* ---- Narrow screens: keep all 6 interactive star nodes directly on Zibai's horse ---- */
+@media (max-width: 860px) and (max-aspect-ratio: 1/1), (max-aspect-ratio: 4/5) {
+  .constellation { --node: clamp(32px, calc(9.5 * var(--u)), 74px); }
+  .node__spark { scale: .6; }
+  .constellation__lines--glow .line-aura { stroke-width: 5; }
+  .constellation__lines--glow .line-bloom { stroke-width: 2.5; }
+  .star-line__core { stroke-width: 1.4; }
+  /* Generous touch target around each scaled star without altering visual size */
+  .node::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; }
+  .silk { --silk: clamp(50px, calc(var(--node) * 1.56), 72px); }
+}
+
+/* Touch screens cannot hover: js/main.js names one star at a time, or all of them if motion is reduced */
+@media (hover: none) and (prefers-reduced-motion: reduce) {
+  .silk { opacity: 1; }
+  .silk :is(.silk__wipe, .silk__spin) { transform: none; }
+}
