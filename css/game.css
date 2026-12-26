@@ -6,7 +6,7 @@
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .9 0 0 0 0 .55 0 0 0 9 -5.600'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='.3'/%3E%3C/svg%3E");
 }
 .paints { position: absolute; }
-.panel :is(h2, h3, p, button, li), .notice p { font-variant-numeric: lining-nums !important; } /* a clear 1, never one that looks like an i */
+.panel :is(h2, h3, h4, p, button, li), .notice p { font-variant-numeric: lining-nums !important; } /* a clear 1, never one that looks like an i */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .stars { display: block; height: 1em; width: calc(var(--n) * .98em); fill: #FFD65A; overflow: visible; }
 .stars path { stroke: #94651C; stroke-width: 1; paint-order: stroke; }
@@ -178,6 +178,16 @@ button.tile:hover { transform: translateY(-2px); }
 .panel .label { margin: 14px 0 8px; font: 600 1.12rem/1.3 var(--display); color: #FFE28E; }
 
 /* ---- Academics ---- */
+.almanac__uni { gap: 12px; }
+.almanac__cover h3 { font-size: 2rem; }
+.panel .almanac__name { font: 600 clamp(2.1rem, 3.5vw, 3rem)/1.1 var(--display); color: #FFE9A8; }
+.panel .almanac__course { padding-top: 16px; border-top: 1.5px solid rgb(240 208 120 / .55); font: 600 clamp(1.25rem, 1.9vw, 1.6rem)/1.4 var(--ui); color: #FBF6E2; }
+.panel .almanac__date { font: 600 clamp(1.05rem, 1.5vw, 1.25rem)/1.4 var(--ui); color: #F0D27C; }
+.almanac__top { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.almanac__top .almanac__row { padding: 9px 18px 9px 11px; background: linear-gradient(90deg, #FFF3BC, #EFCB6C); box-shadow: 0 0 0 1.5px #D9A93F, 0 4px 12px rgb(10 44 34 / .3); }
+.almanac__rank { flex: none; display: grid; place-items: center; width: 34px; height: 34px; font: 600 1.35rem/1 var(--display); font-variant-numeric: lining-nums; color: #FFEDAE; border: 1.5px solid #B98228; border-radius: 50%; background: #1C5E4C; }
+.almanac__module { flex: 1; min-width: 0; }
+.almanac__score { font: 600 1.5rem/1.1 var(--display); font-variant-numeric: lining-nums; color: #17493B; }
 .almanac { position: relative; width: min(100%, 1000px); margin: auto; padding-left: 150px; }
 .almanac__tabs { position: absolute; left: 0; top: 34px; width: 158px; display: grid; gap: 10px; }
 .almanac__tab { min-height: 54px; padding: 8px 20px 8px 14px; text-align: left; font: 600 .84rem/1.35 var(--ui); color: #FFF4CF; border-radius: 8px 0 0 8px; border: 1.5px solid #D9B152; border-right: 0; background: #1D6450; transition: background .2s, translate .2s; }
@@ -401,3 +411,45 @@ button.tile:hover { transform: translateY(-2px); }
   .credit { font-size: .5rem; }
   .prelude__peek .bubble { max-width: 122px; padding: 9px 11px; font-size: .76rem; }
 }
+
+/* ---- Experience: optional link under the description ---- */
+.journey-page .gold-button { display: inline-flex; width: fit-content; margin-top: 14px; }
+
+/* ---- Contact: the card Zibai hands over ---- */
+.options { transition: opacity .4s; }
+.options.is-done { opacity: 0; }
+.keepsake { position: relative; margin-top: 22px; display: grid; justify-items: center; gap: 4px; padding: 58px 26px 16px; text-align: center; border: 2px solid #D9A93F; border-radius: 14px; background: linear-gradient(170deg, #FFFDF0, #F6E7B4); box-shadow: 0 10px 26px rgb(14 48 36 / .4), 0 0 26px rgb(255 236 160 / .5); transform-origin: 0 100%; animation: hand-over .6s var(--ease) both; }
+.keepsake::before { content: ""; position: absolute; inset: 5px; border: 1px solid rgb(201 151 52 / .6); border-radius: 9px; pointer-events: none; }
+.keepsake__silk { position: absolute; left: -14px; right: -14px; top: -8px; height: 62px; }
+.keepsake__silk svg { width: 100%; height: 100%; overflow: visible; }
+.keepsake .keepsake__seal { position: absolute; top: -20px; display: grid; place-items: center; width: 66px; height: 66px; border: 2.5px solid #E2BC59; border-radius: 50%; background: radial-gradient(circle at 40% 30%, #4E9F83, #124438); box-shadow: 0 4px 12px rgb(14 48 36 / .35), 0 0 0 4px #FFFBE6; }
+.keepsake .keepsake__seal svg { width: 34px; height: 34px; }
+.panel .keepsake p { margin: 0; color: #5B4516; }
+.panel .keepsake .keepsake__small { font-size: .84rem; }
+.panel .keepsake .keepsake__name { font: 700 clamp(1.05rem, 5.4vw, 1.4rem)/1.25 "Cormorant Garamond", serif; color: #17503F; overflow-wrap: anywhere; user-select: text; }
+.keepsake__ways { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 14px; margin-top: 12px; }
+.keepsake .gold-button { color: #FFF4CF; border: 1.5px solid #D9B152; background: linear-gradient(90deg, #14493B, #1F6350); }
+.keepsake .gold-button:hover { color: #3B2A0B; background: linear-gradient(180deg, #FFF6CC, #EBC365); }
+.keepsake__quiet { position: relative; display: inline-flex; align-items: center; min-height: 40px; padding: 4px 10px; font: 600 .84rem/1.3 var(--ui); color: #17503F; text-decoration: underline; text-decoration-color: #C99734; text-underline-offset: 4px; }
+.keepsake__quiet:hover { color: #7A4E08; }
+@keyframes hand-over { from { opacity: 0; transform: translate(-90px, 70px) rotate(-9deg) scale(.6); } }
+@media (prefers-reduced-motion: reduce) { .keepsake { animation: none; } }
+
+/* Phones: keep the last lantern's name inside the screen */
+@media (max-width: 860px) { .lamp:last-of-type .lamp__name { position: relative; right: 14px; } }
+
+/* ---- The CV preview ---- */
+.unrolled { width: min(860px, 94vw); height: 94vh; height: 94dvh; max-width: none; max-height: none; margin: auto; padding: 0; overflow: hidden; color: #FFF4CF; border: 2px solid #D9B152; border-radius: 12px; background: linear-gradient(170deg, #1F6350, #0F3B30); box-shadow: 0 20px 60px rgb(8 34 26 / .6); }
+.unrolled[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); animation: unroll .45s var(--ease); }
+.unrolled::backdrop { background: rgb(9 42 33 / .72); }
+.unrolled__bar { display: flex; align-items: center; gap: 12px; padding: 12px 16px 12px 22px; }
+.unrolled__name { flex: 1; margin: 0; font: 600 1.5rem/1.2 var(--display); color: #F5DE9C; }
+.unrolled__close { min-height: 42px; padding: 8px 14px; font: 600 .9rem/1.3 var(--ui); color: #FFF4CF; }
+.unrolled__close:hover { color: #F0C664; }
+.unrolled__sheet { overflow: auto; margin: 0 14px 14px; border-radius: 6px; background: #fff; }
+.unrolled__page { display: block; width: 100%; height: auto; }
+@keyframes unroll { from { opacity: 0; clip-path: inset(0 0 92% 0); } to { clip-path: inset(0); } }
+@media (max-width: 600px) { .unrolled__bar { padding: 10px 8px 10px 16px; gap: 4px; } .unrolled__name { font-size: 1.2rem; } .unrolled__bar .gold-button { padding: 9px 14px; } .unrolled__page { width: 170%; max-width: none; } }
+@media (prefers-reduced-motion: reduce) { .unrolled[open] { animation: none; } }
+/* Phones: Zibai waits for the star's message to pass before speaking */
+@media (max-width: 860px) and (max-aspect-ratio: 1/1), (max-aspect-ratio: 4/5) { body:has(.notice.is-in) .guide .bubble { opacity: 0; } }

@@ -74,7 +74,7 @@ window.World = (() => {
     window.Chimes.unlock(save.awake.length);
     // One quiet note and one small notice each time, even for the last star
     if (save.awake.length < total) return notice(section.constellation, `${save.awake.length} of ${total} stars lit`);
-    notice('The White Horse Wakes', 'All six stars are lit');
+    notice('Equa Alba', 'All six stars are lit');
     setTimeout(gallop, 3600); // once the notice has gone
     setTimeout(guideAwake, 2600);
   }

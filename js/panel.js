@@ -73,7 +73,7 @@ window.Panel = (() => {
       list('gems', item.points),
       item.tags && el('ul', 'chips', ...item.tags.map((t) => el('li', 'chip', seal(t, 'chip__logo'), t))),
       item.flavour && el('p', 'sheet__flavour', item.flavour),
-      item.href ? goldLink(item.href, 'View project') : item.href === '' && el('p', 'sheet__pending', 'Link coming soon'));
+      item.href ? goldLink(item.href, item.link || 'View project') : item.href === '' && el('p', 'sheet__pending', 'Link coming soon'));
   }
 
   /* ---- Projects: tall frames hung on silk cords beneath the moon, each under its own phase ---- */
@@ -167,7 +167,7 @@ window.Panel = (() => {
       const item = section.items[i];
       ride(stops[i], quiet);
       page.replaceChildren(el('article', '',
-        el('div', '', el('h3', '', item.title), el('p', 'meta', item.meta), el('p', '', item.text)),
+        el('div', '', el('h3', '', item.title), el('p', 'meta', item.meta), el('p', '', item.text), item.href && goldLink(item.href, item.link || 'Take a look')),
         el('div', '', list('gems', item.goals), el('p', 'label', 'Gathered along the way'), el('ul', 'chips', ...item.gained.map((t) => el('li', 'chip', t))))));
     }, lamps.length - 1);
     return el('div', 'menu menu--journey', road, page);
@@ -184,6 +184,20 @@ window.Panel = (() => {
   }
 
   /* ---- Academics: the moon almanac, with a tab for each chapter and moons that fill ---- */
+  function modules(item) {
+    const top = item.top || [];
+    const rest = item.modules.filter((name) => !top.some(([best]) => best === name));
+    const row = (n, ...inside) => {
+      const node = el('li', 'almanac__row', ...inside);
+      node.style.setProperty('--n', n);
+      return node;
+    };
+    return el('div', 'almanac__rows',
+      top.length && el('h4', 'label almanac__heading', `Top ${top.length} modules`),
+      top.length && el('ol', 'almanac__top', ...top.map(([name, score], n) => row(n, el('span', 'almanac__rank', String(n + 1)), el('span', 'almanac__module', name), el('strong', 'almanac__score', score)))),
+      el('h4', 'label almanac__heading', top.length ? 'Other modules' : item.text),
+      el('ul', 'almanac__modules', ...rest.map((name, n) => row(n + top.length, art('almanac__moon', '<i></i>'), name))));
+  }
   function almanac(section) {
     const tabs = section.items.map((item, i) => {
       const tab = el('button', 'almanac__tab', item.title);
@@ -197,20 +211,18 @@ window.Panel = (() => {
       page.replaceChildren(
         el('div', 'almanac__cover',
           art('almanac__dial', `<svg viewBox="-104 -104 208 208"><g fill="none" stroke="#D3A645"><circle r="84" stroke-width="1.600"/><circle r="66" stroke-dasharray="1 6" stroke-linecap="round" stroke-width="2.200"/></g><circle r="54" fill="#1C5E4C" stroke="#E2BC59" stroke-width="3"/><text y="17">${item.numeral || ''}</text>${item.numeral ? '' : `<path d="${window.Celestial.starPath(34)}" fill="#FFEDAE"/>`}${ring}</svg>`),
-          el('h3', '', item.title), el('p', 'meta', item.meta),
+          el('h3', '', item.title), item.meta && el('p', 'meta', item.meta),
           item.grade && el('p', 'almanac__grade', el('span', '', 'Year average'), el('strong', '', item.grade))),
-        el('div', 'almanac__rows', item.modules ? el('h4', 'label almanac__heading', item.text) : el('p', 'almanac__intro', item.text),
-          el('ul', item.modules ? 'almanac__modules' : '', ...(item.modules || item.notes).map((note, n) => {
-            const row = el('li', 'almanac__row', art('almanac__moon', '<i></i>'), note);
-            row.style.setProperty('--n', n);
-            return row;
-          }))));
+        item.modules ? modules(item) : el('div', 'almanac__rows almanac__uni',
+          el('p', 'almanac__name', item.name), el('p', 'almanac__course', item.course), el('p', 'almanac__date', item.date),
+          item.text && el('p', '', item.text)));
     });
     return el('div', 'menu menu--almanac', el('div', 'almanac', el('div', 'almanac__tabs', ...tabs), page));
   }
 
   /* ---- Contact: a conversation with Zibai ---- */
   let typing = 0;
+  let parting = 0;
   function talk(section, { leave }) {
     const spoken = el('p', 'talk__line');
     spoken.setAttribute('aria-hidden', 'true');
@@ -232,35 +244,115 @@ window.Panel = (() => {
         if (n >= full.length) clearInterval(typing);
       }, 22);
     }
+    const chibi = el('img', 'talk__zibai');
+    chibi.src = 'assets/zibai.webp';
+    chibi.alt = '';
+    chibi.width = chibi.height = 340;
+    const choices = el('div', 'options');
+    const quiet = (label, act) => {
+      const button = el('button', 'keepsake__quiet', label);
+      button.type = 'button';
+      button.addEventListener('click', () => {
+        window.Chimes.tap();
+        act();
+      });
+      return button;
+    };
+
+    function download(item, className) {
+      const a = el('a', className, 'Download');
+      a.href = item.href;
+      a.download = '';
+      a.addEventListener('click', () => window.Chimes.tap());
+      return a;
+    }
+    /* The CV, unrolled over the clouds */
+    function unroll(item) {
+      const page = el('img', 'unrolled__page');
+      page.src = item.preview;
+      page.alt = "Nicole's CV. The download has the same page as text.";
+      const sheet = el('div', 'unrolled__sheet', page);
+      sheet.tabIndex = 0;
+      const shut = el('button', 'unrolled__close', 'Close');
+      shut.type = 'button';
+      const dialog = el('dialog', 'unrolled', el('div', 'unrolled__bar', el('h2', 'unrolled__name', item.name), download(item, 'gold-button'), shut), sheet);
+      dialog.setAttribute('aria-label', item.name);
+      shut.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', (e) => e.target === dialog && dialog.close());
+      dialog.addEventListener('close', () => dialog.remove());
+      document.body.append(dialog);
+      dialog.showModal();
+    }
+
+    /* What Zibai hands over once she has answered: a card tied with silk, with the way there on it */
+    function keepsake(item, back) {
+      const [small, action] = item.card;
+      const name = item.name || item.href.replace(/^(mailto:|https?:\/\/(www\.)?)/, '');
+      const go = item.preview ? el('button', 'gold-button', action) : goldLink(item.href, action);
+      go.addEventListener('click', () => {
+        window.Chimes.tap();
+        if (item.preview) unroll(item);
+      });
+      const address = el('p', 'keepsake__name', name);
+      const copy = item.copied && quiet('Copy address', async () => {
+        try {
+          await navigator.clipboard.writeText(name);
+          say(item.copied);
+        } catch {
+          window.getSelection().selectAllChildren(address); // no clipboard access: leave it selected instead
+        }
+      });
+      return el('div', 'keepsake',
+        art('keepsake__silk', `<svg viewBox="0 0 400 90" preserveAspectRatio="none">${window.Sky.silk([[-20, 52], [90, 26], [200, 54], [310, 28], [420, 50]], 24, { twist: 2, opacity: 0.9 })}</svg>`),
+        seal(item.icon, 'keepsake__seal'),
+        el('p', 'keepsake__small', small), address,
+        el('div', 'keepsake__ways', go, copy, item.preview && download(item, 'keepsake__quiet')), quiet(section.again, back));
+    }
+
     const options = section.items.map((item) => {
-      const inside = [seal(item.icon, 'option__logo'), item.title];
-      const option = item.href ? goldLink(item.href, '') : el('button');
-      option.className = 'option';
-      if (!item.href) option.type = 'button';
-      option.replaceChildren(...inside);
+      const option = el('button', 'option', seal(item.icon, 'option__logo'), item.title);
+      option.type = 'button';
       option.addEventListener('click', () => {
         window.Chimes.tap();
-        say(item.href ? item.reply : item.pending);
+        if (!item.href) return say(item.pending);
+        say(item.reply);
+        if (!calm.matches) chibi.animate([{ translate: '0 0' }, { translate: '0 -16px', offset: 0.4 }, { translate: '0 0' }], { duration: 520, easing: 'ease-out' });
+        const card = keepsake(item, () => {
+          say(section.greeting);
+          choices.replaceChildren(...options, bye);
+          option.focus({ preventScroll: true });
+        });
+        choices.replaceChildren(card);
+        choices.closest('#panel-scroll').scrollTop = 0;
+        card.querySelector('.gold-button').focus({ preventScroll: true });
       });
       return option;
     });
     const bye = el('button', 'option option--bye', seal('moon', 'option__logo'), section.farewell);
     bye.type = 'button';
-    bye.addEventListener('click', leave);
-    const chibi = el('img', 'talk__zibai');
-    chibi.src = 'assets/zibai.webp';
-    chibi.alt = '';
-    chibi.width = chibi.height = 340;
+    bye.addEventListener('click', () => {
+      window.Chimes.tap();
+      choices.classList.add('is-done');
+      choices.inert = true;
+      say(section.goodbye);
+      if (!calm.matches) chibi.animate([0, -7, 6, -7, 6, 0].map((turn) => ({ rotate: `${turn}deg` })), { duration: 1500, easing: 'ease-in-out' });
+      // Leave once she has finished speaking, unless the visitor has already gone
+      parting = setTimeout(() => {
+        if (document.documentElement.classList.contains('panel-open')) leave();
+      }, (calm.matches ? 1500 : section.goodbye.length * 24) + 1500);
+    });
+    choices.append(...options, bye);
     const box = el('div', 'talk__box gilt', chibi, el('div', 'talk__words', el('h3', '', section.speaker), spoken, heard));
     box.addEventListener('click', finish);
     say(section.greeting);
-    return el('div', 'menu menu--talk', el('div', 'options', ...options, bye), box);
+    return el('div', 'menu menu--talk', choices, box);
   }
 
   const MENUS = { scrolls, almanac, journey, stack, bag, talk };
 
   function render(section, { title, icon, body, scroll }, actions) {
     clearInterval(typing);
+    clearTimeout(parting);
     title.textContent = section.label;
     icon.src = section.icon;
     body.replaceChildren(MENUS[section.kind](section, actions));

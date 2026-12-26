@@ -2,26 +2,32 @@
  * ALL PORTFOLIO CONTENT LIVES HERE. Edit this file to fill in your details.
  * (Your name is in index.html.)
  *
- * Everything below that describes you is PLACEHOLDER text until you replace it.
+ * Filled in from your CV. Still to add: Year 2 average and project screenshots.
  *
  * Every section
  *   guide:          what little Zibai says on the main page when you point at the star
  *   place:          small line under the section's name when it is discovered
- *   constellation:  name shown when that star is activated
+ *   constellation:  name shown when that star is activated (the six real names from Zibai's constellation, Equa Alba)
  *   star:           position in Zibai's constellation (same coordinates as js/horse.js)
  *   silk:           'below' (default) or 'above', where the name silk wraps around the star
  *
  * Academics
  *   modules: one line for each module you took that year. Add or remove as many as you like.
+ *   top:     your three best modules with their scores. Write each name exactly as it is in modules,
+ *            and it moves up from the list below by itself. Delete top to hide the ranking.
  *   grade:   your average for the year, e.g. '72%' or 'First'. Leave it as '' to hide it.
  *   numeral: shown inside the moon dial. Leave it out for a star instead.
  *
  * Projects and hobbies
  *   stars:  3, 4 or 5, shown as gold stars.
  *   image:  optional screenshot, e.g. 'assets/projects/my-app.png'. Without one a moonlit sky is drawn.
- *   href:   leave as '' until you have a link.
+ *   href:   web address of the project, and link: the words on its button.
+ *           '' shows "Link coming soon". Leave href out to show nothing.
  *
- * Simple logos you can name in icon: controller, brush, teapot, music, camera, book, scroll, letter,
+ * Experience
+ *   href and link: optional web address and the words on its button.
+ *
+ * Simple logos you can name in icon: controller, brush, teapot, music, camera, film, hockey, running, book, scroll, letter,
  *   people, code, moon, ribbon, lantern, languages, frontend, backend, tools, and any tool in the tech stack
  */
 
@@ -33,67 +39,91 @@ window.PORTFOLIO = [
   {
     id: 'projects',
     label: 'Projects',
-    guide: 'Everything Nicole has made so far. I would start here!',
+    guide: "Everything Nicole has made so far. I'd start here!",
     place: 'Hung out beneath the moon',
-    constellation: 'Six Threads, One Loom',
+    constellation: 'Burst Forth With Vigor, But Enter in Silence',
     icon: 'assets/constellations/projects.svg',
     star: [192, 146],
     kind: 'scrolls',
     items: [
       {
-        title: 'Project one',
-        type: 'Kind of project',
+        title: 'Explora',
+        type: 'Digital travel journal, Jul 2026 to present',
         stars: 5,
         image: '',
-        text: 'What it does, who it helps, and the part you are proudest of.',
-        points: ['One result worth remembering', 'One decision you made and why'],
-        tags: ['React', 'TypeScript', 'Node'],
-        href: '',
+        text: 'A Canva-style editor for travel journals, backed by a FastAPI REST API.',
+        points: [
+          'Cut median save time by 64% (1.27s to 460ms) by batching queries',
+          'Autosave with local caching: 85% fewer backend writes',
+          'Photos and videos up to 50MB upload straight to the cloud through signed links',
+          'GitHub Actions runs the tests on every push and pull request',
+        ],
+        tags: ['Python', 'FastAPI', 'React', 'PostgreSQL', 'Tailwind CSS'],
+        href: 'https://explora-omega.vercel.app/',
+        link: 'Open Explora',
       },
       {
-        title: 'Project two',
-        type: 'Kind of project',
+        title: 'Student Team Allocator',
+        type: 'Group project, Nov to Dec 2026',
         stars: 4,
         image: '',
-        text: 'The problem you set out to solve and what changed because of it.',
-        points: ['One result worth remembering'],
-        tags: ['Python', 'FastAPI'],
-        href: '',
+        text: 'A web app that sorts students into teams. Five of us built it for Software Engineering Group Project, one of my Year 2 modules.',
+        points: [
+          'Designed the database schema and the CSV student import',
+          'Used constraints and atomic transactions, so a failed upload never leaves a project partly saved',
+          'Worked through Git pull requests and code reviews',
+        ],
+        tags: ['Python', 'Django', 'SQLite', 'Git', 'Bootstrap'],
+        // add href: 'https://...' here if you want a button to it
       },
       {
-        title: 'Project three',
-        type: 'Kind of project',
-        stars: 4,
+        title: 'BeanTogether',
+        type: 'IKU Hackathon, Oct 2026',
+        stars: 5,
         image: '',
-        text: 'A smaller experiment, and what it taught you.',
-        points: ['One thing you would do differently'],
-        tags: ['Figma', 'CSS'],
-        href: '',
+        text: 'A study café finder that lets you share where you are studying with friends.',
+        points: [
+          'Coordinated a team of 3 at the IKU Hackathon in London',
+          'Built with Google Maps Platform, the Gemini API and a Tiger Data database',
+          'Deployed on Vercel as a live, public product',
+        ],
+        tags: ['Google Maps Platform', 'Gemini API', 'Tiger Data', 'Vercel'],
+        href: 'https://beantogether.study',
+        link: 'Visit BeanTogether',
       },
     ],
   },
   {
     id: 'academics',
     label: 'Academics',
-    guide: 'What Nicole has studied, page by page.',
+    guide: "What Nicole studies. There's maths in it, so I'm a fan.",
     place: 'An almanac kept above the clouds',
-    constellation: 'The Page Remembers the Ink',
+    constellation: 'Perceive the Worthless and Debate It Not',
     icon: 'assets/constellations/academics.svg',
     star: [148, 103], silk: 'above',
     kind: 'almanac',
     items: [
-      { title: 'University', meta: "King's College London", text: 'Your degree, your major, and what drew you to it.', notes: ['Computer Science with a Year in Industry', 'Expected graduation: 2029'] },
+      {
+        title: 'University',
+        name: "King's College London",
+        course: 'Computer Science with a Year in Industry',
+        date: 'Expected graduation: 2029',
+        text: '', // optional: a sentence about why you chose it
+      },
       {
         title: 'Year 1', numeral: 'I', meta: 'First year',
         grade: '75.5%',
         text: 'Modules',
+        // your best three, in order: [module, score]
+        top: [
+          ['Elementary Logic with Applications', '91%'],
+          ['Introduction to Software Engineering', '86%'],
+          ['Data Structures', '83%'],
+        ],
         modules: [
           'Foundations of Computing 1',
-          'Elementary Logic with Applications',
           'Computer Systems',
-          'Data Structures',
           'Database Systems',
-          'Introduction to Software Engineering',
           'Programming Practice and Applications',
         ],
       },
@@ -113,79 +143,83 @@ window.PORTFOLIO = [
   {
     id: 'experience',
     label: 'Experience',
-    guide: 'Every stop along the road so far.',
+    guide: "Time flies like a white horse. Here's where Nicole's went!",
     place: 'The white horse remembers every road',
-    constellation: 'A Long Road Asks No Toll',
+    constellation: 'The World, A Journey in Passing',
     icon: 'assets/constellations/experience.svg',
     star: [95, 190],
     kind: 'journey',
     // oldest first: the horse travels the silk from left to right
     items: [
-      { title: 'Volunteer or club role', meta: 'Organisation, start to end', text: 'How you helped and who you worked with.', goals: ['Something you organised'], gained: ['Skill gained', 'Skill gained'] },
-      { title: 'Earlier role title', meta: 'Company, start to end', text: 'One or two concrete contributions, with numbers if you have them.', goals: ['Something you delivered'], gained: ['Skill gained', 'Skill gained'] },
-      { title: 'Role title', meta: 'Company, start to present', text: 'Lead with the outcome: what you shipped, improved or owned.', goals: ['Something you delivered', 'Something you improved, with a number'], gained: ['Skill gained', 'Skill gained', 'Skill gained'] },
+      { title: 'Food Server', meta: 'Selective Personnel, Edinburgh, Oct 2023 to Mar 2025', text: 'Worked stadium and arena events, from football and Six Nations rugby at Murrayfield to large concerts, with a new venue, team and role each shift.', goals: ['Ran tills and served high volumes of customers through the pre-match and half-time rush', 'Gave table and bar service to guests in executive and hospitality lounges'], gained: ['Working under pressure', 'Adaptability', 'Customer service'] },
+      { title: 'Volunteer Tutor', meta: 'VTO, Edinburgh, Sept 2024 to Apr 2025', text: 'Volunteered at a primary school, teaching foundational maths and English.', goals: ['Delivered structured lesson plans to a cohort of 15 students'], gained: ['Teaching', 'Lesson planning'] },
+      { title: 'Student Representative', meta: "NMES 50, King's College London, Nov 2025 to present", text: 'One of 50 students chosen across the faculty to evaluate the curriculum and pass on feedback for the Department of Informatics.', goals: ['Co-designed summative Informatics assessments with academic staff', 'Checked that they matched what students can do and what modules set out to teach'], gained: ['Representing students', 'Assessment design'] },
     ],
   },
   {
     id: 'tech-stack',
     label: 'Tech Stack',
-    guide: 'The tools Nicole reaches for, all in one place.',
+    guide: "All of Nicole's tools. I counted them twice, for fun.",
     place: 'Jade is shaped by many hands',
-    constellation: 'A Hundred Tools, One Craft',
+    constellation: 'The Spirit Passes, Then Form Follows',
     icon: 'assets/constellations/tech-stack.svg',
     star: [248, 197],
     kind: 'stack',
-    // Sample tools: keep the ones you use
     items: [
-      { title: 'Languages', icon: 'languages', text: 'What you write most, and what for.', tools: ['TypeScript', 'Python', 'Java', 'SQL'] },
-      { title: 'Frontend', icon: 'frontend', text: 'What you build interfaces with.', tools: ['React', 'HTML', 'CSS'] },
-      { title: 'Backend and data', icon: 'backend', text: 'What runs behind the scenes.', tools: ['Node', 'PostgreSQL', 'REST'] },
-      { title: 'Tools', icon: 'tools', text: 'What you reach for every day.', tools: ['Git', 'Figma', 'Docker'] },
+      { title: 'Languages', icon: 'languages', text: 'What I write in.', tools: ['Python', 'Java', 'C++', 'SQL', 'JavaScript', 'HTML', 'PHP'] },
+      { title: 'Frameworks and libraries', icon: 'frontend', text: 'What I build apps with.', tools: ['React', 'FastAPI', 'Flask', 'Django', 'SQLAlchemy', 'Tailwind CSS', 'Bootstrap'] },
+      { title: 'Databases and cloud', icon: 'backend', text: 'Where the data lives.', tools: ['PostgreSQL', 'SQLite', 'Supabase'] },
+      { title: 'Developer tools', icon: 'tools', text: 'What keeps it all running.', tools: ['Docker', 'Git', 'GitHub', 'GitHub Actions', 'REST APIs'] },
     ],
   },
   {
     id: 'hobbies',
     label: 'Hobbies',
-    guide: 'What Nicole does when the laptop is closed.',
+    guide: "What Nicole does for fun. I'm more of a moon gazer.",
     place: 'Idle clouds and wandering cranes',
-    constellation: 'Tea Before the Moon Sets',
+    constellation: 'Free From Constraints and Worldly Ties',
     icon: 'assets/constellations/hobbies.svg',
     star: [133, 250],
     kind: 'bag',
     items: [
-      { title: 'Games', type: 'Pastime', stars: 5, icon: 'controller', text: 'The worlds you keep going back to, and why.', flavour: '"Just one more domain," said every traveler, shortly before sunrise.' },
-      { title: 'A creative hobby', type: 'Pastime', stars: 4, icon: 'brush', text: 'Drawing, music, photography: whatever you make for fun.', flavour: 'The ink has dried in some very interesting places.' },
-      { title: 'Something unexpected', type: 'Curiosity', stars: 4, icon: 'teapot', text: 'A detail that makes for a good first conversation.', flavour: 'Warm to the touch. Nobody remembers putting the kettle on.' },
+      { title: 'Hockey', type: 'Team sport', stars: 5, icon: 'hockey', text: "I play for the GKT III's at King's College London.", points: ['First in our BUCS league tier, with a 100% win rate'], flavour: 'Slightly scuffed, and rather proud of it.' },
+      { title: 'Cross-country', type: 'Running', stars: 4, icon: 'running', text: 'I have raced in regional cross-country competitions across Scotland.', points: ['1st out of more than 60 runners in house cross-country'], flavour: 'Still a little muddy from the Scottish hills.' },
+      { title: 'Video editing', type: 'Motion graphics, since 2020', stars: 5, icon: 'film', text: 'Self-taught in Adobe After Effects, making edits for social media.', points: ['Over 15 million views and 7 million likes', 'A community of more than 100,000 followers'], flavour: 'One more keyframe, and then it is finished. Probably.' },
     ],
   },
   {
     id: 'contact',
     label: 'Contact & CV',
-    guide: 'Want to say hello? I will pass it on.',
+    guide: "Want to say hello? Come and chat with me!",
     place: 'Send word upon the wind',
-    constellation: 'A Lantern for the Far Shore',
+    constellation: 'At Birth Are Souls Born, and in Death Leave But Husks',
     icon: 'assets/constellations/contact.svg',
     star: [81, 331],
     kind: 'talk',
     speaker: 'Zibai',
-    greeting: 'You came all this way up? Then rest a while. What would you like to know about Nicole?',
-    // href '' shows the "pending" line instead of opening anything
+    greeting: 'Oh, you came all this way up? Sit, rest a while! What would you like to know about Nicole?',
+    // reply is what Zibai says. She then hands over a card with the address from href on it:
+    //   card: [small line above the address, words on the button]
+    // href '' shows the "pending" line instead of a card
+    // preview (CV only) is a picture of the page. If you replace the PDF, replace this picture too.
     items: [
-      { title: "Could I see Nicole's CV?", icon: 'scroll', href: '', reply: 'Here it is. Take your time with it.', pending: 'The CV has not reached the clouds yet. Please come back soon.' },
-      { title: 'I would like to send a letter.', icon: 'letter', href: '', reply: 'I will see that it reaches Nicole.', pending: 'There is no address here yet. The code is a good place to start.' },
-      { title: 'Is Nicole on LinkedIn?', icon: 'people', href: '', reply: 'Of course. Go and say hello.', pending: 'That path is not open yet. Please come back soon.' },
-      { title: 'Show me some code.', icon: 'code', href: 'https://github.com/nicoleph0725', reply: "Nicole's GitHub has opened in a new tab." },
+      { title: "Could I see Nicole's CV?", icon: 'scroll', href: 'assets/Nicole-Pham-CV.pdf', preview: 'assets/Nicole-Pham-CV.webp', reply: "Here you go! I checked it for mistakes, because I can't help myself. Didn't find a single one.", card: ["Nicole's CV", 'Preview'], name: 'The Story So Far', pending: "The CV isn't up here yet. Come back soon!" },
+      { title: 'How can I email Nicole?', icon: 'letter', href: 'mailto:nicolepham2019@gmail.com', reply: "Ooh, a letter! I'll make sure it gets there. Just go easy on the slang, I'm still catching up.", card: ['A letter to', 'Write a letter'], copied: "Copied! Now you just need something nice to say.", pending: "There's no address here yet. Come back soon!" },
+      { title: 'Is Nicole on LinkedIn?', icon: 'people', href: 'https://www.linkedin.com/in/nicolepham789', reply: "Yep! Take this card, and tell them the White Horse Adeptus sent you. Hehe, that should get their attention.", card: ['A calling card for', 'Go to LinkedIn'], pending: "That one isn't open yet. Come back soon!" },
+      { title: 'Does Nicole have a GitHub?', icon: 'code', href: 'https://github.com/nicoleph0725', reply: "All of Nicole's code lives there. It's basically maths with more brackets, so of course I love it.", card: ['The workshop of', 'Go to GitHub'] },
     ],
+    again: 'Ask something else',
     farewell: 'Goodbye for now.',
+    goodbye: "Aw, leaving already? Time really does gallop by. Bye bye! Say hi to the moon for me on your way down.",
   },
 ];
 
 /* What little Zibai says on the main page. Tapping her moves through idle. */
 window.GUIDE = {
-  hello: 'Pick a star and I will take you up there.',
-  idle: ['Every star you visit stays lit.', 'Watch the sky. My horse likes to run past.', 'Pick a star and I will take you up there.'],
-  casket: 'You lit all six! I kept this for you.',
-  after: 'Come back any time. The moon will be up.',
+  hello: "Pick a star and I'll take you up there!",
+  idle: ['Every star you visit stays lit.', "Six stars! That's a perfect number, you know. Maths says so.", 'Moon gazing is my favourite. Want to join me?', 'Keep an eye on the sky. You might spot a white horse. Hehe.', "Pick a star and I'll take you up there!"],
+  casket: "You lit all six! Yes, I counted. This is for you.",
+  after: "Come back any time! I'll be up here watching the moon.",
 };
 
 /* Inside the moon casket. message is for you to write: a fun fact, a thank you, a joke. */
