@@ -11,17 +11,22 @@ window.Bake = (() => {
   const idle = () => new Promise((done) => (window.requestIdleCallback ? requestIdleCallback(done, { timeout: 250 }) : setTimeout(done, 30)));
   const moving = () => (root.classList.contains('is-entering') && !document.querySelector('.prelude.is-waiting')) || root.matches('.is-ascending, .is-descending');
 
+  const phone = matchMedia('(hover: none)').matches;
+  const soft = { scale: phone ? 0.7 : 1 }; // big, hazy layers: a phone needs far less memory for these, and nobody can tell
+
   /* selector, then: pad (how far the drawing spills past its box), scale (sharpness), styled (coloured by the stylesheet) */
   const LAYERS = [
     ['.prelude__wheel, .prelude__face svg', { scale: 1.2 }],
-    ['.prelude .heaven, .prelude__cloud svg, .prelude__peek svg'],
+    ['.prelude .heaven', soft],
+    ['.prelude__cloud svg, .prelude__peek svg'],
     ['.disc__clouds svg', { pad: 0.14 }],
     ['.disc__base svg, .disc__filigree svg, .disc__orbit svg, .disc__moon svg', { pad: 0.06 }],
     ['.dust svg'],
     ['.figure__glow', { pad: 0.16, styled: true }],
     ['.node__glow-svg'],
-    ['.sky__nebula, .sky__dust-layer, .sky__clouds .heaven, .guide__cloud svg'],
-    ['.panel__clouds .heaven, .heaven-moon__wheel, .heaven-moon svg'],
+    ['.sky__nebula, .sky__dust-layer, .sky__clouds .heaven', soft],
+    ['.guide__cloud svg'],
+    ['.panel__clouds .heaven, .heaven-moon__wheel, .heaven-moon svg', soft],
     ['.cloud-veil__svg', { scale: 0.6 }],
   ];
   const baked = [];
@@ -111,7 +116,11 @@ window.Bake = (() => {
       }
     }
     let timer = 0;
+    let [w, h] = [innerWidth, innerHeight];
     addEventListener('resize', () => {
+      // A phone's address bar sliding away is not worth redrawing everything for
+      if (phone && innerWidth === w && Math.abs(innerHeight - h) < 160) return;
+      [w, h] = [innerWidth, innerHeight];
       clearTimeout(timer);
       timer = setTimeout(async () => {
         for (const item of baked) if (item.canvas.isConnected) await paint(item).catch(() => {});

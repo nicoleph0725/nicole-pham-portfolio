@@ -457,3 +457,33 @@ button.tile:hover { transform: translateY(-2px); }
 /* Touch screens: the whole opening can be tapped, and taps answer at once */
 @media (hover: none) { .prelude.is-waiting { pointer-events: auto; cursor: pointer; } }
 button, a, .prelude { touch-action: manipulation; }
+
+/*
+ * ---- Phones and tablets: the same picture with far less moving at once ----
+ * Things that barely seemed to move now stay still, and live blurs, blends and masks are gone,
+ * because a phone has to work those out again for every frame.
+ */
+@media (hover: none) {
+  .sky__nebula, .sky__dust-layer, .disc__backlight, .disc__filigree, .disc__orbit, .dust, .dust > *, .disc__clouds, .twinkles,
+  .node__glow-svg, .node__halo::after, .constellation__lines--glow, .heaven-moon__wheel, .heaven--silk, .prelude__wheel, .prelude__silk { animation: none; will-change: auto; }
+  .sky__smoke { mix-blend-mode: normal; opacity: .16; will-change: auto; transition: none; }
+  .panel-open .sky__smoke { opacity: .16; transform: none; }
+  .sky__twinkle:nth-child(even), .node__spark:nth-of-type(even), .sparkles { display: none; }
+  .figure .figure__glints svg { filter: none; animation: none; opacity: .85; }
+  .star-line path, .guide__zibai, .talk__zibai, .intro__hint::after { filter: none; }
+  .disc__arcs svg:first-child { filter: none; opacity: .3; }
+  .disc__arcs svg:first-child path { stroke: var(--gold-bright); stroke-width: 9; stroke-linejoin: round; }
+  .panel-open :is(.panel__title), .obtained .gold-title { animation: none; }
+  .panel-open .scene *, .panel-open .sky * { animation-play-state: paused; }
+  /* The name silk still twirls round its star, without the moving mask */
+  .silk__wipe { -webkit-mask-image: none; mask-image: none; transform: none; will-change: auto; transition: none; }
+  .silk--front .silk__spin { transform: rotate(calc(var(--turn) * 140deg)) scale(.76); }
+}
+
+/* Phones: a smaller message when a star is lit */
+@media (max-width: 860px) and (max-aspect-ratio: 1/1), (max-aspect-ratio: 4/5) {
+  .notice { gap: 8px; max-width: min(78vw, 290px); padding: 6px 16px 6px 9px; }
+  .notice__mark { width: 20px; height: 20px; background-size: 17px; }
+  .notice__title { font-size: .9rem; line-height: 1.2; text-wrap: balance; }
+  .notice__text { font-size: .66rem; }
+}

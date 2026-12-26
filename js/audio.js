@@ -40,7 +40,13 @@ window.Chimes = (() => {
   function unlock() {
     if (!enabled) return;
     if (!ctx) build();
-    if (ctx && ctx.state === 'suspended') return ctx.resume();
+    // iPhones also have an 'interrupted' state, after a call or a trip to another app
+    if (!ctx || ctx.state === 'running') return;
+    const nudge = ctx.createBufferSource(); // one silent sample: older iPhones only wake up once something plays
+    nudge.buffer = ctx.createBuffer(1, 1, ctx.sampleRate);
+    nudge.connect(ctx.destination);
+    nudge.start();
+    return ctx.resume().catch(() => {});
   }
   /* Made while the opening waits, so the first click never stalls. It stays silent until that click. */
   function prepare() { if (enabled && !ctx) try { build(); } catch {} }
@@ -48,7 +54,8 @@ window.Chimes = (() => {
     await Promise.race([unlock(), new Promise((resolve) => setTimeout(resolve, 300))]);
     return Boolean(ctx) && ctx.state === 'running';
   }
-  ['pointerdown', 'pointerup', 'keydown'].forEach((type) =>
+  // touchend and click matter on iPhones, where a finger going down is not enough to allow sound
+  ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach((type) =>
     window.addEventListener(type, unlock, { capture: true, passive: true }));
 
   function gain(value) {
