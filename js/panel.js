@@ -119,7 +119,7 @@ window.Panel = (() => {
         <path d="${FRAME}" transform="translate(100 250) scale(.91 .962) translate(-100 -250)" fill="none" stroke="url(#${id}-gold)" stroke-width="1.400"/>
         <circle cx="100" cy="21" r="8" fill="#FFF4BC" stroke="#B98228" stroke-width="2"/></svg>`;
     const button = el('button', 'scroll',
-      art('scroll__glow', `<svg viewBox="0 0 200 500" fill="none"><defs><linearGradient id="${id}-shine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".22" stop-color="#E39A12"/><stop offset=".4" stop-color="#FFF3B0"/><stop offset=".58" stop-color="#F0AC1E"/><stop offset=".8" stop-color="#FFD84F"/><stop offset="1" stop-color="#D98C0C"/></linearGradient></defs>${[[19, .12], [15.5, .2], [12.5, .32], [9.5, 1]].map(([w, o]) => `<path d="${FRAME}" stroke="${o < 1 ? '#FFB81F' : `url(#${id}-shine)`}" stroke-width="${w}" stroke-opacity="${o}" stroke-linejoin="round"/>`).join('')}</svg>`),
+      art('scroll__glow', `<svg viewBox="0 0 200 500" fill="none">${[30, 25, 20.5, 16.5, 13, 10].map((w, k) => `<path d="${FRAME}" stroke="${k > 3 ? '#FFEFAE' : '#FFCB52'}" stroke-width="${w}" stroke-opacity="${(0.1 + k * 0.07).toFixed(2)}" stroke-linejoin="round"/>`).join('')}</svg>`),
       scrollArt(drawing, Boolean(item.image)),
       el('span', 'scroll__words', el('span', 'scroll__name', item.title), el('span', 'scroll__type', item.type), starRow(item.stars)));
     button.style.setProperty('--n', i);
