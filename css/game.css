@@ -252,7 +252,7 @@ button.tile:hover { transform: translateY(-2px); }
   box-shadow: 0 0 10px rgb(255 232 163 / .45), inset 0 0 12px rgb(10 44 35 / .6);
 }
 .node:not(.is-awake) .node__halo { opacity: .34; }
-.node:not(.is-awake):is(:hover, :focus-visible, .is-active) .node__halo { opacity: 1; }
+.node:not(.is-awake):is(:hover, :focus-visible, .is-active, .is-told) .node__halo { opacity: 1; }
 .node:not(.is-awake) .node__spark { display: none; }
 .node.is-awake .node__burst { opacity: .8; scale: 1.42; transition: opacity 1.6s, scale 1.8s var(--ease); }
 
@@ -389,13 +389,14 @@ button.tile:hover { transform: translateY(-2px); }
 /* ---- The main page and the opening on upright screens (sizes come from css/base.css) ---- */
 @media (max-width: 860px) and (max-aspect-ratio: 1/1), (max-aspect-ratio: 4/5) {
   .guide { --chibi: inherit; left: max(8px, 50% - 165px); bottom: calc(66px + env(safe-area-inset-bottom)); height: calc(var(--chibi) * 1.12); }
-  .guide .bubble { max-width: 158px; padding: 8px 12px; font-size: .78rem; }
-  .prelude__moon { scale: 1.3; }
+  .guide .bubble { bottom: 7%; max-width: 172px; padding: 8px 12px; font-size: .78rem; transform-origin: 0 20%; }
+  .guide .bubble::after { bottom: auto; top: 16px; background: #FFFBE8; }
+  .prelude__moon { scale: .95; }
   .prelude__peek { --chibi: min(25vh, 230px, 43vw); left: 62%; bottom: 6vh; }
   .prelude__peek .bubble { max-width: 150px; right: 74%; }
   .prelude__silk { opacity: .55; }
   .run--sky { width: max(170px, calc(var(--size) * .4)); }
-  .notices { top: auto; bottom: calc(var(--foot) + 4px); }
+  .notices { top: auto; bottom: calc(68px + env(safe-area-inset-bottom)); } /* across her cloud, clear of every star */
 }
 
 /* ---- And on a phone on its side ---- */

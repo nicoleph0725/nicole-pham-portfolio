@@ -167,13 +167,13 @@ window.World = (() => {
         hold(12000);
       } else if (greet) {
         say(words.hello, 8000);
-        hold(4200);
+        hold(matchMedia('(hover: none), (pointer: coarse)').matches ? 1900 : 4200); // on phones the tour follows almost at once
       }
     };
     /* One stop of the tour on touch screens. Says no while she is busy or a message is showing. */
     present = (i) => {
       if (performance.now() < busy || document.querySelector('.notice, dialog[open]')) return false;
-      say(sections[i].guide, 4200);
+      say(sections[i].guide, 3800);
       return true;
     };
     scene.append(box);

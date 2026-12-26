@@ -269,17 +269,17 @@ a { color: inherit; }
 
 /*
  * ---- Upright phones and tablets: name on top, the parasol, little Zibai, then the credit ----
- * The parasol takes whatever height is left, so the whole page is always in view without scrolling.
+ * The parasol fills the width where it can, and little Zibai sits in front of its lower rim (the 101 below).
  */
 @media (max-width: 860px) and (max-aspect-ratio: 1/1), (max-aspect-ratio: 4/5) {
   :root {
     --full: 100vh;
-    --top: calc(clamp(20px, 4vh, 46px) + 88px + var(--about, 31px));
-    --chibi: clamp(60px, 12.5vh, 132px);
-    --foot: calc(var(--chibi) * 1.12 + 78px + env(safe-area-inset-bottom));
-    --u: clamp(1.9px, min(.84vw, calc((var(--full) - var(--top) - var(--foot)) / 117)), 6.4px);
+    --top: calc(clamp(20px, 4vh, 46px) + 54px + var(--about, 31px));
+    --chibi: clamp(60px, 11.8vh, 132px);
+    --foot: calc(var(--chibi) * 1.12 + 64px + env(safe-area-inset-bottom));
+    --u: clamp(1.9px, min(.98vw, calc((var(--full) - var(--top) - var(--foot)) / 101)), 6.4px);
     --cx: 50%;
-    --cy: calc(var(--top) + (var(--full) - var(--top) - var(--foot)) / 2);
+    --cy: calc(var(--top) + (var(--full) - var(--top) - var(--foot)) / 2 + 5.5 * var(--u));
   }
   @supports (height: 100dvh) { :root { --full: 100dvh; } }
   .scene { position: fixed; inset: 0; height: var(--full); overflow: clip; }
@@ -295,7 +295,9 @@ a { color: inherit; }
   }
   .intro__name { font-size: clamp(2rem, 9vw, 3.4rem); }
   .intro__line { max-width: 44ch; margin: .6rem auto 0; font-size: clamp(.8rem, 3.5vw, 1rem); line-height: 1.5; }
-  .intro__hint { margin-top: .6rem; font-size: clamp(.84rem, 3.5vw, 1rem); justify-content: center; }
+  .intro__hint { margin-top: .6rem; font-size: clamp(.84rem, 3.5vw, 1rem); justify-content: center; transition: transform .9s var(--ease), opacity .3s; }
+  /* Every star wears its name here and Zibai says the same thing, so the parasol gets this room instead */
+  .is-ready .intro__hint { opacity: 0; }
   .credit {
     left: 16px;
     right: 70px; /* clears the sound button */

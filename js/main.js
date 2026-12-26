@@ -362,7 +362,7 @@
       node.classList.toggle('is-active', n === i);
       node.setAttribute('aria-expanded', String(n === i));
     });
-    showName(-1);
+    tellOf(-1);
 
     window.Panel.render(sections[i], panelParts, { leave: close });
     window.Chimes.open(i);
@@ -406,8 +406,9 @@
   $('panel-close').addEventListener('click', close);
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !document.querySelector('dialog[open]')) close(); });
 
-  /* ---- Touch screens cannot hover, so Zibai gives a little tour: each star shows its name while she talks about it ---- */
-  const showName = (i) => nodes.forEach((node, n) => node.classList.toggle('is-named', n === i));
+  /* ---- Touch screens cannot hover, so every star shows its name as it arrives and Zibai gives a little tour, lighting each one as she talks ---- */
+  const nameStars = () => nodes.forEach((node, n) => setTimeout(() => node.classList.toggle('is-named', touch.matches), n * 90));
+  const tellOf = (i) => nodes.forEach((node, n) => node.classList.toggle('is-told', n === i));
   function takeTurns() {
     let turn = 0;
     let next = 0;
@@ -417,10 +418,10 @@
       if (active >= 0) next = now + 1200; // a moment to settle after coming back down
       if (now < next) return;
       const i = turn % nodes.length;
-      if (!window.World.present(i)) return showName(-1); // she is busy saying something else
-      if (!calm.matches) showName(i); // with reduced motion she still talks, and every name is already on show
+      if (!window.World.present(i)) return tellOf(-1); // she is busy saying something else
+      tellOf(i);
       turn++;
-      next = now + 4600;
+      next = now + 4000;
     }, 300);
   }
 
@@ -473,6 +474,7 @@
       root.classList.remove('is-entering');
       root.classList.add('is-ready');
       map.inert = false;
+      nameStars();
       takeTurns();
       window.World.arrive();
     });
