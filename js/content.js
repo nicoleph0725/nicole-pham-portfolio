@@ -51,7 +51,7 @@ window.PORTFOLIO = [
         type: 'Digital travel journal, Jul 2026 to present',
         stars: 5,
         image: '',
-        text: 'After a I had over the summer, my photos and videos were just sitting in my camera roll. So I built Explora, a scrapbook you can flip through like a real book. I spent far too long getting the page turn to feel right on a phone.',
+        text: 'After a trip I had over the summer, my photos and videos were just sitting in my camera roll. So I built Explora, a scrapbook you can flip through like a real book. I spent far too long getting the page turn to feel right on a phone.',
         points: [
           'Cut median save time by 64% (1.27s to 460ms) by batching queries',
           'Autosave with local caching: 85% fewer backend writes',
@@ -81,7 +81,7 @@ window.PORTFOLIO = [
         type: 'IKU Hackathon, Oct 2026',
         stars: 5,
         image: '',
-        text: "Having trouble finding the best cafe to study in? BeanTogether lets you specify your preferenceses for your perfect working enviroment.",
+        text: "Having trouble finding the best cafe to study in? BeanTogether lets you specify your preferences for your perfect working environment.",
         points: [
           'Coordinated a team of 3 at the IKU Hackathon in London',
           'Built with Google Maps Platform, the Gemini API and a Tiger Data database',
@@ -183,10 +183,10 @@ window.PORTFOLIO = [
     kind: 'bag',
     items: [
       { title: 'Hockey', type: 'Team sport', stars: 5, icon: 'hockey', text: "I started playing hockey at around 7 years old, took a break for a few years and now I play for the GKT III's at King's College London.", points: ['First in our BUCS league tier, with a 100% win rate'], flavour: 'I never get as many calf cramps as I do when playing in matches...' },
-      { title: 'Cross-country', type: 'Running', stars: 4, icon: 'running', text: 'I have raced in regional cross-country competitions across Scotland but now I just run for fun from time to time', points: ['1st out of more than 60 runners in house cross-country'], flavour: 'Getting back to my prime might be my new years resolution (for the 5th time).' },
+      { title: 'Cross-country', type: 'Running', stars: 4, icon: 'running', text: 'I have raced in regional cross-country competitions across Scotland but now I just run for fun from time to time.', points: ['1st out of more than 60 runners in house cross-country'], flavour: 'Getting back to my prime might be my new years resolution (for the 5th time).' },
       { title: 'Video editing', type: 'Motion graphics', stars: 5, icon: 'film', text: 'Self-taught in Adobe After Effects, making edits for multiple different fanbases.', points: ['Over 15 million views and 7 million likes', 'A community of more than 100,000 followers'], flavour: '1 hour of editing always turns into 7.' },
       { title: 'Skiing', type: 'Snow sport', stars: 4, icon: 'ski', text: 'I started over 10 years ago and have enjoyed it a lot ever since. Now I just go for fun when the opportunity presents itself.', points: ["Selected for my school's race team"], flavour: 'I want to learn to do a cork 720 while my knees can still tolerate the pressure.' },
-      { title: 'Gaming', type: 'Games', stars: 5, icon: 'game', text: 'I enjoy play first-person shooter games like Valorant and adventure games like Genshin', points: ["Peaked Diamond 3 in Valorant", "Genshin AR 60"], flavour: 'This is what I did with most of my time from 2020 to 2024...' },
+      { title: 'Gaming', type: 'Games', stars: 5, icon: 'game', text: 'I enjoy playing first-person shooter games like Valorant and adventure games like Genshin.', points: ["Peaked Diamond 3 in Valorant", "Genshin AR 60"], flavour: 'This is what I did with most of my time from 2020 to 2024...' },
     ],
   },
   {
