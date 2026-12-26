@@ -389,6 +389,7 @@
     if (active < 0) return;
     const node = nodes[active];
     const section = sections[active];
+    moveOn(active);
     active = -1;
     node.classList.remove('is-active');
     node.setAttribute('aria-expanded', 'false');
@@ -406,23 +407,32 @@
   $('panel-close').addEventListener('click', close);
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !document.querySelector('dialog[open]')) close(); });
 
-  /* ---- Touch screens cannot hover, so every star shows its name as it arrives and Zibai gives a little tour, lighting each one as she talks ---- */
-  const nameStars = () => nodes.forEach((node, n) => setTimeout(() => node.classList.toggle('is-named', touch.matches), n * 90));
-  const tellOf = (i) => nodes.forEach((node, n) => node.classList.toggle('is-told', n === i));
-  function takeTurns() {
-    let turn = 0;
-    let next = 0;
-    setInterval(() => {
-      if (!touch.matches) return;
-      const now = performance.now();
-      if (active >= 0) next = now + 1200; // a moment to settle after coming back down
-      if (now < next) return;
-      const i = turn % nodes.length;
-      if (!window.World.present(i)) return tellOf(-1); // she is busy saying something else
-      tellOf(i);
-      turn++;
-      next = now + 4000;
-    }, 300);
+  /*
+   * ---- Touch screens cannot hover, so one star at a time is lit up for the visitor ----
+   * It starts with the first one. Coming back from a section moves the light on to the next star still unvisited.
+   */
+  const visited = new Set();
+  let lit = 0;
+  let settled = 0; // when the flight back down is over
+  const tellOf = (i) => nodes.forEach((node, n) => {
+    node.classList.toggle('is-told', n === i);
+    node.classList.toggle('is-named', n === i);
+  });
+  function moveOn(from) {
+    visited.add(from);
+    if (visited.size < nodes.length) do from++; while (visited.has(from % nodes.length));
+    else from++; // all six are lit: simply carry on round
+    lit = from % nodes.length;
+    settled = performance.now() + 1100;
+  }
+  function guideTouch() {
+    const point = () => {
+      if (!touch.matches || active >= 0 || performance.now() < settled) return;
+      tellOf(lit);
+      window.World.present(lit);
+    };
+    point();
+    setInterval(point, 300);
   }
 
   /* ---- Sound toggle ---- */
@@ -474,8 +484,7 @@
       root.classList.remove('is-entering');
       root.classList.add('is-ready');
       map.inert = false;
-      nameStars();
-      takeTurns();
+      guideTouch();
       window.World.arrive();
     });
   }

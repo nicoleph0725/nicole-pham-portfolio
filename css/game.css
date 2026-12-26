@@ -493,3 +493,14 @@ button, a, .prelude { touch-action: manipulation; }
 @media (max-width: 860px) and (max-aspect-ratio: 1/1), (max-aspect-ratio: 4/5) {
   .disc__clouds, .disc__orbit { -webkit-mask-image: linear-gradient(transparent 16%, #000 36%); mask-image: linear-gradient(transparent 16%, #000 36%); }
 }
+
+/*
+ * Phones: the name and About me sit on a drape of jade silk hung from the top of the screen.
+ * It unrolls once the moon is awake, and the parasol tucks in behind its gold hem.
+ */
+@media (max-width: 860px) and (max-aspect-ratio: 1/1), (max-aspect-ratio: 4/5) {
+  .intro::before, .intro::after { content: ""; position: absolute; z-index: -1; left: -4%; right: -4%; transition: transform 1s var(--ease) .25s; }
+  .intro::before { top: -80px; bottom: -19px; border-bottom: 1.5px solid #E2BC59; border-radius: 0 0 50% 50% / 0 0 26px 26px; background: linear-gradient(180deg, #1D6450 30%, #14493B); box-shadow: 0 6px 16px rgb(8 34 26 / .38); }
+  .intro::after { bottom: -14px; height: 40px; border-bottom: 1px solid rgb(255 232 163 / .5); border-radius: 0 0 50% 50% / 0 0 26px 26px; }
+  .is-entering .intro::before, .is-entering .intro::after { transform: translateY(calc(-100% - 120px)); }
+}

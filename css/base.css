@@ -296,7 +296,7 @@ a { color: inherit; }
   .intro__name { font-size: clamp(1.8rem, 8.2vw, 3.4rem); }
   .intro__line { max-width: 44ch; margin: .4rem auto 0; font-size: clamp(.76rem, 3.35vw, 1rem); line-height: 1.45; }
   .intro__hint { margin-top: .6rem; font-size: clamp(.84rem, 3.5vw, 1rem); justify-content: center; transition: transform .9s var(--ease), opacity .3s; }
-  /* Every star wears its name here and Zibai says the same thing, so the parasol gets this room instead */
+  /* One star is already lit up and Zibai says the same thing, so the parasol gets this room instead */
   .is-ready .intro__hint { opacity: 0; }
   .intro .intro__hint { position: absolute; left: 0; right: 0; top: clamp(1.8rem, 8.2vw, 3.4rem); transform: none; }
   .credit {

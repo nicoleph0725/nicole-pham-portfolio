@@ -102,7 +102,7 @@ window.World = (() => {
 
   /* ---- Little Zibai on her cloud: a short line about whichever star you point at, never a sound ---- */
   let guideAwake = () => {};
-  let present = () => false;
+  let present = () => {};
   function guide(scene, nodes, sections) {
     const words = window.GUIDE;
     const bubble = make('p', 'bubble');
@@ -170,11 +170,11 @@ window.World = (() => {
         hold(matchMedia('(hover: none), (pointer: coarse)').matches ? 1900 : 4200); // on phones the tour follows almost at once
       }
     };
-    /* One stop of the tour on touch screens. Says no while she is busy or a message is showing. */
+    /* On touch screens she talks about the star that is lit up, unless she is busy or a message is showing */
     present = (i) => {
-      if (performance.now() < busy || document.querySelector('.notice, dialog[open]')) return false;
-      say(sections[i].guide, 3800);
-      return true;
+      if (performance.now() < busy || document.querySelector('.notice, dialog[open]')) return;
+      const line = sections[i].guide;
+      if (bubble.textContent !== line || !box.classList.contains('is-talking')) say(line);
     };
     scene.append(box);
   }
