@@ -94,6 +94,82 @@ window.Bake = (() => {
     baked.push(item);
   }
 
+  /*
+   * Phones: layers that lie still on top of each other become one picture, so the flight moves a few sheets instead of
+   * twenty. Each group is the box they sit in, then the layers from back to front.
+   */
+  const STACKS = [
+    ['.panel__clouds', '.heaven-moon canvas, .heaven--silk, .heaven--near'],
+    ['.sky__dust', 'canvas'],
+  ];
+  const DISC_STACKS = [
+    ['.disc', '.disc__clouds canvas, .disc__base canvas, .disc__rings canvas'],
+    ['.disc__stars', '.dust canvas'],
+  ];
+  let merged = [];
+
+  function merge([within, selector]) {
+    const box = document.querySelector(within);
+    const layers = [...box.querySelectorAll(selector)];
+    if (layers.length < 2 || layers.some((el) => !el.width)) return;
+    const frame = box.getBoundingClientRect();
+    const rects = layers.map((el) => el.getBoundingClientRect());
+    const left = Math.min(...rects.map((r) => r.left));
+    const top = Math.min(...rects.map((r) => r.top));
+    const w = Math.max(...rects.map((r) => r.right)) - left;
+    const h = Math.max(...rects.map((r) => r.bottom)) - top;
+    const ratio = Math.max(...layers.map((el, i) => el.width / rects[i].width));
+    const sheet = () => Object.assign(document.createElement('canvas'), { width: Math.round(w * ratio), height: Math.round(h * ratio) });
+    const all = sheet();
+    const pen = all.getContext('2d');
+    layers.forEach((el, i) => {
+      const r = rects[i];
+      const place = [(r.left - left) * ratio, (r.top - top) * ratio, r.width * ratio, r.height * ratio];
+      let picture = el;
+      let opacity = 1;
+      for (let up = el; up !== box; up = up.parentElement) {
+        const look = getComputedStyle(up);
+        opacity *= look.opacity;
+        // The only mask in these stacks: a fade towards the top and bottom (css/game.css)
+        const fade = (look.maskImage || look.webkitMaskImage || 'none').match(/transparent|rgba\(0, 0, 0, 0\)/) && up.getBoundingClientRect();
+        if (!fade) continue;
+        const cut = sheet();
+        const c = cut.getContext('2d');
+        c.drawImage(el, ...place);
+        const slope = c.createLinearGradient(0, (fade.top - top) * ratio, 0, (fade.bottom - top) * ratio);
+        [[0.16, 'transparent'], [0.36, '#000'], [0.82, '#000'], [0.99, 'transparent']].forEach((stop) => slope.addColorStop(...stop));
+        c.globalCompositeOperation = 'destination-in';
+        c.fillStyle = slope;
+        c.fillRect(0, 0, cut.width, cut.height);
+        picture = cut;
+      }
+      pen.globalAlpha = opacity;
+      if (picture === el) pen.drawImage(el, ...place);
+      else pen.drawImage(picture, 0, 0);
+    });
+    all.setAttribute('aria-hidden', 'true');
+    all.style.cssText = `position:absolute;left:${((left - frame.left) / frame.width) * 100}%;top:${((top - frame.top) / frame.height) * 100}%;width:${(w / frame.width) * 100}%;height:${(h / frame.height) * 100}%`;
+    // It takes the place of the front layer's own branch, so whatever lay above or below still does
+    let branch = layers[0];
+    while (branch.parentElement !== box) branch = branch.parentElement;
+    branch.after(all);
+    layers.forEach((el) => { el.style.display = 'none'; el.width = 0; }); // the memory goes back as well
+    merged.push({ all, layers });
+  }
+
+  async function mergeAll() {
+    STACKS.forEach(merge);
+    while (!root.classList.contains('is-ready')) await wait(250);
+    await wait(1500); // the parasol has finished opening
+    while (moving() || root.classList.contains('is-warming')) await wait(200);
+    DISC_STACKS.forEach(merge);
+  }
+
+  function unmerge() {
+    merged.forEach(({ all, layers }) => { all.remove(); layers.forEach((el) => { el.style.display = ''; }); });
+    merged = [];
+  }
+
   /* One picture from a drawing that is not on the page yet: width in CSS pixels, pad is how far it may spill over its edges */
   async function still(markup, width, pad) {
     const holder = document.createElement('template');
@@ -143,6 +219,8 @@ window.Bake = (() => {
         await bake(svg, options).catch(() => {});
       }
     }
+    const merging = phone && matchMedia('(max-width: 860px) and (max-aspect-ratio: 1/1), (max-aspect-ratio: 4/5)').matches;
+    let ready = merging ? mergeAll().catch(() => {}) : null;
     let timer = 0;
     let [w, h] = [innerWidth, innerHeight];
     addEventListener('resize', () => {
@@ -151,7 +229,10 @@ window.Bake = (() => {
       [w, h] = [innerWidth, innerHeight];
       clearTimeout(timer);
       timer = setTimeout(async () => {
+        await ready;
+        unmerge();
         for (const item of baked) if (item.canvas.isConnected) await paint(item).catch(() => {});
+        if (merging) ready = mergeAll().catch(() => {});
       }, 350);
     });
   }

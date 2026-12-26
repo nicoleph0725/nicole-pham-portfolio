@@ -374,6 +374,16 @@ window.Panel = (() => {
 
   const MENUS = { scrolls, almanac, journey, stack, bag, talk };
 
+  /* Just the name of a section, with an empty page under it */
+  function clear(section, { title, icon, body, scroll }) {
+    clearInterval(typing);
+    clearTimeout(parting);
+    title.textContent = section.label;
+    icon.src = section.icon;
+    body.replaceChildren();
+    scroll.scrollTop = 0;
+  }
+
   function render(section, { title, icon, body, scroll }, actions) {
     clearInterval(typing);
     clearTimeout(parting);
@@ -383,5 +393,5 @@ window.Panel = (() => {
     scroll.scrollTop = 0;
   }
 
-  return { render, prepare };
+  return { render, clear, prepare };
 })();

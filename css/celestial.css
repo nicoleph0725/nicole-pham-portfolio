@@ -143,3 +143,12 @@
 @media (max-width: 860px) and (max-aspect-ratio: 1/1), (max-aspect-ratio: 4/5) {
   .disc__clouds { opacity: .82; }
 }
+
+/* Phones: the horse itself is filled with moonlight, and the clouds around it step back */
+.figure .figure__body { display: none; fill: url(#horse-light); }
+@media (max-width: 860px) and (max-aspect-ratio: 1/1), (max-aspect-ratio: 4/5) {
+  .figure .figure__body { display: block; }
+  .figure__outline .is-cloud { stroke: #A9D8C2; stroke-width: .9; }
+  .figure__glow .is-cloud { opacity: .12; }
+  .figure__outline path:not(.is-cloud) { stroke-width: 1.7; }
+}

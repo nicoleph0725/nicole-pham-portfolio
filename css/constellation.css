@@ -240,7 +240,10 @@
 
 /* ---- Narrow screens: keep all 6 interactive star nodes directly on Zibai's horse ---- */
 @media (max-width: 860px) and (max-aspect-ratio: 1/1), (max-aspect-ratio: 4/5) {
-  .constellation { --node: clamp(34px, calc(12 * var(--u)), 78px); }
+  .constellation { --node: clamp(33px, calc(10.4 * var(--u)), 74px); }
+  /* the lines between the stars stay faint, so they are not mistaken for the horse */
+  .constellation__lines--glow { opacity: .3; }
+  .star-line:not(.is-near) { opacity: .5; }
   .node__spark { scale: .6; }
   .constellation__lines--glow .line-aura { stroke-width: 5; }
   .constellation__lines--glow .line-bloom { stroke-width: 2.5; }
@@ -265,7 +268,7 @@
 @media (hover: none), (pointer: coarse) {
   .node__name {
     position: absolute; z-index: 3; left: 50%; top: calc(100% + 1px); display: block; translate: -50% 0;
-    font: 700 clamp(12px, calc(var(--node) * .29), 17px)/1.25 var(--brush); white-space: nowrap; color: #FFF6D6;
+    font: 700 clamp(12px, calc(var(--node) * .32), 17px)/1.25 var(--brush); white-space: nowrap; color: #FFF6D6;
     -webkit-text-stroke: 3px #174C3C; paint-order: stroke fill; /* a rim of night sky parts the horse's lines around the letters */
     pointer-events: none; transition: opacity .35s .25s;
   }

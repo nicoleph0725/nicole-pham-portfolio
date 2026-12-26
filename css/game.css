@@ -503,7 +503,7 @@ button, a, .prelude { touch-action: manipulation; }
 
 /* Phones: the parasol is so large that its outer clouds and moons pass behind About me, so they fade out towards the words */
 @media (max-width: 860px) and (max-aspect-ratio: 1/1), (max-aspect-ratio: 4/5) {
-  .disc__clouds, .disc__orbit { -webkit-mask-image: linear-gradient(transparent 16%, #000 36%); mask-image: linear-gradient(transparent 16%, #000 36%); }
+  .disc__clouds, .disc__orbit { -webkit-mask-image: linear-gradient(transparent 16%, #000 36% 82%, transparent 99%); mask-image: linear-gradient(transparent 16%, #000 36% 82%, transparent 99%); }
 }
 
 /*
@@ -518,3 +518,24 @@ button, a, .prelude { touch-action: manipulation; }
   .is-entering .intro::before, .is-entering :is(.intro__name)::before, .is-entering :is(.intro__name)::after { opacity: 0; }
   .is-entering .intro__name::before, .is-entering .intro__name::after { transform: translateX(26px); }
 }
+
+/*
+ * Phones and tablets: the flight up and down moves two flat sheets, the scene and the sky page, and two banks of cloud.
+ * Nothing fades as a whole, nothing is masked, and nothing inside a sheet moves by itself on the way.
+ */
+@media (hover: none), (pointer: coarse) {
+  .panel, .panel-open .panel { opacity: 1; }
+  .panel { transition: transform 1.05s var(--ease-sky), visibility 0s 1.05s; }
+  .panel-open .panel { transition: transform 1.05s var(--ease-sky), visibility 0s 0s; }
+  .scene { transition: transform .95s var(--ease-sky); }
+  .panel-open .scene { opacity: 1; }
+  .panel-open :is(.sky__clouds, .sky__dust) { transform: none; }
+  .cloud-veil__layer--far { display: none; }
+  .panel .heaven-moon { -webkit-mask-image: none; mask-image: none; }
+  .panel__clouds .heaven-lantern, .panel__glint { animation: none; }
+  .panel__glint { opacity: .5; }
+  .node__emblem::after, .silk__spin, .sky__nebula, .sky__dust-layer { will-change: auto; }
+}
+
+/* Phones: the moon casket waits on the free side of the cloud, clear of what Zibai is saying */
+@media (max-width: 860px) and (max-aspect-ratio: 1/1), (max-aspect-ratio: 4/5) { .casket { left: -8%; bottom: 9%; } }

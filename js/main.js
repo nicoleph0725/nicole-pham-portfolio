@@ -377,7 +377,11 @@
     });
     tellOf(-1);
 
-    window.Panel.render(sections[i], panelParts, { leave: close });
+    // Phones fly first and unpack on arrival: building a page mid-flight is what made the way up stutter
+    const unpack = () => { if (active === i) window.Panel.render(sections[i], panelParts, { leave: close }); };
+    const later = touch.matches && !calm.matches;
+    if (later) window.Panel.clear(sections[i], panelParts);
+    else unpack();
     window.Chimes.open(i);
 
     if (!ascending) return;
@@ -395,6 +399,7 @@
       setTimeout(() => { if (active >= 0) $('scene').inert = true; }, calm.matches ? 0 : 1300); // after the flight: it re-checks the whole scene
       $('panel-close').focus({ preventScroll: true });
       window.World.discover(sections[i], panel);
+      if (later) setTimeout(unpack, 980);
     }, calm.matches ? 0 : 110);
   }
 
@@ -410,7 +415,10 @@
     sweepClouds('down');
     $('scene').inert = false;
     root.classList.remove('panel-open');
-    setTimeout(() => { panel.inert = active < 0; }, calm.matches ? 0 : 1250); // once the flight is over, so it stays smooth
+    setTimeout(() => {
+      panel.inert = active < 0;
+      if (active < 0 && touch.matches) window.Panel.clear(section, panelParts);
+    }, calm.matches ? 0 : 1250); // once the flight is over, so it stays smooth
     node.focus({ preventScroll: true });
     window.Chimes.close();
     window.Chimes.glide(false);

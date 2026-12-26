@@ -194,7 +194,7 @@ a { color: inherit; }
 }
 
 .intro__name {
-  font: 400 clamp(2.2rem, 3.9vw, 4rem)/1 var(--display);
+  font: 400 clamp(2.2rem, 3.9vw, 4rem)/1 "Name", var(--display);
   letter-spacing: .03em;
   white-space: nowrap;
   color: var(--ivory);
@@ -209,7 +209,7 @@ a { color: inherit; }
 
 .intro__hint {
   margin-top: 1.75rem;
-  font: 700 clamp(.92rem, 1.08vw, 1.02rem)/1.35 var(--ui);
+  font: 700 clamp(.92rem, 1.08vw, 1.02rem)/1.35 "Hint", var(--ui);
   letter-spacing: .015em;
   color: var(--gold);
   display: inline-flex;
