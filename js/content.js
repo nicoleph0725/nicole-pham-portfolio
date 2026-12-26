@@ -27,13 +27,13 @@
  * Experience
  *   href and link: optional web address and the words on its button.
  *
- * Simple logos you can name in icon: controller, brush, teapot, music, camera, film, hockey, running, book, scroll, letter,
+ * Simple logos you can name in icon: controller, brush, teapot, music, camera, film, hockey, running, ski, game, book, scroll, letter,
  *   people, code, moon, ribbon, lantern, languages, frontend, backend, tools, and any tool in the tech stack
  */
 
 /* ABOUT ME: shown under your name once the moon is awake. Keep the ` marks at each end; press Enter for a new line. */
-window.ABOUT = `I'm a second-year Computer Science student at King's College London, looking for a 2027 placement. 
-I love building things that are fast, easy to use and fun`;
+window.ABOUT = `I'm a second-year Computer Science student at King's College London, looking for a 2027 placement. \
+I love building things that are fast, easy to use and fun.`;
 
 window.PORTFOLIO = [
   {
@@ -51,12 +51,12 @@ window.PORTFOLIO = [
         type: 'Digital travel journal, Jul 2026 to present',
         stars: 5,
         image: '',
-        text: 'A Canva-style editor for travel journals, backed by a FastAPI REST API.',
+        text: 'After a I had over the summer, my photos and videos were just sitting in my camera roll. So I built Explora, a scrapbook you can flip through like a real book. I spent far too long getting the page turn to feel right on a phone.',
         points: [
           'Cut median save time by 64% (1.27s to 460ms) by batching queries',
           'Autosave with local caching: 85% fewer backend writes',
           'Photos and videos up to 50MB upload straight to the cloud through signed links',
-          'GitHub Actions runs the tests on every push and pull request',
+          'Built a secure "forgot password" feature that emails users a private reset link, which works only once and expires after 30 minutes.',
         ],
         tags: ['Python', 'FastAPI', 'React', 'PostgreSQL', 'Tailwind CSS'],
         href: 'https://explora-omega.vercel.app/',
@@ -81,13 +81,13 @@ window.PORTFOLIO = [
         type: 'IKU Hackathon, Oct 2026',
         stars: 5,
         image: '',
-        text: 'A study café finder that lets you share where you are studying with friends.',
+        text: "Having trouble finding the best cafe to study in? BeanTogether lets you specify your preferenceses for your perfect working enviroment.",
         points: [
           'Coordinated a team of 3 at the IKU Hackathon in London',
           'Built with Google Maps Platform, the Gemini API and a Tiger Data database',
           'Deployed on Vercel as a live, public product',
         ],
-        tags: ['Google Maps Platform', 'Gemini API', 'Tiger Data', 'Vercel'],
+        tags: ['Flask', 'JavaScript', 'Google Maps Platform', 'Gemini API', 'Tiger Data'],
         href: 'https://beantogether.study',
         link: 'Visit BeanTogether',
       },
@@ -166,7 +166,7 @@ window.PORTFOLIO = [
     star: [248, 197],
     kind: 'stack',
     items: [
-      { title: 'Languages', icon: 'languages', text: 'What I write in.', tools: ['Python', 'Java', 'C++', 'SQL', 'JavaScript', 'HTML', 'PHP'] },
+      { title: 'Languages', icon: 'languages', text: 'What I write in.', tools: ['Python', 'Java', 'C++', 'Scala', 'SQL', 'JavaScript', 'HTML', 'PHP'] },
       { title: 'Frameworks and libraries', icon: 'frontend', text: 'What I build apps with.', tools: ['React', 'FastAPI', 'Flask', 'Django', 'SQLAlchemy', 'Tailwind CSS', 'Bootstrap'] },
       { title: 'Databases and cloud', icon: 'backend', text: 'Where the data lives.', tools: ['PostgreSQL', 'SQLite', 'Supabase'] },
       { title: 'Developer tools', icon: 'tools', text: 'What keeps it all running.', tools: ['Docker', 'Git', 'GitHub', 'GitHub Actions', 'REST APIs'] },
@@ -182,9 +182,11 @@ window.PORTFOLIO = [
     star: [133, 250],
     kind: 'bag',
     items: [
-      { title: 'Hockey', type: 'Team sport', stars: 5, icon: 'hockey', text: "I play for the GKT III's at King's College London.", points: ['First in our BUCS league tier, with a 100% win rate'], flavour: 'Slightly scuffed, and rather proud of it.' },
-      { title: 'Cross-country', type: 'Running', stars: 4, icon: 'running', text: 'I have raced in regional cross-country competitions across Scotland.', points: ['1st out of more than 60 runners in house cross-country'], flavour: 'Still a little muddy from the Scottish hills.' },
-      { title: 'Video editing', type: 'Motion graphics, since 2020', stars: 5, icon: 'film', text: 'Self-taught in Adobe After Effects, making edits for social media.', points: ['Over 15 million views and 7 million likes', 'A community of more than 100,000 followers'], flavour: 'One more keyframe, and then it is finished. Probably.' },
+      { title: 'Hockey', type: 'Team sport', stars: 5, icon: 'hockey', text: "I started playing hockey at around 7 years old, took a break for a few years and now I play for the GKT III's at King's College London.", points: ['First in our BUCS league tier, with a 100% win rate'], flavour: 'I never get as many calf cramps as I do when playing in matches...' },
+      { title: 'Cross-country', type: 'Running', stars: 4, icon: 'running', text: 'I have raced in regional cross-country competitions across Scotland but now I just run for fun from time to time', points: ['1st out of more than 60 runners in house cross-country'], flavour: 'Getting back to my prime might be my new years resolution (for the 5th time).' },
+      { title: 'Video editing', type: 'Motion graphics', stars: 5, icon: 'film', text: 'Self-taught in Adobe After Effects, making edits for multiple different fanbases.', points: ['Over 15 million views and 7 million likes', 'A community of more than 100,000 followers'], flavour: '1 hour of editing always turns into 7.' },
+      { title: 'Skiing', type: 'Snow sport', stars: 4, icon: 'ski', text: 'I started over 10 years ago and have enjoyed it a lot ever since. Now I just go for fun when the opportunity presents itself.', points: ["Selected for my school's race team"], flavour: 'I want to learn to do a cork 720 while my knees can still tolerate the pressure.' },
+      { title: 'Gaming', type: 'Games', stars: 5, icon: 'game', text: 'I enjoy play first-person shooter games like Valorant and adventure games like Genshin', points: ["Peaked Diamond 3 in Valorant", "Genshin AR 60"], flavour: 'This is what I did with most of my time from 2020 to 2024...' },
     ],
   },
   {

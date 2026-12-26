@@ -26,7 +26,7 @@ window.Prelude = (() => {
         <div class="prelude__face"><svg viewBox="-303 -303 606 606">${moonDisc()}</svg><i class="prelude__shade"></i></div></div>
       ${lanterns.map(([x, y, w, d]) => `<span class="heaven-lantern prelude__lantern" style="--x:${x};--y:${y};width:${w}px;animation-delay:${d}s">${LANTERN}</span>`).join('')}
       ${CLOUDS.map((c) => `<div class="prelude__cloud" style="--x:${c.x};--y:${c.y};--w:${c.w};--side:${c.side}">${picture(c.ink, c.flip)}</div>`).join('')}
-      <div class="prelude__peek"><p class="bubble">Oh, a visitor! The moon's still asleep. ${touch.matches ? 'Tap' : 'Click'} to wake it.</p>
+      <div class="prelude__peek"><p class="bubble">Oh, a visitor! ${touch.matches ? 'Tap' : 'Click'} on the moon to explore Nicole's portfolio.</p>
         <img src="assets/zibai-peek.webp" alt="" width="340" height="340">${picture('jade', -1)}</div>
       ${layer('heaven prelude__bank', bank.map((c) => cloud(...c)).join(''))}`;
   }
