@@ -13,10 +13,10 @@ window.Prelude = (() => {
   ];
   const picture = (ink, flip = 1) => `<svg viewBox="-350 -125 700 250">${cloud(0, 0, 1, ink, 'drift', flip)}</svg>`;
 
-  function draw(el) {
+  function compose() {
     const bank = [[60, 850, 0.72, 'deep', 'swell'], [1540, 850, 0.8, 'deep', 'swell', -1], [560, 912, 0.6, 'deep', 'swell', -1], [1080, 905, 0.6, 'jade', 'swell']];
     const lanterns = [[-0.42, -0.3, 40, 0], [0.33, -0.34, 30, -2], [-0.36, 0.34, 26, -3.5]];
-    el.innerHTML = `
+    return `
       ${layer('heaven prelude__silk', `
         ${silk([[-60, 190], [180, 120], [420, 200], [560, 90], [780, 40], [1000, -40]], 42, { twist: 2.8, opacity: 0.5 })}
         ${silk([[520, 760], [760, 690], [900, 560], [1100, 640], [1330, 560], [1660, 640]], 46, { twist: 3, phase: 0.7, opacity: 0.5 })}`)}
@@ -29,6 +29,12 @@ window.Prelude = (() => {
       <div class="prelude__peek"><p class="bubble">Oh, a visitor! The moon's still asleep. ${touch.matches ? 'Tap' : 'Click'} to wake it.</p>
         <img src="assets/zibai-peek.webp" alt="" width="340" height="340">${picture('jade', -1)}</div>
       ${layer('heaven prelude__bank', bank.map((c) => cloud(...c)).join(''))}`;
+  }
+  // Worked out while the page is still arriving, so showing it takes no time
+  const drawing = compose();
+  const paints = window.Sky.defs();
+  function draw(el) {
+    el.innerHTML = drawing;
     el.classList.add('is-waiting');
   }
 
@@ -74,7 +80,7 @@ window.Prelude = (() => {
   }
 
   /*
-   * The opening is on screen from the very first moment: it is drawn as soon as the page has been read,
+   * The opening is on screen from the very first moment: index.html calls show() while the page is still being read,
    * and the rest (js/main.js) is built behind it. A tap that comes before then is remembered.
    */
   let early = false;
@@ -87,17 +93,22 @@ window.Prelude = (() => {
   setInterval(skyByClock, 60000);
   const TAPS = ['click', 'pointerup', 'touchend'];
   const remember = () => { early = true; };
-  const about = document.getElementById('about');
-  about.textContent = window.ABOUT;
-  document.documentElement.style.setProperty('--about', `${about.offsetHeight + parseFloat(getComputedStyle(about).marginTop)}px`);
-  // The cloud and silk colours are shared by every drawing, so they live in one place that is never replaced
-  document.body.insertAdjacentHTML('afterbegin', `<svg class="paints" width="0" height="0" aria-hidden="true">${window.Sky.defs()}</svg>`);
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.getElementById('prelude').replaceChildren();
-  else {
+  function show() {
+    const about = document.getElementById('about');
+    about.textContent = window.ABOUT;
+    // On phones the parasol's size depends on how tall About me is. Its font has not arrived yet, so its height with
+    // that font is worked out instead of measured, or the moon would start small and then jump.
+    const phone = matchMedia('(max-width: 860px) and (max-aspect-ratio: 1/1), (max-aspect-ratio: 4/5)').matches;
+    const look = getComputedStyle(about);
+    const text = phone ? parseFloat(look.lineHeight) * (innerWidth < 345 ? 5 : 3) : about.offsetHeight;
+    document.documentElement.style.setProperty('--about', `${text + parseFloat(look.marginTop)}px`);
+    // The cloud and silk colours are shared by every drawing, so they live in one place that is never replaced
+    document.body.insertAdjacentHTML('afterbegin', `<svg class="paints" width="0" height="0" aria-hidden="true">${paints}</svg>`);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     document.getElementById('hint').textContent = `${touch.matches ? 'Tap' : 'Click'} anywhere to begin`;
     draw(document.getElementById('prelude'));
     TAPS.forEach((type) => addEventListener(type, remember));
   }
 
-  return { start, tapped() { TAPS.forEach((type) => removeEventListener(type, remember)); return early; } };
+  return { show, start, tapped() { TAPS.forEach((type) => removeEventListener(type, remember)); return early; } };
 })();

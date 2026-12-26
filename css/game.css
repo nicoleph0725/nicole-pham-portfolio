@@ -315,7 +315,7 @@ button.tile:hover { transform: translateY(-2px); }
 .prelude__moon, .prelude__cloud, .prelude__lantern { position: absolute; left: calc(var(--cx) + var(--x, 0) * var(--size)); top: calc(var(--cy) + var(--y, 0) * var(--size)); }
 .prelude__moon { width: calc(var(--size) * .9); height: calc(var(--size) * .9); margin: calc(var(--size) * -.45) 0 0 calc(var(--size) * -.45); transition: transform 1.25s cubic-bezier(.5, 0, .2, 1), opacity .8s ease-in .5s; }
 .prelude__wheel, .prelude__face :is(svg, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; }
-.prelude__face { position: absolute; inset: 26.7%; border-radius: 50%; overflow: hidden; background: #F6E59A; }
+.prelude__face { position: absolute; inset: 26.7%; border-radius: 50%; overflow: hidden; }
 .prelude__face::after { content: ""; position: absolute; inset: 0; border: 1.5px solid rgb(217 182 88 / .5); border-radius: 50%; }
 .prelude__glow { position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 240 160 / .62) 44%, rgb(240 214 110 / .24) 66%, transparent); opacity: .34; transition: opacity .9s, transform .9s; }
 .prelude__moon.is-near .prelude__glow { opacity: .62; }

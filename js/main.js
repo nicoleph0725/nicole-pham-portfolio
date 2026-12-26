@@ -464,9 +464,15 @@
   // About me: the page makes room for however much is written
   const about = $('about');
   about.textContent = window.ABOUT;
-  const measureAbout = () => root.style.setProperty('--about', `${about.offsetHeight + parseFloat(getComputedStyle(about).marginTop)}px`);
+  let fontsIn = !narrow.matches; // phones keep the size js/prelude.js worked out until the real font is here to measure
+  const measureAbout = () => fontsIn && root.style.setProperty('--about', `${about.offsetHeight + parseFloat(getComputedStyle(about).marginTop)}px`);
   measureAbout();
   new ResizeObserver(measureAbout).observe(about);
+  const fontsReady = () => { fontsIn = true; measureAbout(); };
+  const loadFonts = () => document.fonts.load('600 14px Merriweather', 'a').then((got) => { if (got.length) fontsReady(); }).catch(() => {});
+  if ($('fonts').media === 'all') loadFonts();
+  else $('fonts').addEventListener('load', loadFonts);
+  setTimeout(fontsReady, 6000); // no font after all: measure what is really there
   window.Celestial.draw($('disc'));
   window.Celestial.drawSkyDust($('sky-dust'));
   window.Celestial.drawFigure($('figure'), sections.map((s) => s.star), STAR_LINES);
