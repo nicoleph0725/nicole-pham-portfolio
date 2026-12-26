@@ -391,7 +391,7 @@ button.tile:hover { transform: translateY(-2px); }
   .guide { --chibi: inherit; left: max(8px, 50% - 165px); bottom: calc(66px + env(safe-area-inset-bottom)); height: calc(var(--chibi) * 1.12); }
   .guide .bubble { bottom: 7%; max-width: 172px; padding: 8px 12px; font-size: .78rem; transform-origin: 0 20%; }
   .guide .bubble::after { bottom: auto; top: 16px; background: #FFFBE8; }
-  .prelude__moon { scale: .95; }
+  .prelude__moon { scale: .84; }
   .prelude__peek { --chibi: min(25vh, 230px, 43vw); left: 62%; bottom: 6vh; }
   .prelude__peek .bubble { max-width: 150px; right: 74%; }
   .prelude__silk { opacity: .55; }
@@ -487,4 +487,9 @@ button, a, .prelude { touch-action: manipulation; }
   .notice__mark { width: 20px; height: 20px; background-size: 17px; }
   .notice__title { font-size: .9rem; line-height: 1.2; text-wrap: balance; }
   .notice__text { font-size: .66rem; }
+}
+
+/* Phones: the parasol is so large that its outer clouds and moons pass behind About me, so they fade out towards the words */
+@media (max-width: 860px) and (max-aspect-ratio: 1/1), (max-aspect-ratio: 4/5) {
+  .disc__clouds, .disc__orbit { -webkit-mask-image: linear-gradient(transparent 16%, #000 36%); mask-image: linear-gradient(transparent 16%, #000 36%); }
 }

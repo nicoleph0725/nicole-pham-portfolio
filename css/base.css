@@ -74,7 +74,7 @@ a { color: inherit; }
 .intro__about { max-width: 27vw; white-space: pre-line; text-wrap: balance; transition: opacity 1.1s ease-out .5s; }
 .intro__hint { transition: transform .9s var(--ease); }
 .is-entering .intro__about { opacity: 0; visibility: hidden; }
-.is-entering .intro__hint { transform: translateY(calc(var(--about, 0px) * -1)); }
+.is-entering .intro__hint { transform: translateY(calc(var(--about, 0px) * -1)); transition: none; }
 
 /* ---- Sky: nocturnal deep jade-teal blending into luminous celadon/turquoise cloud banks ---- */
 .sky {
@@ -269,17 +269,17 @@ a { color: inherit; }
 
 /*
  * ---- Upright phones and tablets: name on top, the parasol, little Zibai, then the credit ----
- * The parasol fills the width where it can, and little Zibai sits in front of its lower rim (the 101 below).
+ * The parasol fills the width where it can, and little Zibai sits in front of its lower rim (the 94 below).
  */
 @media (max-width: 860px) and (max-aspect-ratio: 1/1), (max-aspect-ratio: 4/5) {
   :root {
     --full: 100vh;
-    --top: calc(clamp(20px, 4vh, 46px) + 54px + var(--about, 31px));
+    --top: calc(clamp(12px, 2.4vh, 40px) + 40px + var(--about, 31px));
     --chibi: clamp(60px, 11.8vh, 132px);
     --foot: calc(var(--chibi) * 1.12 + 64px + env(safe-area-inset-bottom));
-    --u: clamp(1.9px, min(.98vw, calc((var(--full) - var(--top) - var(--foot)) / 101)), 6.4px);
+    --u: clamp(1.9px, min(1.12vw, calc((var(--full) - var(--top) - var(--foot)) / 94)), 6.8px);
     --cx: 50%;
-    --cy: calc(var(--top) + (var(--full) - var(--top) - var(--foot)) / 2 + 5.5 * var(--u));
+    --cy: calc(var(--top) + (var(--full) - var(--top) - var(--foot)) / 2 + 4.6 * var(--u));
   }
   @supports (height: 100dvh) { :root { --full: 100dvh; } }
   .scene { position: fixed; inset: 0; height: var(--full); overflow: clip; }
@@ -287,17 +287,18 @@ a { color: inherit; }
   .intro {
     left: 0;
     right: 0;
-    top: clamp(20px, 4vh, 46px);
+    top: calc(clamp(12px, 2.4vh, 40px) + env(safe-area-inset-top));
     translate: none;
     max-width: none;
     padding: 0 16px;
     text-align: center;
   }
-  .intro__name { font-size: clamp(2rem, 9vw, 3.4rem); }
-  .intro__line { max-width: 44ch; margin: .6rem auto 0; font-size: clamp(.8rem, 3.5vw, 1rem); line-height: 1.5; }
+  .intro__name { font-size: clamp(1.8rem, 8.2vw, 3.4rem); }
+  .intro__line { max-width: 44ch; margin: .4rem auto 0; font-size: clamp(.76rem, 3.35vw, 1rem); line-height: 1.45; }
   .intro__hint { margin-top: .6rem; font-size: clamp(.84rem, 3.5vw, 1rem); justify-content: center; transition: transform .9s var(--ease), opacity .3s; }
   /* Every star wears its name here and Zibai says the same thing, so the parasol gets this room instead */
   .is-ready .intro__hint { opacity: 0; }
+  .intro .intro__hint { position: absolute; left: 0; right: 0; top: clamp(1.8rem, 8.2vw, 3.4rem); transform: none; }
   .credit {
     left: 16px;
     right: 70px; /* clears the sound button */
