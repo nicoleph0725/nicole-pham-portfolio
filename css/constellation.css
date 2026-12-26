@@ -199,16 +199,16 @@
 .silk__swirl { fill: none; stroke-width: .9; stroke-linecap: round; }
 .silk__name { font: 700 26px/1 var(--brush); fill: #FFFBEC; }
 
-.node:is(:hover, :focus-visible, .is-active, .is-named) { z-index: 3; }
-.node:is(:hover, :focus-visible, .is-active, .is-named) .silk { opacity: 1; transition: opacity .16s ease-out 0s; }
-.node:is(:hover, :focus-visible, .is-active, .is-named) :is(.silk__wipe, .silk__spin) {
+.node:is(.is-hovered, :focus-visible, .is-active, .is-named) { z-index: 3; }
+.node:is(.is-hovered, :focus-visible, .is-active, .is-named) .silk { opacity: 1; transition: opacity .16s ease-out 0s; }
+.node:is(.is-hovered, :focus-visible, .is-active, .is-named) :is(.silk__wipe, .silk__spin) {
   transform: rotate(0deg) scale(1);
   transition: transform .9s cubic-bezier(.3, .35, .2, 1);
 }
 
-.node:is(:hover, :focus-visible, .is-active) .node__emblem { transform: scale(1.08); }
-.node:is(:hover, :focus-visible, .is-active) .node__emblem::after { opacity: 1; }
-.node:is(:hover, :focus-visible, .is-active) .node__halo { opacity: 1; scale: 1.24; }
+.node:is(.is-hovered, :focus-visible, .is-active) .node__emblem { transform: scale(1.08); }
+.node:is(.is-hovered, :focus-visible, .is-active) .node__emblem::after { opacity: 1; }
+.node:is(.is-hovered, :focus-visible, .is-active) .node__halo { opacity: 1; scale: 1.24; }
 .node:focus-visible { outline-offset: 7px; }
 
 /* Visited stars keep a golden flame ring, like an activated constellation in game */

@@ -453,3 +453,7 @@ button.tile:hover { transform: translateY(-2px); }
 @media (prefers-reduced-motion: reduce) { .unrolled[open] { animation: none; } }
 /* Phones: Zibai waits for the star's message to pass before speaking */
 @media (max-width: 860px) and (max-aspect-ratio: 1/1), (max-aspect-ratio: 4/5) { body:has(.notice.is-in) .guide .bubble { opacity: 0; } }
+
+/* Touch screens: the whole opening can be tapped, and taps answer at once */
+@media (hover: none) { .prelude.is-waiting { pointer-events: auto; cursor: pointer; } }
+button, a, .prelude { touch-action: manipulation; }

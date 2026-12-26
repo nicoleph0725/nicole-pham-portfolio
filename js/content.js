@@ -32,8 +32,8 @@
  */
 
 /* ABOUT ME: shown under your name once the moon is awake. Keep the ` marks at each end; press Enter for a new line. */
-window.ABOUT = `Hellooo, my name's Nicole and I study Computer Science at KCL!
-I love building things that solve real problems, and making sure they're fast, easy to use and fun.`;
+window.ABOUT = `I'm a second-year Computer Science student at King's College London, looking for a 2027 placement. 
+I love building things that are fast, easy to use and fun`;
 
 window.PORTFOLIO = [
   {
@@ -65,7 +65,7 @@ window.PORTFOLIO = [
       {
         title: 'Student Team Allocator',
         type: 'Group project, Nov to Dec 2026',
-        stars: 4,
+        stars: 5,
         image: '',
         text: 'A web app that sorts students into teams. Five of us built it for Software Engineering Group Project, one of my Year 2 modules.',
         points: [

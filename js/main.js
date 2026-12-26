@@ -260,8 +260,16 @@
     const [silkBack, silkFront] = nameSilk(section, i);
     button.append(make('span', 'node__burst'), halo, silkBack, emblem, ...sparks(i), silkFront);
 
-    button.addEventListener('pointerenter', () => highlight(i, true));
-    button.addEventListener('pointerleave', () => highlight(i, false));
+    // Only a real mouse hovers. On a phone, hover effects can swallow the first tap.
+    button.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      button.classList.add('is-hovered');
+      highlight(i, true);
+    });
+    button.addEventListener('pointerleave', () => {
+      button.classList.remove('is-hovered');
+      highlight(i, false);
+    });
     button.addEventListener('click', () => (active === i ? close() : open(i)));
 
     const li = document.createElement('li');
@@ -469,14 +477,13 @@
     const wake = window.Prelude.start($('prelude'), enter);
     const begin = (e) => {
       if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
-      removeEventListener('click', begin);
-      removeEventListener('keydown', begin);
+      ['click', 'pointerup', 'touchend', 'keydown'].forEach((type) => removeEventListener(type, begin));
       window.Chimes.wake();
       hint.textContent = invitation;
       wake();
     };
-    addEventListener('click', begin);
-    addEventListener('keydown', begin);
+    // iPhones send no click for a tap on the background, so listen for the finger itself as well
+    ['click', 'pointerup', 'touchend', 'keydown'].forEach((type) => addEventListener(type, begin));
   }
 
   map.inert = true; // nothing to choose until the stars have arrived
