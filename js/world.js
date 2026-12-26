@@ -57,12 +57,12 @@ window.World = (() => {
       if (!panel.classList.contains('is-discovering')) return;
       panel.classList.remove('is-discovering');
     };
-    const timer = setTimeout(end, 2500);
+    const timer = setTimeout(end, 1150);
     setTimeout(() => {
       if (!banner.isConnected) return;
       addEventListener('pointerdown', end, true);
       addEventListener('keydown', end, true);
-    }, 300);
+    }, 200);
   }
 
   /* ---- Coming back down lights the star you visited ---- */

@@ -7,7 +7,7 @@
   const panel = $('panel');
   const panelParts = { title: $('panel-title'), icon: $('panel-icon'), body: $('panel-body'), scroll: $('panel-scroll') };
   const narrow = matchMedia('(max-width: 860px) and (max-aspect-ratio: 1/1), (max-aspect-ratio: 4/5)');
-  const touch = matchMedia('(hover: none)');
+  const touch = matchMedia('(hover: none), (pointer: coarse)');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
   // How the six stars connect in Zibai's constellation (indexes into content.js)
@@ -412,13 +412,13 @@
     let turn = 0;
     let next = 0;
     setInterval(() => {
-      if (!touch.matches || calm.matches) return;
+      if (!touch.matches) return;
       const now = performance.now();
       if (active >= 0) next = now + 1200; // a moment to settle after coming back down
       if (now < next) return;
       const i = turn % nodes.length;
       if (!window.World.present(i)) return showName(-1); // she is busy saying something else
-      showName(i);
+      if (!calm.matches) showName(i); // with reduced motion she still talks, and every name is already on show
       turn++;
       next = now + 4600;
     }, 300);

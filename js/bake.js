@@ -11,7 +11,7 @@ window.Bake = (() => {
   const idle = () => new Promise((done) => (window.requestIdleCallback ? requestIdleCallback(done, { timeout: 250 }) : setTimeout(done, 30)));
   const moving = () => (root.classList.contains('is-entering') && !document.querySelector('.prelude.is-waiting')) || root.matches('.is-ascending, .is-descending');
 
-  const phone = matchMedia('(hover: none)').matches;
+  const phone = matchMedia('(hover: none), (pointer: coarse)').matches;
   const soft = { scale: phone ? 0.7 : 1 }; // big, hazy layers: a phone needs far less memory for these, and nobody can tell
 
   /* selector, then: pad (how far the drawing spills past its box), scale (sharpness), styled (coloured by the stylesheet) */

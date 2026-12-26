@@ -1,7 +1,7 @@
 /* The opening: a thin moon asleep behind the clouds, and Zibai peeking over one. A click wakes the moon. */
 window.Prelude = (() => {
   const { cloud, silk, moonDisc, moonWheel, layer, LANTERN } = window.Sky;
-  const touch = matchMedia('(hover: none)');
+  const touch = matchMedia('(hover: none), (pointer: coarse)');
 
   /* Clouds sit around the moon. x and y are measured from its centre in parasol widths, w is the width,
      depth is how far a cloud follows the cursor, and side is where it parts to. */
