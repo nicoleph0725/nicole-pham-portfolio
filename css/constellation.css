@@ -259,3 +259,17 @@
 @media (hover: none) and (prefers-reduced-motion: reduce) {
   .silk :is(.silk__wipe, .silk__spin) { transform: none; }
 }
+
+/* Touch screens: every star keeps a small name written beside it. The lit star swaps it for the silk ribbon. */
+.node__name { display: none; }
+@media (hover: none), (pointer: coarse) {
+  .node__name {
+    position: absolute; z-index: 3; left: 50%; top: calc(100% + 1px); display: block; translate: -50% 0;
+    font: 700 clamp(12px, calc(var(--node) * .29), 17px)/1.25 var(--brush); white-space: nowrap; color: #FFF6D6;
+    -webkit-text-stroke: 3px #174C3C; paint-order: stroke fill; /* a rim of night sky parts the horse's lines around the letters */
+    pointer-events: none; transition: opacity .35s .25s;
+  }
+  .node__name[data-side="above"] { top: auto; bottom: calc(100% + 1px); }
+  .node.is-awake .node__name { color: #FFDF8E; }
+  .node:is(.is-named, .is-active, :focus-visible) .node__name { opacity: 0; transition: opacity .15s; }
+}

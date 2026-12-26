@@ -259,6 +259,12 @@
     halo.append(haloSvg());
     const [silkBack, silkFront] = nameSilk(section, i);
     button.append(make('span', 'node__burst'), halo, silkBack, emblem, ...sparks(i), silkFront);
+    // Phones: a small handwritten name, as on an old star chart, until the silk wraps round it
+    const chart = make('span', 'node__name');
+    chart.textContent = section.label;
+    chart.dataset.side = section.silk || 'below';
+    chart.setAttribute('aria-hidden', 'true');
+    button.append(chart);
 
     // Only a real mouse hovers. On a phone, hover effects can swallow the first tap.
     button.addEventListener('pointerenter', (e) => {

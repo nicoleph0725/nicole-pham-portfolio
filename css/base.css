@@ -269,7 +269,7 @@ a { color: inherit; }
 
 /*
  * ---- Upright phones and tablets: name on top, the parasol, little Zibai, then the credit ----
- * The parasol fills the width where it can, and little Zibai sits in front of its lower rim (the 94 below).
+ * The parasol fills the width where it can, and little Zibai sits in front of its lower rim (the 96 below).
  */
 @media (max-width: 860px) and (max-aspect-ratio: 1/1), (max-aspect-ratio: 4/5) {
   :root {
@@ -277,9 +277,9 @@ a { color: inherit; }
     --top: calc(clamp(12px, 2.4vh, 40px) + 40px + var(--about, 31px));
     --chibi: clamp(60px, 11.8vh, 132px);
     --foot: calc(var(--chibi) * 1.12 + 64px + env(safe-area-inset-bottom));
-    --u: clamp(1.9px, min(1.12vw, calc((var(--full) - var(--top) - var(--foot)) / 94)), 6.8px);
+    --u: clamp(1.9px, min(1.12vw, calc((var(--full) - var(--top) - var(--foot)) / 96)), 6.8px);
     --cx: 50%;
-    --cy: calc(var(--top) + (var(--full) - var(--top) - var(--foot)) / 2 + 4.6 * var(--u));
+    --cy: calc(var(--top) + (var(--full) - var(--top) - var(--foot)) / 2 + 8.4 * var(--u));
   }
   @supports (height: 100dvh) { :root { --full: 100dvh; } }
   .scene { position: fixed; inset: 0; height: var(--full); overflow: clip; }

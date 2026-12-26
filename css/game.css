@@ -129,7 +129,14 @@
 .scroll__type { font-size: .72rem; font-weight: 400; line-height: 1.35; color: #DCEBD2; }
 .scroll__words .star-row { font-size: 15px; margin-top: 3px; }
 .scroll:hover .scroll__art { transform: translateY(4px); }
-.scroll.is-chosen::after { opacity: 1; }
+.scroll.is-chosen::after { opacity: .6; }
+/* The chosen banner swings forward with its edges alight, and the others hang a little further back */
+.scroll { scale: .95; transition: scale .55s var(--ease), translate .55s var(--ease); }
+.scroll.is-chosen { z-index: 2; scale: 1.09; translate: 0 -16px; }
+.scroll__glow { position: absolute; inset: 0; opacity: 0; transition: opacity .5s; pointer-events: none; }
+.scroll__glow svg { display: block; width: 100%; overflow: visible; filter: blur(9px); }
+.scroll.is-chosen .scroll__glow { opacity: 1; }
+.scroll__art { position: relative; }
 .scroll.is-chosen { animation: unfurl 1s cubic-bezier(.2, .7, .3, 1) calc(var(--n) * .12s) both, sway 5s ease-in-out 1.4s infinite alternate; }
 .is-discovering .scroll.is-chosen { animation: none; }
 @keyframes sway { from { transform: rotate(-.9deg); } to { transform: rotate(.9deg); } }
@@ -355,7 +362,7 @@ button.tile:hover { transform: translateY(-2px); }
   .heaven-moon { width: 100vh; height: 100vh; top: 46%; }
   .heaven-lantern { scale: .7; }
   .menu, .menu--scrolls, .menu--bag { grid-template-columns: minmax(0, 1fr); align-items: start; margin-top: 0; padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
-  .scrolls { --card: min(37vw, 190px); justify-content: safe center; gap: 18px; margin: 0 calc(clamp(18px, 3.2vw, 46px) * -1); padding: 0 26px 26px; overflow: auto hidden; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .scrolls { --card: min(37vw, 190px); justify-content: safe center; gap: 18px; margin: 0 calc(clamp(18px, 3.2vw, 46px) * -1); padding: 0 34px 78px; margin-bottom: -34px; overflow: auto hidden; scroll-snap-type: x proximity; scrollbar-width: none; }
   .scroll { flex: none; scroll-snap-align: center; margin-top: calc(26px + var(--drop) * .5); }
   .menu--stack { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 18px; }
   .stack__star { display: none; }
@@ -410,6 +417,8 @@ button.tile:hover { transform: translateY(-2px); }
 /* ---- The smallest phones ---- */
 @media (max-width: 350px) and (max-aspect-ratio: 1/1) {
   .credit { font-size: .5rem; }
+  :root { --chibi: 50px; --foot: 144px; }
+  .guide .bubble { bottom: -4px; padding: 6px 11px; font-size: .7rem; }
   .prelude__peek .bubble { max-width: 122px; padding: 9px 11px; font-size: .76rem; }
 }
 
@@ -495,12 +504,14 @@ button, a, .prelude { touch-action: manipulation; }
 }
 
 /*
- * Phones: the name and About me sit on a drape of jade silk hung from the top of the screen.
- * It unrolls once the moon is awake, and the parasol tucks in behind its gold hem.
+ * Phones: the name sits between two fine gold threads, over a breath of jade mist that fades out before
+ * the parasol begins. Nothing lies across the circle.
  */
 @media (max-width: 860px) and (max-aspect-ratio: 1/1), (max-aspect-ratio: 4/5) {
-  .intro::before, .intro::after { content: ""; position: absolute; z-index: -1; left: -4%; right: -4%; transition: transform 1s var(--ease) .25s; }
-  .intro::before { top: -80px; bottom: -19px; border-bottom: 1.5px solid #E2BC59; border-radius: 0 0 50% 50% / 0 0 26px 26px; background: linear-gradient(180deg, #1D6450 30%, #14493B); box-shadow: 0 6px 16px rgb(8 34 26 / .38); }
-  .intro::after { bottom: -14px; height: 40px; border-bottom: 1px solid rgb(255 232 163 / .5); border-radius: 0 0 50% 50% / 0 0 26px 26px; }
-  .is-entering .intro::before, .is-entering .intro::after { transform: translateY(calc(-100% - 120px)); }
+  .intro::before { content: ""; position: absolute; z-index: -1; inset: -80px 0 -8px; background: linear-gradient(180deg, rgb(18 74 58 / .62) 45%, rgb(18 74 58 / .34) 78%, transparent); transition: opacity 1.1s ease-out .3s; }
+  .intro__name { display: flex; align-items: center; justify-content: center; gap: 14px; }
+  .intro__name::before, .intro__name::after { content: ""; flex: 0 1 74px; height: 12px; background: url("../assets/sparkle.svg") right center / 11px no-repeat, linear-gradient(90deg, transparent, #EBCB75) left center / calc(100% - 15px) 1px no-repeat; transition: opacity .9s ease-out .5s, transform .9s var(--ease) .5s; }
+  .intro__name::after { scale: -1 1; }
+  .is-entering .intro::before, .is-entering :is(.intro__name)::before, .is-entering :is(.intro__name)::after { opacity: 0; }
+  .is-entering .intro__name::before, .is-entering .intro__name::after { transform: translateX(26px); }
 }

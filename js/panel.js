@@ -91,6 +91,7 @@ window.Panel = (() => {
         ${window.Sky.cloud(drift > 0 ? 46 : 154, 318, 0.36, ['gold', 'mist', 'coral'][i % 3], 'plume', drift)}
         ${window.Sky.cloud(drift > 0 ? 160 : 40, 352, 0.4, 'jade', 'swell', drift)}${window.Sky.cloud(drift > 0 ? 34 : 166, 402, 0.42, 'deep', 'swell', drift)}`;
     const button = el('button', 'scroll',
+      art('scroll__glow', `<svg viewBox="0 0 200 500" fill="none"><path d="${FRAME}" stroke="#FFC23A" stroke-width="34"/><path d="${FRAME}" stroke="#FFF0B0" stroke-width="18"/></svg>`),
       art('scroll__art', `<svg viewBox="0 0 200 500">
         <defs><clipPath id="${id}-shape"><path d="${FRAME}"/></clipPath>
           <linearGradient id="${id}-air" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E3B31"/><stop offset=".6" stop-color="#3B8069"/><stop offset="1" stop-color="#C9C777"/></linearGradient>
@@ -110,7 +111,11 @@ window.Panel = (() => {
     const cards = section.items.map(hangingScroll);
     const detail = live('detail');
     const node = el('div', 'menu menu--scrolls', el('div', 'scrolls', ...cards), detail);
-    chooser(cards, (i) => detail.replaceChildren(sheet(section.items[i])));
+    chooser(cards, (i) => {
+      detail.replaceChildren(sheet(section.items[i]));
+      const row = cards[i].parentNode; // on phones the row slides sideways to bring the chosen one to the middle
+      row.scrollTo({ left: cards[i].offsetLeft - row.offsetLeft - (row.clientWidth - cards[i].offsetWidth) / 2, behavior: 'smooth' });
+    });
     return node;
   }
 
