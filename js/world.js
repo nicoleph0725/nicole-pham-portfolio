@@ -102,6 +102,7 @@ window.World = (() => {
 
   /* ---- Little Zibai on her cloud: a short line about whichever star you point at, never a sound ---- */
   let guideAwake = () => {};
+  let present = () => false;
   function guide(scene, nodes, sections) {
     const words = window.GUIDE;
     const bubble = make('p', 'bubble');
@@ -125,6 +126,8 @@ window.World = (() => {
     const box = make('div', 'guide', seat, zibai, casket, bubble, spoken);
 
     let resting = 0;
+    let busy = 0; // until when she should not be interrupted
+    const hold = (ms) => { busy = performance.now() + ms; };
     function say(line, stay) {
       clearTimeout(resting);
       bubble.textContent = line;
@@ -137,7 +140,7 @@ window.World = (() => {
       const point = () => say(line);
       const leave = () => say(line, 1400);
       node.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') point(); });
-      node.addEventListener('pointerleave', leave);
+      node.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') leave(); });
       node.addEventListener('focus', () => { if (node.matches(':focus-visible')) point(); });
       node.addEventListener('blur', leave);
     });
@@ -145,6 +148,7 @@ window.World = (() => {
     zibai.addEventListener('click', () => {
       const line = !casket.hidden && !save.casket ? words.casket : words.idle[turn++ % words.idle.length];
       say(line, 6000);
+      hold(5200);
       spoken.textContent = line;
     });
     casket.addEventListener('click', () => {
@@ -152,13 +156,25 @@ window.World = (() => {
       save.casket = true;
       window.Chimes.gift();
       say(words.after, 9000);
+      hold(6000);
       setTimeout(() => obtained(casket), calm.matches ? 0 : 550);
     });
     guideAwake = (greet) => {
       const all = save.awake.length >= sections.length;
       casket.hidden = !all;
-      if (all && !save.casket) say(words.casket, 12000);
-      else if (greet) say(words.hello, 8000);
+      if (all && !save.casket) {
+        say(words.casket, 12000);
+        hold(12000);
+      } else if (greet) {
+        say(words.hello, 8000);
+        hold(4200);
+      }
+    };
+    /* One stop of the tour on touch screens. Says no while she is busy or a message is showing. */
+    present = (i) => {
+      if (performance.now() < busy || document.querySelector('.notice, dialog[open]')) return false;
+      say(sections[i].guide, 4200);
+      return true;
     };
     scene.append(box);
   }
@@ -190,5 +206,5 @@ window.World = (() => {
   skyByClock();
   setInterval(skyByClock, 60000);
 
-  return { discover, awaken, guide, arrive() { guideAwake(true); roam(); } };
+  return { discover, awaken, guide, present: (i) => present(i), arrive() { guideAwake(true); roam(); } };
 })();

@@ -406,13 +406,22 @@
   $('panel-close').addEventListener('click', close);
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !document.querySelector('dialog[open]')) close(); });
 
-  /* ---- Touch screens cannot hover, so the names take turns, one star at a time ---- */
+  /* ---- Touch screens cannot hover, so Zibai gives a little tour: each star shows its name while she talks about it ---- */
   const showName = (i) => nodes.forEach((node, n) => node.classList.toggle('is-named', n === i));
   function takeTurns() {
     let turn = 0;
+    let next = 0;
     setInterval(() => {
-      if (touch.matches && !calm.matches && active < 0) showName(turn++ % nodes.length);
-    }, 2200);
+      if (!touch.matches || calm.matches) return;
+      const now = performance.now();
+      if (active >= 0) next = now + 1200; // a moment to settle after coming back down
+      if (now < next) return;
+      const i = turn % nodes.length;
+      if (!window.World.present(i)) return showName(-1); // she is busy saying something else
+      showName(i);
+      turn++;
+      next = now + 4600;
+    }, 300);
   }
 
   /* ---- Sound toggle ---- */

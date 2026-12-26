@@ -14,7 +14,7 @@
  */
 window.Chimes = (() => {
   const SAMPLES = { intro: null, open: null, close: null };
-  const VOLUME = 0.32;
+  const VOLUME = 0.16; // the loudness of everything, 0 to 1
   const REVERB = 0.6;
   const ECHO = 0.08;
   // D major pentatonic, D6 upwards: any of these ring sweetly together
