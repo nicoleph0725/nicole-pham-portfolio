@@ -368,6 +368,14 @@
     veilTimer = setTimeout(() => root.classList.remove('is-ascending', 'is-descending'), 1200);
   }
 
+  /* Ends the faint first look: the page goes straight back out of sight, without its flight being seen */
+  function endWarming() {
+    root.classList.add('is-parked');
+    root.classList.remove('is-warming');
+    void panel.offsetWidth;
+    root.classList.remove('is-parked');
+  }
+
   function open(i) {
     const ascending = active < 0;
     active = i;
@@ -390,7 +398,8 @@
     // The section is drawn while the ripple plays, so nothing is left to draw once the flight begins
     if (!calm.matches) root.classList.add('is-warming');
     setTimeout(() => {
-      root.classList.remove('is-warming');
+      if (later) endWarming();
+      else root.classList.remove('is-warming');
       if (active !== i) return;
       window.Chimes.glide(true);
       sweepClouds('up');
@@ -523,6 +532,7 @@
       ['click', 'pointerup', 'touchend', 'keydown'].forEach((type) => removeEventListener(type, begin));
       window.Chimes.wake();
       hint.textContent = 'Choose a star to explore';
+      endWarming();
       wake();
     };
     // iPhones send no click for a tap on the background, so listen for the finger itself as well
@@ -544,7 +554,7 @@
         root.classList.add('is-warming');
         await new Promise((done) => setTimeout(done, 260));
       }
-      root.classList.remove('is-warming');
+      endWarming();
     });
   }, 120);
   }

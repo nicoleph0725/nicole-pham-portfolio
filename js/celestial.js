@@ -262,7 +262,7 @@ window.Celestial = (() => {
 
   /* ---- Zibai's horse, plus highlight star glints and phone star-lines ---- */
   function drawFigure(el, stars, edges) {
-    const { centre, strokes, clouds, body, flowing } = window.HORSE;
+    const { centre, strokes, clouds } = window.HORSE;
     const cloud = (i) => (clouds.includes(i) ? ' class="is-cloud"' : '');
     const at = ([x, y]) => [x - centre[0], y - centre[1]];
     const curves = strokes.map((s) => smooth(s, centre));
@@ -282,10 +282,8 @@ window.Celestial = (() => {
     const points = stars.map((s, i) => `<path transform="translate(${at(s)})" d="${starPath(i ? 9 : 16)}"/>`).join('');
     const layer = (name, body) => `<svg class="${name}" viewBox="-200 -200 400 400">${body}</svg>`;
     const curvePaths = curves.map((d, i) => `<path${cloud(i)} d="${d}"/>`).join('');
-    const moonlit = `<defs><linearGradient id="horse-light" x1=".75" y1="0" x2=".2" y2="1"><stop offset="0" stop-color="#FFF7D2" stop-opacity=".62"/><stop offset=".45" stop-color="#CDEBD6" stop-opacity=".4"/><stop offset="1" stop-color="#FFE9AE" stop-opacity=".42"/></linearGradient></defs>
-      ${flowing.map((s) => `<path d="${smooth(s, centre)}Z" opacity=".5"/>`).join('')}<path d="${smooth(body, centre)}Z"/>`;
     el.innerHTML = `
-      <div class="figure__light">${layer('figure__body', moonlit)}${layer('figure__glow', `
+      <div class="figure__light">${layer('figure__glow', `
         <defs>
           <filter id="horse-glow-outer" filterUnits="userSpaceOnUse" x="-230" y="-230" width="460" height="460">
             <feGaussianBlur stdDeviation="3.4" result="mid"/>

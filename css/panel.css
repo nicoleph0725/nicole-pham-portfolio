@@ -104,6 +104,8 @@
 .is-warming .panel { transform: none; opacity: .004; visibility: visible; pointer-events: none; transition: none; }
 .is-warming :is(.cloud-veil, .cloud-veil__layer) { opacity: .06; }
 
+.is-parked .panel { transition: none; }
+
 /* Whatever is out of sight holds still, which keeps the flight between the two smooth */
 :root:not(.panel-open) .panel__glint,
 :is(.is-ascending, .is-descending) .panel__glint,
