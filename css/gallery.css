@@ -1,0 +1,69 @@
+/* Project pictures: the button on a project's page, and the silk handscroll it unrolls */
+.see-pictures { justify-self: start; display: inline-flex; align-items: center; gap: 13px; min-height: 46px; padding: 6px 18px 6px 9px; font: 600 .88rem/1.3 var(--ui); color: #FFF2C6; border: 1px solid rgb(240 208 120 / .8); border-radius: 8px; background: linear-gradient(100deg, rgb(255 244 200 / .2), rgb(255 244 200 / .07)); transition: background-color .25s; }
+.see-pictures__peek { display: flex; }
+.see-pictures__peek img { width: 44px; height: 30px; object-fit: cover; border: 1.5px solid #FFF6D8; border-radius: 3px; rotate: -5deg; box-shadow: 0 2px 5px rgb(8 34 27 / .35); transition: translate .3s var(--ease), rotate .3s var(--ease); }
+.see-pictures__peek img + img { margin-left: -24px; rotate: 5deg; }
+@media (hover: hover) {
+  .see-pictures:hover { background-color: rgb(255 244 200 / .12); }
+  .see-pictures:hover img { translate: -2px 0; rotate: -9deg; }
+  .see-pictures:hover img + img { translate: 4px 0; rotate: 9deg; }
+}
+
+.handscroll { --rod: 11px; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: max(14px, env(safe-area-inset-top)) max(clamp(14px, 4vw, 60px), env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(clamp(14px, 4vw, 60px), env(safe-area-inset-left)); overflow: hidden; border: 0; color: #FFF6D8; background: none; }
+.handscroll[open] { display: grid; align-content: center; gap: clamp(14px, 2.6vh, 26px); }
+.handscroll::backdrop { background: linear-gradient(rgb(24 80 65 / .95), rgb(92 150 124 / .93)); animation: handscroll-in .45s ease-out; }
+.handscroll__top { display: flex; align-items: center; justify-content: space-between; animation: handscroll-in .5s ease-out .25s both; }
+.handscroll__name { margin: 0; font: 600 clamp(1.5rem, 3vw, 2.1rem)/1.2 var(--display); letter-spacing: .015em; color: #FFF1BE; }
+.handscroll__close { min-height: 44px; padding: 8px 18px; font: 600 .88rem/1.3 var(--ui); color: #FFF4CF; border: 1px solid rgb(240 214 140 / .6); border-radius: 22px; background: rgb(255 250 220 / .1); }
+.handscroll__close:hover { background: rgb(255 250 220 / .2); }
+
+/* The same moonlit sky as the hanging banners, laid on its side. It opens from the middle, and a rod travels with each edge */
+.handscroll__roll { position: relative; container-type: inline-size; height: clamp(230px, 62vh, 600px); }
+.handscroll__paper { position: absolute; inset: 0 5px; overflow: hidden; background: radial-gradient(circle at 50% 44%, rgb(255 244 190 / .5), rgb(255 244 190 / .16) 34%, transparent 58%), linear-gradient(#1D5F4D, #468B73 58%, #9CC79F); animation: silk-open .85s var(--ease) both; }
+.handscroll__paper::after { content: ""; position: absolute; inset: 0 -4px; border: solid #E2BC62; border-width: 2px 0; box-shadow: inset 0 6px 0 -1px rgb(29 95 77 / .55), inset 0 7px 0 -1px rgb(245 222 156 / .75), inset 0 -6px 0 -1px rgb(29 95 77 / .4), inset 0 -7px 0 -1px rgb(245 222 156 / .75); pointer-events: none; }
+.handscroll__clouds { position: absolute; inset: 0; width: 100%; height: 100%; }
+.handscroll__rod { position: absolute; top: -9px; bottom: -9px; left: 0; width: var(--rod); border-radius: 6px; background: linear-gradient(90deg, #C79B4C, #FBEDBE 42%, #D2A95A); animation: rod-left .85s var(--ease) both; }
+.handscroll__rod--right { left: auto; right: 0; animation-name: rod-right; }
+.handscroll__rod::before, .handscroll__rod::after { content: ""; position: absolute; left: -2px; width: calc(var(--rod) + 4px); height: 10px; border-radius: 5px; background: linear-gradient(90deg, #7DB69B, #CBE6CC 45%, #7DB69B); }
+.handscroll__rod::before { top: -5px; }
+.handscroll__rod::after { bottom: -5px; }
+
+.handscroll__strip { position: relative; display: flex; align-items: center; gap: clamp(20px, 4cqw, 54px); height: 100%; padding: 0 50%; overflow: auto hidden; overscroll-behavior: contain; scroll-snap-type: x mandatory; scrollbar-width: none; outline: none; }
+.handscroll__strip::-webkit-scrollbar { display: none; }
+.handscroll__frame { flex: none; display: grid; justify-items: center; margin: 0; scroll-snap-align: center; scroll-snap-stop: always; }
+.handscroll__frame img, .handscroll__frame figcaption { transition: opacity .4s; }
+.handscroll__frame:not(.is-here) img { opacity: .62; }
+.handscroll__frame:not(.is-here) figcaption { opacity: 0; }
+.handscroll__frame:not(.is-here) { cursor: pointer; }
+.handscroll__frame img { display: block; width: auto; height: auto; max-width: 82cqw; max-height: calc(clamp(230px, 62vh, 600px) - 92px); border: 1.5px solid #F0D592; border-radius: 6px; box-shadow: 0 0 0 4px rgb(18 70 56 / .55), 0 8px 22px rgb(10 48 36 / .32); }
+.handscroll__frame figcaption { margin-top: 14px; padding: 5px 15px; font: 600 .84rem/1.3 var(--ui); color: #FFF2C6; border: 1px solid #D9B152; border-radius: 5px; background: #1B5947; }
+
+.handscroll__steps { display: flex; align-items: center; justify-content: center; gap: 2px; animation: handscroll-in .5s ease-out .35s both; }
+.handscroll__moon { width: 38px; height: 44px; padding: 8px; }
+.handscroll__moon svg { display: block; width: 22px; overflow: visible; }
+.handscroll__full { opacity: 0; transition: opacity .35s; }
+.handscroll__moon[aria-current] .handscroll__full { opacity: 1; }
+.handscroll__arrow { width: 44px; height: 44px; padding: 11px; border-radius: 50%; color: #FFF1BE; transition: opacity .3s; }
+.handscroll__arrow svg { display: block; width: 100%; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.handscroll__arrow--next svg { scale: -1 1; }
+.handscroll__arrow:hover { background: rgb(255 250 220 / .12); }
+.handscroll__arrow:disabled { opacity: .3; background: none; }
+
+.handscroll.is-closing :is(.handscroll__top, .handscroll__steps) { opacity: 0; animation: none; transition: opacity .2s; }
+.handscroll.is-closing .handscroll__paper { animation: silk-close .42s ease-in both; }
+.handscroll.is-closing .handscroll__rod { animation: rod-left-close .42s ease-in both; }
+.handscroll.is-closing .handscroll__rod--right { animation-name: rod-right-close; }
+.handscroll.is-closing::backdrop { opacity: 0; transition: opacity .42s ease-in; }
+
+@keyframes handscroll-in { from { opacity: 0; } }
+@keyframes silk-open { from { clip-path: inset(0 50%); } to { clip-path: inset(0 0); } }
+@keyframes rod-left { from { transform: translateX(calc(50cqw - var(--rod))); } }
+@keyframes rod-right { from { transform: translateX(calc(var(--rod) - 50cqw)); } }
+@keyframes silk-close { from { clip-path: inset(0 0); } to { clip-path: inset(0 50%); } }
+@keyframes rod-left-close { to { transform: translateX(calc(50cqw - var(--rod))); } }
+@keyframes rod-right-close { to { transform: translateX(calc(var(--rod) - 50cqw)); } }
+
+/* Tall phones: the pictures are wide, so the silk only needs to be as deep as they are */
+@media (max-aspect-ratio: 4/5) { .handscroll__roll { height: min(47vh, 420px); } .handscroll__frame img { max-width: 76cqw; max-height: calc(min(47vh, 420px) - 84px); } }
+/* Phones on their side */
+@media (max-height: 480px) { .handscroll[open] { gap: 8px; } .handscroll__roll { height: calc(100vh - 150px); } .handscroll__frame img { max-height: calc(100vh - 208px); } .handscroll__frame figcaption { margin-top: 9px; padding: 2px 12px; font-size: .74rem; } }

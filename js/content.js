@@ -23,6 +23,9 @@
  *   image:  optional screenshot, e.g. 'assets/projects/my-app.png'. Without one a moonlit sky is drawn.
  *   href:   web address of the project, and link: the words on its button.
  *           '' shows "Link coming soon". Leave href out to show nothing.
+ *   pictures: a line for each picture, [file, caption], kept in assets/projects. Leave it out for no pictures button.
+ *
+ * Full stops: sentences end with one (text, flavour, what Zibai says). Short points, titles and captions do not.
  *
  * Experience
  *   href and link: optional web address and the words on its button.
@@ -56,11 +59,17 @@ window.PORTFOLIO = [
           'Cut median save time by 64% (1.27s to 460ms) by batching queries',
           'Autosave with local caching: 85% fewer backend writes',
           'Photos and videos up to 50MB upload straight to the cloud through signed links',
-          'Built a secure "forgot password" feature that emails users a private reset link, which works only once and expires after 30 minutes.',
+          'Built a secure "forgot password" feature that emails users a private reset link, which works only once and expires after 30 minutes',
         ],
         tags: ['Python', 'FastAPI', 'React', 'PostgreSQL', 'Tailwind CSS'],
         href: 'https://explora-omega.vercel.app/',
         link: 'Open Explora',
+        pictures: [
+          ['assets/projects/explora-journal.webp', 'Inside a journal'],
+          ['assets/projects/explora-editor.webp', 'Designing a page'],
+          ['assets/projects/explora-dashboard.webp', 'The dashboard'],
+          ['assets/projects/explora-phone.webp', 'On a phone'],
+        ],
       },
       {
         title: 'Student Team Allocator',
@@ -90,6 +99,10 @@ window.PORTFOLIO = [
         tags: ['Flask', 'JavaScript', 'Google Maps Platform', 'Gemini API', 'Tiger Data'],
         href: 'https://beantogether.study',
         link: 'Visit BeanTogether',
+        pictures: [
+          ['assets/projects/beantogether-map.webp', 'Cafes around London'],
+          ['assets/projects/beantogether-results.webp', 'Spots picked for your preferences'],
+        ],
       },
     ],
   },
@@ -211,7 +224,7 @@ window.PORTFOLIO = [
       { title: 'Does Nicole have a GitHub?', icon: 'code', href: 'https://github.com/nicoleph0725', reply: "All of Nicole's code lives there. It's basically maths with more brackets, so of course I love it.", card: ['The workshop of', 'Go to GitHub'] },
     ],
     again: 'Ask something else',
-    farewell: 'Goodbye for now.',
+    farewell: 'Goodbye for now',
     goodbye: "Aw, leaving already? Time really does gallop by. Bye bye! Say hi to the moon for me on your way down.",
   },
 ];

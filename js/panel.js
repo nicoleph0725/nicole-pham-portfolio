@@ -88,6 +88,7 @@ window.Panel = (() => {
     return el('article', 'sheet gilt',
       el('header', 'sheet__head', item.icon && seal(item.icon), el('div', '', el('h3', '', item.title), el('p', 'sheet__type', item.type)), starRow(item.stars)),
       el('p', '', item.text),
+      item.pictures?.length > 0 && window.Gallery.button(item),
       list('gems', item.points),
       item.tags && el('ul', 'chips', ...item.tags.map((t) => el('li', 'chip', seal(t, 'chip__logo'), t))),
       item.flavour && el('p', 'sheet__flavour', item.flavour),

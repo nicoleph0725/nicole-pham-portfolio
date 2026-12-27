@@ -116,30 +116,25 @@
 .menu--scrolls .detail { align-self: center; }
 .scrolls { --card: min(17vw, 27vh, 208px); display: flex; justify-content: center; gap: calc(var(--card) * .16); padding-bottom: 30px; }
 .menu--scrolls > .scrolls { animation: none; }
-.scroll { position: relative; width: var(--card); aspect-ratio: 2 / 5; margin-top: calc(34px + var(--drop)); transform-origin: 50% -90px; animation: unfurl 1s cubic-bezier(.2, .7, .3, 1) calc(var(--n) * .12s) both; }
+.scroll { position: relative; width: var(--card); aspect-ratio: 2 / 5; margin-top: calc(34px + var(--drop)); transform-origin: 50% -90px; will-change: transform, scale, translate; animation: unfurl 1s cubic-bezier(.2, .7, .3, 1) calc(var(--n) * .12s) both; }
 .is-discovering .scroll { animation: none; }
 @keyframes unfurl { from { opacity: 0; transform: translateY(-120px) rotate(4deg); } 65% { opacity: 1; transform: rotate(-1.4deg); } }
 /* the silk cord it hangs from, and the light behind it */
 .scroll::before { content: ""; position: absolute; left: 50%; bottom: calc(100% - 28px); width: 3px; height: 320px; margin-left: -1.5px; background: linear-gradient(90deg, #A9742A, #FFEDAA, #A9742A); }
-.scroll::after { content: ""; position: absolute; z-index: -1; inset: -7% -22%; background: radial-gradient(closest-side, rgb(255 247 200 / .95), rgb(255 224 120 / .5) 60%, transparent); opacity: 0; transition: opacity .4s; }
 .scroll__art { display: block; transition: transform .4s var(--ease); }
 .scroll__art :is(svg, canvas) { display: block; width: 100%; overflow: visible; filter: drop-shadow(0 9px 12px rgb(20 48 34 / .45)); }
-.scroll__words { position: absolute; inset: auto 12% 11.5%; display: grid; justify-items: center; gap: 4px; transition: transform .4s var(--ease); }
+.scroll__words { position: absolute; inset: auto 12% 11.5%; display: grid; justify-items: center; gap: 4px; z-index: 1; will-change: transform; }
 .scroll__name { font: 600 clamp(1.15rem, 1.7vw, 1.5rem)/1.1 var(--display); color: #FFF3C0; }
 .scroll__type { font-size: .72rem; font-weight: 400; line-height: 1.35; color: #DCEBD2; }
 .scroll__words .star-row { font-size: 15px; margin-top: 3px; }
-.scroll:hover .scroll__art { transform: translateY(4px); }
-.scroll.is-chosen::after { opacity: 0; }
+@media (hover: hover) { .scroll:hover .scroll__art { transform: translateY(4px); } }
 /* The chosen banner swings forward with its edges alight, and the others hang a little further back */
 .scroll { scale: .95; transition: scale .55s var(--ease), translate .55s var(--ease); }
 .scroll.is-chosen { z-index: 2; scale: 1.09; translate: 0 -16px; }
-.scroll__glow { position: absolute; inset: 0; opacity: 0; transition: opacity .5s; pointer-events: none; }
+.scroll__glow { position: absolute; inset: 0; opacity: 0; transition: opacity .5s; pointer-events: none; will-change: opacity; }
 .scroll__glow svg { display: block; width: 100%; overflow: visible; }
 .scroll.is-chosen .scroll__glow { opacity: 1; }
 .scroll__art { position: relative; }
-.scroll.is-chosen { animation: unfurl 1s cubic-bezier(.2, .7, .3, 1) calc(var(--n) * .12s) both, sway 5s ease-in-out 1.4s infinite alternate; }
-.is-discovering .scroll.is-chosen { animation: none; }
-@keyframes sway { from { transform: rotate(-.9deg); } to { transform: rotate(.9deg); } }
 
 /* ---- Tech stack ---- */
 .menu--stack { position: relative; max-width: 1040px; grid-template-columns: 1fr 1fr; gap: 26px; }
