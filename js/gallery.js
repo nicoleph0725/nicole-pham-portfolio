@@ -55,7 +55,7 @@ window.Gallery = (() => {
 
     const dialog = make('dialog', 'handscroll',
       make('div', 'handscroll__top', make('h2', 'handscroll__name', item.title), shut),
-      make('div', 'handscroll__roll', paper, make('i', 'handscroll__rod'), make('i', 'handscroll__rod handscroll__rod--right')),
+      make('div', 'handscroll__roll', make('div', 'handscroll__window', make('div', 'handscroll__window', paper)), make('i', 'handscroll__rod'), make('i', 'handscroll__rod handscroll__rod--right')),
       make('div', 'handscroll__steps', back, ...moons, next));
     dialog.setAttribute('aria-label', `Pictures of ${item.title}`);
 
@@ -88,13 +88,14 @@ window.Gallery = (() => {
     const settle = new ResizeObserver(() => go(Math.max(0, at), 'instant'));
     function rollUp() {
       if (dialog.classList.contains('is-closing')) return;
+      settle.disconnect();
       dialog.classList.add('is-closing');
-      setTimeout(() => dialog.close(), calm.matches ? 0 : 420);
+      setTimeout(() => dialog.close(), calm.matches ? 0 : 680);
     }
     shut.addEventListener('click', rollUp);
     dialog.addEventListener('cancel', (e) => { e.preventDefault(); rollUp(); });
     dialog.addEventListener('click', (e) => { if (e.target.matches('.handscroll, .handscroll__top, .handscroll__steps')) rollUp(); });
-    dialog.addEventListener('close', () => { settle.disconnect(); dialog.remove(); });
+    dialog.addEventListener('close', () => dialog.remove());
 
     document.body.append(dialog);
     dialog.showModal();

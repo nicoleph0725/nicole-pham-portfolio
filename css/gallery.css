@@ -19,10 +19,15 @@
 
 /* The same moonlit sky as the hanging banners, laid on its side. It opens from the middle, and a rod travels with each edge */
 .handscroll__roll { position: relative; container-type: inline-size; height: clamp(230px, 62vh, 600px); }
-.handscroll__paper { position: absolute; inset: 0 5px; overflow: hidden; background: radial-gradient(circle at 50% 44%, rgb(255 244 190 / .5), rgb(255 244 190 / .16) 34%, transparent 58%), linear-gradient(#1D5F4D, #468B73 58%, #9CC79F); animation: silk-open .85s var(--ease) both; }
+/* Two windows slide apart while the silk between them stays put. Only sliding, never cutting, so a phone can keep up */
+.handscroll__window { position: absolute; inset: 0 5px; }
+.handscroll__window .handscroll__window { inset: 0; }
+.handscroll__window, .handscroll__paper { overflow: hidden; will-change: transform; animation: silk-open .85s var(--ease) both; }
+.handscroll__window .handscroll__window { animation-name: silk-open-inner; }
+.handscroll__paper { position: absolute; inset: 0; background: radial-gradient(circle at 50% 44%, rgb(255 244 190 / .5), rgb(255 244 190 / .16) 34%, transparent 58%), linear-gradient(#1D5F4D, #468B73 58%, #9CC79F); }
 .handscroll__paper::after { content: ""; position: absolute; inset: 0 -4px; border: solid #E2BC62; border-width: 2px 0; box-shadow: inset 0 6px 0 -1px rgb(29 95 77 / .55), inset 0 7px 0 -1px rgb(245 222 156 / .75), inset 0 -6px 0 -1px rgb(29 95 77 / .4), inset 0 -7px 0 -1px rgb(245 222 156 / .75); pointer-events: none; }
 .handscroll__clouds { position: absolute; inset: 0; width: 100%; height: 100%; }
-.handscroll__rod { position: absolute; top: -9px; bottom: -9px; left: 0; width: var(--rod); border-radius: 6px; background: linear-gradient(90deg, #C79B4C, #FBEDBE 42%, #D2A95A); animation: rod-left .85s var(--ease) both; }
+.handscroll__rod { position: absolute; top: -9px; bottom: -9px; left: 0; width: var(--rod); border-radius: 6px; background: linear-gradient(90deg, #C79B4C, #FBEDBE 42%, #D2A95A); will-change: transform; animation: rod-left .85s var(--ease) both; }
 .handscroll__rod--right { left: auto; right: 0; animation-name: rod-right; }
 .handscroll__rod::before, .handscroll__rod::after { content: ""; position: absolute; left: -2px; width: calc(var(--rod) + 4px); height: 10px; border-radius: 5px; background: linear-gradient(90deg, #7DB69B, #CBE6CC 45%, #7DB69B); }
 .handscroll__rod::before { top: -5px; }
@@ -49,19 +54,26 @@
 .handscroll__arrow:hover { background: rgb(255 250 220 / .12); }
 .handscroll__arrow:disabled { opacity: .3; background: none; }
 
-.handscroll.is-closing :is(.handscroll__top, .handscroll__steps) { opacity: 0; animation: none; transition: opacity .2s; }
-.handscroll.is-closing .handscroll__paper { animation: silk-close .42s ease-in both; }
-.handscroll.is-closing .handscroll__rod { animation: rod-left-close .42s ease-in both; }
+/* Closing: the silk rolls in gently, and everything melts away just as the rods meet */
+.handscroll.is-closing { --roll: .62s cubic-bezier(.5, 0, .3, 1) both; pointer-events: none; }
+.handscroll.is-closing :is(.handscroll__top, .handscroll__steps) { animation: handscroll-out .25s ease-out both; }
+.handscroll.is-closing :is(.handscroll__window, .handscroll__paper) { animation: silk-close var(--roll); }
+.handscroll.is-closing .handscroll__window .handscroll__window { animation: silk-close-inner var(--roll); }
+.handscroll.is-closing .handscroll__rod { animation: rod-left-close var(--roll); }
 .handscroll.is-closing .handscroll__rod--right { animation-name: rod-right-close; }
-.handscroll.is-closing::backdrop { opacity: 0; transition: opacity .42s ease-in; }
+.handscroll.is-closing .handscroll__roll { animation: handscroll-out .24s ease-in .42s both; }
+.handscroll.is-closing::backdrop { animation: handscroll-out .46s ease-in-out .2s both; }
 
 @keyframes handscroll-in { from { opacity: 0; } }
-@keyframes silk-open { from { clip-path: inset(0 50%); } to { clip-path: inset(0 0); } }
-@keyframes rod-left { from { transform: translateX(calc(50cqw - var(--rod))); } }
-@keyframes rod-right { from { transform: translateX(calc(var(--rod) - 50cqw)); } }
-@keyframes silk-close { from { clip-path: inset(0 0); } to { clip-path: inset(0 50%); } }
-@keyframes rod-left-close { to { transform: translateX(calc(50cqw - var(--rod))); } }
-@keyframes rod-right-close { to { transform: translateX(calc(var(--rod) - 50cqw)); } }
+@keyframes handscroll-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes silk-open { from { transform: translateX(50%); } to { transform: none; } }
+@keyframes silk-open-inner { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes silk-close { from { transform: translateX(0); } to { transform: translateX(50%); } }
+@keyframes silk-close-inner { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+@keyframes rod-left { from { transform: translateX(calc(50cqw - var(--rod))); } to { transform: none; } }
+@keyframes rod-right { from { transform: translateX(calc(var(--rod) - 50cqw)); } to { transform: none; } }
+@keyframes rod-left-close { from { transform: translateX(0); } to { transform: translateX(calc(50cqw - var(--rod))); } }
+@keyframes rod-right-close { from { transform: translateX(0); } to { transform: translateX(calc(var(--rod) - 50cqw)); } }
 
 /* Tall phones: the pictures are wide, so the silk only needs to be as deep as they are */
 @media (max-aspect-ratio: 4/5) { .handscroll__roll { height: min(47vh, 420px); } .handscroll__frame img { max-width: 76cqw; max-height: calc(min(47vh, 420px) - 84px); } }
