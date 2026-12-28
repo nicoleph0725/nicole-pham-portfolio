@@ -99,7 +99,8 @@ window.Bake = (() => {
    * twenty. Each group is the box they sit in, then the layers from back to front.
    */
   const STACKS = [
-    ['.panel__clouds', '.heaven-moon canvas, .heaven--silk, .heaven--near'],
+    ['.heaven-moon', 'canvas'], // on its own, because it moves to another part of the sky on every page
+    ['.panel__clouds', '.heaven--silk, .heaven--near'],
     ['.sky__dust', 'canvas'],
   ];
   const DISC_STACKS = [

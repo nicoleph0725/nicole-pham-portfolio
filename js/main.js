@@ -379,6 +379,7 @@
   function open(i) {
     const ascending = active < 0;
     active = i;
+    panel.dataset.sky = sections[i].id; // every page has its own sky (css/game.css)
     nodes.forEach((node, n) => {
       node.classList.toggle('is-active', n === i);
       node.setAttribute('aria-expanded', String(n === i));

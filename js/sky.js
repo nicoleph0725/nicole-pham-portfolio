@@ -105,6 +105,7 @@ window.Sky = (() => {
     `<path transform="translate(${x} ${y}) rotate(${turn}) scale(${s})" d="M0-3C5-13 15-17 27-15 18-10 12-4 8 3L13 15 3 7-5 17-3 4C-9-2-17-5-26-4-18-11-8-10 0-3Z"/>`;
 
   const defs = () => `<defs>
+    <linearGradient id="card-dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F3A2F" stop-opacity=".2"/><stop offset=".22" stop-color="#0F3A2F" stop-opacity=".94"/><stop offset="1" stop-color="#0D3329"/></linearGradient>
     ${Object.entries(INKS).map(([name, [, a, b, , deep]]) => `<linearGradient id="ink-${name}" gradientUnits="userSpaceOnUse" x1="0" y1="-120" x2="0" y2="170"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${deep}"/></linearGradient><linearGradient id="lit-${name}" gradientUnits="userSpaceOnUse" x1="0" y1="-120" x2="0" y2="130"><stop offset="0" stop-color="${b}"/><stop offset="1" stop-color="${deep}"/></linearGradient>`).join('')}
     <linearGradient id="silk-jade"><stop offset="0" stop-color="#7FC4AC"/><stop offset=".45" stop-color="#D3EBC6"/><stop offset="1" stop-color="#5FAE94"/></linearGradient>
     <linearGradient id="silk-gold"><stop offset="0" stop-color="#F2DC83"/><stop offset=".5" stop-color="#FFF7CF"/><stop offset="1" stop-color="#D8B44C"/></linearGradient></defs>`;
@@ -125,12 +126,12 @@ window.Sky = (() => {
       <circle r="300" fill="none" stroke="#F6E08C" stroke-width="9"/><circle r="306" fill="none" stroke="#B98228" stroke-width="2.4"/>`;
   }
 
-  function moonWheel() {
+  function moonWheel(rays = true) {
     const petal = 'M-40-318C-38-346-18-352 0-374 18-352 38-346 40-318 26-324-26-324-40-318Z';
     const pearl = (cy, r) => `<g transform="translate(0 ${cy})"><circle r="${r}" fill="#BE8F34"/><circle r="${r}" fill="none" stroke="#F0D27C" stroke-width="2.4"/>
       <path d="M0${-r * 0.78}A${r * 0.78} ${r * 0.78} 0 1 0 ${r * 0.78} 0 ${r * 0.62} ${r * 0.62} 0 0 1 0 ${-r * 0.78}Z" fill="#FFF3B8"/><circle cx="${r * 0.3}" cy="${-r * 0.3}" r="${r * 0.26}" fill="#CFE8C6"/></g>`;
     return `<defs><linearGradient id="sky-ray" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFEFA8" stop-opacity=".62"/><stop offset="1" stop-color="#FFE38C" stop-opacity=".12"/></linearGradient></defs>
-      <g fill="url(#sky-ray)">${times(16, (i) => `<path transform="rotate(${i * 22.5 + 11})" d="M${i % 2 ? '-7-380L-13-640H13L7-380Z' : '-20-380L-38-590H38L20-380Z'}"/>`)}</g>
+      ${rays ? `<g fill="url(#sky-ray)">${times(16, (i) => `<path transform="rotate(${i * 22.5 + 11})" d="M${i % 2 ? '-7-380L-13-640H13L7-380Z' : '-20-380L-38-590H38L20-380Z'}"/>`)}</g>` : ''}
       <g fill="none" stroke="#E9C661"><circle r="500" stroke-width="30" opacity=".26"/><circle r="470" stroke-width="2.6" opacity=".85"/><circle r="530" stroke-width="2.6" opacity=".8"/><circle r="640" stroke-width="3.4" opacity=".7"/><circle r="500" stroke-width="3" stroke-dasharray="1 15" stroke-linecap="round" opacity=".9"/></g>
       ${times(12, (i) => `<g transform="rotate(${i * 30})">
         <path d="${petal}" fill="${i % 2 ? '#4E9A80' : '#D98F74'}" stroke="#E7C565" stroke-width="3"/>
@@ -153,7 +154,7 @@ window.Sky = (() => {
     stage.innerHTML = `
       ${layer('heaven', `<g fill="#F7E4A0">${flecks}</g>
         ${clouds([[1470, 360, 0.62, 'mist', 'drift', -1], [90, 470, 0.7, 'mist', 'drift']])}`)}
-      <div class="heaven-moon"><svg class="heaven-moon__wheel" viewBox="-650 -650 1300 1300">${moonWheel()}</svg><svg viewBox="-650 -650 1300 1300">${moonDisc()}</svg></div>
+      <div class="heaven-moon"><svg class="heaven-moon__wheel" viewBox="-650 -650 1300 1300">${moonWheel(false)}</svg><svg viewBox="-650 -650 1300 1300">${moonDisc()}</svg></div>
       ${layer('heaven heaven--silk', `
         ${silk([[-60, 330], [120, 250], [330, 330], [300, 450], [170, 430], [230, 300], [480, 210], [760, 150]], 46, { twist: 3.2, opacity: 0.62 })}
         ${silk([[1660, 90], [1500, 210], [1270, 250], [1200, 380], [1330, 440], [1480, 360], [1660, 400]], 52, { twist: 2.8, phase: 0.8, opacity: 0.66 })}`)}

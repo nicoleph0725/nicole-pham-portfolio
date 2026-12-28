@@ -122,6 +122,9 @@ window.PORTFOLIO = [
         course: 'Computer Science with a Year in Industry',
         date: 'Expected graduation: 2029',
         text: '', // optional: a sentence about why you chose it
+        // the moon fills up year by year: [name, small line]. now: which one you are in (1 is the first)
+        path: [['Year 1', '2025'], ['Year 2', 'Current year'], ['Placement', '2027'], ['Final year', '2028']],
+        now: 2,
       },
       {
         title: 'Year 1', numeral: 'I', meta: 'First year',

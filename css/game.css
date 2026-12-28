@@ -31,7 +31,7 @@
 .heaven { position: absolute; inset: 0; width: 100%; height: 100%; }
 .heaven--silk { inset: -2%; width: 104%; height: 104%; animation: drift-silk 17s ease-in-out infinite alternate; }
 @keyframes drift-silk { from { transform: translate(-10px, 6px); } to { transform: translate(14px, -10px); } }
-.heaven-moon { position: absolute; left: 50%; top: 54%; width: 135vh; height: 135vh; translate: -50% -50%; background: radial-gradient(closest-side, rgb(255 236 140 / .55) 40%, rgb(240 214 110 / .22) 62%, transparent 92%); }
+.heaven-moon { position: absolute; left: var(--moon-left, 50%); top: var(--moon-top, 54%); width: 135vh; height: 135vh; translate: -50% -50%; scale: var(--moon-scale, 1); background: radial-gradient(closest-side, rgb(255 236 140 / .55) 40%, rgb(240 214 110 / .22) 62%, transparent 92%); }
 .heaven-moon :is(svg, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; }
 .heaven-moon__wheel { animation: spin 240s linear infinite; will-change: transform; }
 .heaven-lantern { position: absolute; animation: bob 5s ease-in-out infinite alternate; }
@@ -149,16 +149,18 @@
 
 /* ---- Hobbies ---- */
 .menu--bag { max-width: 1080px; grid-template-columns: minmax(0, 1fr) minmax(290px, 350px); }
-.bag { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 11px; padding: 22px; }
-.tile { display: flex; flex-direction: column; overflow: hidden; border-radius: 8px; background: #FBF6DF; transition: transform .2s, box-shadow .2s; }
-.tile__face { position: relative; display: grid; justify-items: center; padding: 15% 0 0; border-bottom-right-radius: 22px; background: var(--grain), linear-gradient(160deg, #1F6350, #4FA085 60%, #A9D8AE); background-blend-mode: soft-light, normal; }
-.tile[data-stars="5"] .tile__face { background-image: var(--grain), linear-gradient(160deg, #8B5E22, #CF9A3A 55%, #FFE594); }
-.tile__logo { width: 52%; color: #FFFBE6; }
-.tile .star-row { margin: 9% 0 -7px; font-size: 14px; }
-.tile__label { flex: 1; display: grid; place-items: center; padding: 11px 5px 7px; font: 600 .74rem/1.3 var(--ui); color: #24483C; }
-button.tile:hover { transform: translateY(-2px); }
-.tile.is-chosen { box-shadow: 0 0 0 3px #FFF6CF, 0 0 18px 5px rgb(255 226 130 / .75); }
-.tile--empty { aspect-ratio: .82; background: rgb(255 240 180 / .07); box-shadow: inset 0 0 0 1px rgb(240 208 120 / .3); }
+/* Hobbies are held like a hand of cards; the chosen one is lifted out */
+.bag { --card: calc(94% / var(--n)); display: flex; justify-content: center; padding: 26px 8px 34px; }
+.tile { position: relative; flex: none; width: var(--card); max-width: 150px; aspect-ratio: 128 / 262; margin: 0 .3%; rotate: calc(var(--k) * 3.6deg); transform-origin: 50% 200%; border-radius: 13px; color: #FFF6D0; border: 2.5px solid #E7C565; background: radial-gradient(circle at 50% 33%, var(--a), var(--b) 72%); box-shadow: 0 8px 18px rgb(10 44 34 / .4); transition: transform .35s var(--ease), box-shadow .3s; --a: #6FB596; --b: #174A3C; }
+.tile:nth-child(3n + 2) { --a: #E9BC5A; --b: #77521A; }
+.tile:nth-child(3n) { --a: #DB957A; --b: #66392A; }
+.tile__art { position: absolute; inset: 0; overflow: hidden; border-radius: 10px; }
+.tile__art svg { display: block; width: 100%; height: 100%; }
+.tile__logo { position: absolute; left: 24%; top: 33.6%; width: 52%; translate: 0 -50%; color: #FFFBE6; }
+.tile__label { position: absolute; inset: auto 1px 13%; font: 600 1.08rem/1.05 var(--display); text-align: center; }
+.tile .star-row { position: absolute; left: 0; right: 0; bottom: 6%; display: grid; justify-items: center; font-size: 13px; }
+@media (hover: hover) { .tile:not(.is-chosen):hover { transform: translateY(-3%); } }
+.tile.is-chosen { z-index: 2; transform: translateY(-6%); box-shadow: 0 0 0 2.5px #FFF6CF, 0 0 24px 7px rgb(255 226 130 / .75); }
 
 /* ---- Experience ---- */
 .menu--journey { max-width: 1100px; gap: 26px; }
@@ -354,15 +356,19 @@ button.tile:hover { transform: translateY(-2px); }
   .panel__back-label { display: none; }
   .panel__back { left: 14px; padding: 5px; }
   .panel-open .sound { right: 14px; }
-  .heaven-moon { width: 100vh; height: 100vh; top: 46%; }
+  .heaven-moon { width: 100vh; height: 100vh; top: var(--moon-top, 46%); }
   .heaven-lantern { scale: .7; }
   .menu, .menu--scrolls, .menu--bag { grid-template-columns: minmax(0, 1fr); align-items: start; margin-top: 0; padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
   .scrolls { --card: min(37vw, 190px); justify-content: safe center; gap: 18px; margin: 0 calc(clamp(18px, 3.2vw, 46px) * -1); padding: 0 34px 78px; margin-bottom: -34px; overflow: auto hidden; scroll-snap-type: x proximity; scrollbar-width: none; }
   .scroll { flex: none; scroll-snap-align: center; margin-top: calc(26px + var(--drop) * .5); }
   .menu--stack { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 18px; }
   .stack__star { display: none; }
-  .bag { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 16px; }
-  .tile--empty:nth-child(n+7) { display: none; }
+  .bag { --card: calc(98% / var(--n)); padding: 24px 4px 22px; }
+  .tile { max-width: 110px; rotate: calc(var(--k) * 2.6deg); transform-origin: 50% 130%; border-width: 2px; border-radius: 9px; }
+  .tile__art { border-radius: 7px; }
+  .tile__label { bottom: 16.5%; font-size: clamp(.82rem, 3.7vw, 1.15rem); }
+  .tile .star-row { font-size: clamp(9px, 2.6vw, 13px); }
+  .moon-path { margin-top: 12px; }
   .panel__header::before { background: linear-gradient(180deg, #0F3A30 50%, transparent); }
   .road { height: 200px; }
   .lamp { width: 88px; margin-left: -44px; }
@@ -534,3 +540,69 @@ button, a, .prelude { touch-action: manipulation; }
 
 /* Phones: the moon casket waits on the free side of the cloud, clear of what Zibai is saying */
 @media (max-width: 860px) and (max-aspect-ratio: 1/1), (max-aspect-ratio: 4/5) { .casket { left: -8%; bottom: 9%; } }
+
+/* ---- Academics: the degree as a waxing moon ---- */
+.moon-path { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; margin: 14px 0 0; padding: 0; text-align: center; }
+.moon-path li { position: relative; display: grid; justify-items: center; align-content: start; gap: 3px; }
+.moon-path li + li::before { content: ""; position: absolute; top: 27px; right: calc(50% + 32px); width: calc(100% - 64px); border-top: 2.5px dotted #E2BC59; }
+.moon-path__moon { width: 58px; margin-bottom: 4px; border-radius: 50%; }
+.moon-path__moon svg { display: block; }
+.moon-path .is-now .moon-path__moon { background: radial-gradient(closest-side, rgb(255 236 150 / .9) 70%, transparent); scale: 1.16; }
+.moon-path .is-ahead .moon-path__moon path { fill: rgb(255 244 188 / .1); stroke: #E7C97C; stroke-width: 1.2; }
+.moon-path__name { font: 600 .84rem/1.3 var(--ui); color: #FFF2C6; }
+.moon-path__line { font: 400 .75rem/1.3 var(--ui); color: #C9E2C8; }
+.moon-path .is-now .moon-path__line { color: #FFE28E; }
+
+/* ---- Six little moons that light up with the stars ---- */
+.moon { display: block; width: 17px; height: 17px; border-radius: 50%; border: 1.500px solid #E2BC59; background: #17493B; transition: background-color .8s, box-shadow .8s; }
+.moon.is-lit { background: #FFF3B8 radial-gradient(circle at 66% 34%, #EFD27A 15%, transparent 18%); box-shadow: 0 0 10px 2px rgb(255 232 150 / .7); animation: moon-lit .9s var(--ease); }
+@keyframes moon-lit { 40% { transform: scale(1.45); } }
+.moons { position: absolute; left: 0; bottom: calc(1.4rem + 20px); display: flex; align-items: center; gap: 9px; transition: opacity .9s ease-out .9s; }
+.moons__count { margin-left: 4px; font: 600 .8rem/1 var(--ui); color: var(--gold); white-space: nowrap; }
+.moons-side { display: none; }
+.is-entering :is(.moons, .moons-side) { opacity: 0; }
+@media (min-width: 861px) and (min-aspect-ratio: 4/5), (min-aspect-ratio: 1/1) {
+  .intro .intro__hint { margin-top: 3.6rem; }
+  .is-entering .intro__hint { transform: translateY(calc(var(--about, 0px) * -1 - 1.85rem)); }
+}
+@media (max-width: 860px) and (max-aspect-ratio: 1/1), (max-aspect-ratio: 4/5) {
+  .moons { display: none; }
+  .moons-side { display: flex; gap: 6px; transition: opacity .9s ease-out .5s; }
+  .moons-side .moon { width: 10px; height: 10px; border-width: 1.2px; }
+  .moons-side .moon.is-lit { box-shadow: 0 0 6px 1px rgb(255 232 150 / .75); }
+  .intro .intro__name { gap: 11px; }
+  .intro__name::before, .intro__name::after { flex-basis: 40px; background: linear-gradient(90deg, transparent, #EBCB75) center / 100% 1px no-repeat; }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 520px) {
+  .intro .intro__hint { margin-top: 2.2rem; }
+  .is-entering .intro__hint { transform: translateY(calc(var(--about, 0px) * -1 - 1.7rem)); }
+  .moons { bottom: calc(1.1rem + 9px); gap: 6px; }
+  .moon { width: 12px; height: 12px; }
+  .moons__count { font-size: .7rem; }
+}
+@media (min-aspect-ratio: 1/1) and (min-height: 521px) and (max-height: 760px) { .intro { top: 43%; } } /* short laptops: keeps the words clear of Zibai */
+/* A banner is exactly as tall as its picture, so its glow and words sit right on it */
+.scrolls { align-items: start; }
+
+/*
+ * ---- Every page has its own sky, as if the moon travels while you explore ----
+ * Set by the page's id in js/content.js. A page without an entry here keeps the sky of Projects.
+ * --moon-left, --moon-top: where the moon stands. --moon-scale: its size, 1 is the full one of Projects.
+ */
+.panel[data-sky="academics"] { --moon-left: 89%; --moon-top: 21%; --moon-scale: .46; background: linear-gradient(180deg, #071F1A, #0E3A30 45%, rgb(26 88 70 / .96) 72%, rgb(74 134 104 / .6) 90%, rgb(120 170 130 / .4)); }
+.panel[data-sky="experience"] { --moon-top: 66%; --moon-scale: .9; background: linear-gradient(180deg, #1B4034, #5E6B42 40%, rgb(196 146 74 / .95) 66%, rgb(232 176 108 / .7) 84%, rgb(244 206 150 / .45)); }
+.panel[data-sky="tech-stack"] { --moon-left: 9%; --moon-top: 34%; --moon-scale: .52; background: linear-gradient(180deg, #0A2B24, #14493B 50%, rgb(44 112 88 / .95) 74%, rgb(110 164 124 / .5) 90%, rgb(160 200 150 / .35)); }
+.panel[data-sky="hobbies"] { --moon-left: 84%; --moon-top: 19%; --moon-scale: .5; background: linear-gradient(180deg, #2C7560, #63A888 38%, rgb(168 212 164 / .96) 66%, rgb(232 236 184 / .7) 84%, rgb(248 240 196 / .5)); }
+.panel[data-sky="contact"] { --moon-left: 24%; --moon-top: 46%; --moon-scale: .77; background: linear-gradient(180deg, #081F1A, #103E33 48%, rgb(34 98 78 / .95) 72%, rgb(98 150 112 / .5) 88%, rgb(150 190 140 / .35)); }
+/* a small moon up in the sky is whole; only the big ones sink into the mist */
+.panel:is([data-sky="academics"], [data-sky="tech-stack"], [data-sky="hobbies"], [data-sky="contact"]) .heaven-moon { -webkit-mask-image: none; mask-image: none; }
+/* no lantern hangs in front of the moon */
+.panel:is([data-sky="academics"], [data-sky="hobbies"]) .heaven-lantern:nth-of-type(2),
+.panel:is([data-sky="tech-stack"], [data-sky="contact"]) .heaven-lantern:nth-of-type(1) { visibility: hidden; }
+@media (max-width: 860px), (max-aspect-ratio: 4/5) {
+  .panel[data-sky="academics"] { --moon-left: 92%; --moon-top: 13%; }
+  .panel[data-sky="experience"] { --moon-top: 31%; --moon-scale: .62; }
+  .panel[data-sky="tech-stack"] { --moon-left: 10%; --moon-top: 15%; }
+  .panel[data-sky="hobbies"] { --moon-left: 50%; --moon-top: 24%; --moon-scale: .56; }
+  .panel[data-sky="contact"] { --moon-left: 34%; --moon-top: 50%; }
+}

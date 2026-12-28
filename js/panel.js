@@ -140,15 +140,21 @@ window.Panel = (() => {
   }
 
   /* ---- Hobbies: a tray of small things ---- */
+  /* Behind each hobby's logo: a ring, and clouds the name rests on */
+  const cardArt = () => `<svg viewBox="0 0 128 262" preserveAspectRatio="xMidYMax slice">
+      <g transform="translate(64 88)"><circle r="50" fill="#FFF3AE" opacity=".14"/><circle r="45" fill="none" stroke="#FFE59A" stroke-width="1.300"/><circle r="52" fill="none" stroke="#FFE59A" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/></g>
+      ${window.Sky.cloud(20, 184, 0.3, 'gold', 'plume')}${window.Sky.cloud(112, 178, 0.3, 'jade', 'swell', -1)}
+      <path d="M0 156Q64 176 128 156V262H0Z" fill="url(#card-dusk)"/></svg>`;
+
   function bag(section) {
-    const tiles = section.items.map((item) => {
-      const tile = el('button', 'tile', el('span', 'tile__face', seal(item.icon, 'tile__logo'), starRow(item.stars)), el('span', 'tile__label', item.title));
-      tile.dataset.stars = item.stars;
+    const tiles = section.items.map((item, i) => {
+      const tile = el('button', 'tile', art('tile__art', cardArt()), seal(item.icon, 'tile__logo'), el('span', 'tile__label', item.title), starRow(item.stars));
+      tile.style.setProperty('--k', i - (section.items.length - 1) / 2); // place in the fan, 0 is the middle
       return tile;
     });
-    const empty = Array.from({ length: Math.max(0, 10 - tiles.length) }, () => el('span', 'tile tile--empty'));
     const detail = live('detail');
-    const node = el('div', 'menu menu--bag', el('div', 'bag gilt', ...tiles, ...empty), detail);
+    const node = el('div', 'menu menu--bag', el('div', 'bag', ...tiles), detail);
+    node.style.setProperty('--n', tiles.length);
     chooser(tiles, (i) => detail.replaceChildren(sheet(section.items[i])));
     return node;
   }
@@ -240,9 +246,21 @@ window.Panel = (() => {
           item.grade && el('p', 'almanac__grade', el('span', '', 'Year average'), el('strong', '', item.grade))),
         item.modules ? modules(item) : el('div', 'almanac__rows almanac__uni',
           el('p', 'almanac__name', item.name), el('p', 'almanac__course', item.course), el('p', 'almanac__date', item.date),
-          item.text && el('p', '', item.text)));
+          item.text && el('p', '', item.text), item.path && moonPath(item)));
     });
     return el('div', 'menu menu--almanac', el('div', 'almanac', el('div', 'almanac__tabs', ...tabs), page));
+  }
+
+  /* The degree as a waxing moon: a sliver in the first year, full at graduation */
+  function moonPath({ path, now }) {
+    return el('ol', 'moon-path', ...path.map(([name, line], i) => {
+      const phase = 0.5 * ((i + 1) / path.length) ** 0.8;
+      const step = el('li', i + 1 > now ? 'is-ahead' : i + 1 === now ? 'is-now' : '',
+        art('moon-path__moon', `<svg viewBox="-30 -30 60 60">${window.Art.moonPhase(23, phase)}</svg>`),
+        el('span', 'moon-path__name', name), el('span', 'moon-path__line', line));
+      if (i + 1 === now) step.setAttribute('aria-current', 'step');
+      return step;
+    }));
   }
 
   /* ---- Contact: a conversation with Zibai ---- */

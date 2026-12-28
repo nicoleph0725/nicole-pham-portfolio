@@ -67,12 +67,39 @@ window.World = (() => {
     }, 200);
   }
 
+  /*
+   * ---- A little moon for every star, lit as they are visited ----
+   * Under About me on wide screens; three on each side of the name on phones.
+   */
+  const rows = [];
+  function moons(total) {
+    const row = () => Array.from({ length: total }, () => { const m = make('i', 'moon'); m.setAttribute('aria-hidden', 'true'); return m; });
+    const wide = row();
+    const count = make('span', 'moons__count');
+    document.getElementById('moons').append(...wide, count);
+    const sides = row();
+    const half = Math.ceil(total / 2);
+    const name = document.querySelector('.intro__name');
+    [sides.slice(0, half), sides.slice(half)].forEach((some, i) => {
+      const side = make('span', 'moons-side');
+      side.append(...some);
+      if (i) name.append(side); else name.prepend(side);
+    });
+    rows.push(wide, sides);
+    showMoons(0, total);
+  }
+  function showMoons(lit, total) {
+    rows.forEach((row) => row.forEach((m, i) => m.classList.toggle('is-lit', i < lit)));
+    document.querySelector('.moons__count').textContent = lit === total ? 'Every star is lit' : `${lit} of ${total} stars lit`;
+  }
+
   /* ---- Coming back down lights the star you visited ---- */
   async function awaken(node, section, total) {
     if (save.awake.includes(section.id)) return;
     save.awake.push(section.id);
     await wait(calm.matches ? 0 : 850);
     node.classList.add('is-awake');
+    showMoons(save.awake.length, total);
     window.Chimes.unlock(save.awake.length);
     // One quiet note and one small notice each time, even for the last star
     if (save.awake.length < total) return notice(section.constellation, `${save.awake.length} of ${total} stars lit`);
@@ -100,6 +127,7 @@ window.World = (() => {
   let guideAwake = () => {};
   let present = () => {};
   function guide(scene, nodes, sections) {
+    moons(nodes.length);
     const words = window.GUIDE;
     const bubble = make('p', 'bubble');
     bubble.setAttribute('aria-hidden', 'true'); // each star carries its line as a description
